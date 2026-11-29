@@ -739,3 +739,69 @@ details.faq-item p{color:var(--muted);font-size:14px;margin:11px 0 2px;line-heig
 .seo-links-band{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 @media (max-width:980px){.seo-links-band{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.seo-links-band{grid-template-columns:1fr}}
+
+/* Mobile App Phone Screenshot Gallery */
+.mobile-shots-grid{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:16px;
+  margin-bottom:24px;
+}
+@media (max-width:1060px){.mobile-shots-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){
+  .mobile-shots-grid{
+    display:flex;
+    overflow-x:auto;
+    scroll-snap-type:x mandatory;
+    gap:12px;
+    padding-bottom:8px;
+    -webkit-overflow-scrolling:touch;
+  }
+  .mobile-shots-grid .phone-shot{flex:0 0 68%;scroll-snap-align:center}
+}
+.phone-shot{
+  margin:0;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  text-decoration:none;
+}
+.phone-bezel{
+  display:block;
+  position:relative;
+  border-radius:24px;
+  padding:7px;
+  background:linear-gradient(180deg,#1e293b,#0b1120);
+  border:1px solid rgba(148,163,184,.28);
+  box-shadow:var(--shadow);
+  overflow:hidden;
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+.phone-bezel:hover{
+  transform:translateY(-4px);
+  border-color:var(--brand);
+  box-shadow:var(--shadow-lg);
+}
+.phone-bezel img{
+  display:block;
+  width:100%;
+  height:auto;
+  border-radius:18px;
+  background:#0b1120;
+}
+.phone-cap{
+  text-align:center;
+  padding:0 4px;
+}
+.phone-cap b{
+  display:block;
+  font:700 14px/1.3 var(--font-head);
+  color:var(--ink);
+  margin-bottom:3px;
+}
+.phone-cap span{
+  display:block;
+  font-size:12.5px;
+  line-height:1.4;
+  color:var(--muted);
+}

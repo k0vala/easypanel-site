@@ -31,7 +31,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/tanitim-poster.webp" type="image/webp">
-<link rel="stylesheet" href="assets/landing.css?v=3">
+<link rel="stylesheet" href="assets/landing.css?v=4">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -118,6 +118,7 @@
     <nav class="nav-links" aria-label="Ana menü">
       <a href="#ozellikler">Özellikler</a>
       <a href="#ekranlar">Ekranlar</a>
+      <a href="#mobil-app">Mobil App</a>
       <a href="#karsilastirma">Karşılaştırma</a>
       <a href="#guvenlik">Güvenlik</a>
       <a href="#sss">SSS</a>
@@ -143,6 +144,7 @@
     </div>
     <a href="#ozellikler">Özellikler (18 bölüm)</a>
     <a href="#ekranlar">Ekran görüntüleri</a>
+    <a href="#mobil-app">Mobil App (Android &amp; iOS)</a>
     <a href="#karsilastirma">Diğer panellerle karşılaştırma</a>
     <a href="#nasil">Nasıl başlarım?</a>
     <a href="#guvenlik">Güvenlik ve gizlilik</a>
@@ -743,7 +745,79 @@
   </div>
 </section>
 
-<!-- TS3 Guides & Topic Hub -->
+<!-- Mobil App Section -->
+<section id="mobil-app" class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Mobil App · Android &amp; iOS</span>
+        <h2>Mobil App — TeamSpeak 3 Sunucun Cebinde</h2>
+        <p class="section-sub">Bilgisayar başında değilken de telefonundan doğrudan ServerQuery veya şifreli SSH tüneliyle bağlanıp TS3 sunucunu yönet.</p>
+      </div>
+      <a class="btn primary small" href="mobil/">Mobil App kurulum rehberi &rarr;</a>
+    </div>
+
+    <div class="mobile-shots-grid reveal">
+      <figure class="phone-shot">
+        <a class="phone-bezel" href="assets/mobil-genel-bakis.png" target="_blank" rel="noopener" title="Tam boyut aç: Genel Bakış">
+          <img src="assets/mobil-genel-bakis.png" alt="EasyPanel Mobil App Genel Bakış ekranı" width="780" height="1688" loading="lazy">
+        </a>
+        <figcaption class="phone-cap">
+          <b>Genel Bakış</b>
+          <span>Canlı slot, trafik ve /24 ban kaçağı uyarısı</span>
+        </figcaption>
+      </figure>
+      <figure class="phone-shot">
+        <a class="phone-bezel" href="assets/mobil-kullanicilar.png" target="_blank" rel="noopener" title="Tam boyut aç: Kullanıcılar">
+          <img src="assets/mobil-kullanicilar.png" alt="EasyPanel Mobil App Kullanıcılar ekranı" width="780" height="1688" loading="lazy">
+        </a>
+        <figcaption class="phone-cap">
+          <b>Kullanıcılar</b>
+          <span>Arama, filtreleme ve tek tıkla odaya çekme</span>
+        </figcaption>
+      </figure>
+      <figure class="phone-shot">
+        <a class="phone-bezel" href="assets/mobil-kanallar.png" target="_blank" rel="noopener" title="Tam boyut aç: Kanallar">
+          <img src="assets/mobil-kanallar.png" alt="EasyPanel Mobil App Kanallar ve odadan odaya çekme ekranı" width="780" height="1688" loading="lazy">
+        </a>
+        <figcaption class="phone-cap">
+          <b>Kanallar &amp; Oda Çekme</b>
+          <span>Odadan odaya toplu çekme ve kanal yönetimi</span>
+        </figcaption>
+      </figure>
+      <figure class="phone-shot">
+        <a class="phone-bezel" href="assets/mobil-sohbet.png" target="_blank" rel="noopener" title="Tam boyut aç: Sohbet ve Çeviri">
+          <img src="assets/mobil-sohbet.png" alt="EasyPanel Mobil App Otomatik Sohbet Çevirisi ekranı" width="780" height="1688" loading="lazy">
+        </a>
+        <figcaption class="phone-cap">
+          <b>Sohbet &amp; Çeviri</b>
+          <span>Otomatik dil algılama ve anlık sohbet çevirisi</span>
+        </figcaption>
+      </figure>
+      <figure class="phone-shot">
+        <a class="phone-bezel" href="assets/mobil-izinler.png" target="_blank" rel="noopener" title="Tam boyut aç: 265+ Türkçe İzin">
+          <img src="assets/mobil-izinler.png" alt="EasyPanel Mobil App 265+ Türkçe İzin ekranı" width="780" height="1688" loading="lazy">
+        </a>
+        <figcaption class="phone-cap">
+          <b>265+ Türkçe İzin</b>
+          <span>Tüm TS3 izinlerini Türkçe açıklamayla düzenle</span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="guide-grid reveal">
+      <div class="guide-card">
+        <h3>Şimdilik APK (Android) ve Sideloadly (iOS) ile Kurulum</h3>
+        <p>Henüz mağaza geliştirici abonelikleri alınmadığı için Mobil App sürümümüzü <b>Android'de doğrudan <code>.apk</code></b>, <b>iPhone (iOS)'ta ise <code>.ipa</code> dosyası ve Sideloadly</b> üzerinden telefonuna kurabilirsin. Mevcut EasyPanel hesabınla giriş yapıp odadan odaya çekme, 265+ Türkçe izin, Ban Kalkanı ve otomatik sohbet çevirisini mobilde de kullanabilirsin.</p>
+      </div>
+      <div class="guide-card">
+        <h3>Yakında Google Play Store &amp; Apple App Store'da</h3>
+        <p><b>İleride kullanıcılarımızın da destekleriyle</b> gerekli mağaza geliştirici kayıtları ve onay süreçleri tamamlanarak EasyPanel Mobil App doğrudan <b>Google Play Store</b> ve <b>Apple App Store</b> üzerinden tek dokunuşla indirilebilir hâle getirilecektir.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="rehberler" class="section">
   <div class="wrap">
     <div class="section-head">
@@ -756,13 +830,13 @@
     </div>
     <div class="seo-links-band reveal">
       <a class="related-link" href="ts3-panel/"><b>TS3 Panel (Genel Bakış)</b><span>TeamSpeak 3 için 18 bölümlü Türkçe Windows yönetim paneli.</span></a>
+      <a class="related-link" href="mobil/"><b>Mobil Uygulama (Android &amp; iOS)</b><span>APK &amp; Sideloadly kurulumu — yakında Play Store ve App Store'da.</span></a>
       <a class="related-link" href="ts3-izin-rehberi/"><b>265+ TS3 İzin Rehberi</b><span>Tüm TeamSpeak 3 izin kodları ve aranabilir Türkçe açıklamaları.</span></a>
       <a class="related-link" href="ts3-ban-kalkani/"><b>TS3 Ban Kalkanı (/24 + VPN)</b><span>Modem reset ban kaçağı ve VPN engelleme koruması.</span></a>
       <a class="related-link" href="ts3-yan-hesap-tespiti/"><b>Yan Hesap &amp; Eski İsim</b><span>Aynı IP tespiti ve asla silinmeyen eski isim geçmişi.</span></a>
       <a class="related-link" href="ts3-toplu-kanal-ve-rol/"><b>Toplu Kanal, Oda Çekme &amp; Rol</b><span>Bir odadaki herkesi çekme, toplu oda açma ve VE/VEYA rol filtresi.</span></a>
       <a class="related-link" href="clientquery-serverquery-rehberi/"><b>ClientQuery, ServerQuery &amp; SSH</b><span>API Key alma, 10011 portu ve şifreli SSH tüneli kurulumu.</span></a>
       <a class="related-link" href="ts3-sohbet-ceviri/"><b>Otomatik Sohbet Çevirisi</b><span>Gelen mesajlarda otomatik dil algılama, BBCode ve toplu dürtme.</span></a>
-      <a class="related-link" href="guncellemeler/"><b>Güncelleme Notları</b><span>v2.8.7'den v2.9.8'e kadar tüm sürüm geçmişi.</span></a>
     </div>
   </div>
 </section>
@@ -847,9 +921,9 @@
       <div class="foot-col">
         <h4>TS3 Rehberleri</h4>
         <a href="ts3-panel/">TS3 Panel (Genel Bakış)</a>
+        <a href="mobil/">Mobil Uygulama (Android &amp; iOS)</a>
         <a href="ts3-izin-rehberi/">265+ TS3 İzin Rehberi</a>
         <a href="ts3-ban-kalkani/">TS3 Ban Kalkanı (/24 + VPN)</a>
-        <a href="ts3-yan-hesap-tespiti/">Yan Hesap &amp; Eski İsim</a>
       </div>
       <div class="foot-col">
         <h4>Araçlar &amp; Kaynaklar</h4>
