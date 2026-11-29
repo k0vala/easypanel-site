@@ -330,10 +330,10 @@
     izinaraclari: {
       cat:"İzinler",
       title:"İzin Bulucu, Rol Karşılaştırma ve Sunucular Arası Kopyalama",
-      summary:"YaTQA kullanıcılarının en çok aradığı ileri seviye izin araçları modern ve anlaşılır arayüzde.",
+      summary:"İleri seviye izin ve rol denetim araçları modern, tamamen Türkçe ve anlaşılır arayüzde.",
       bullets:[
         "İzin Bulucu: seçtiğin bir iznin hangi sunucu gruplarında, kanallarda veya kişilerde tanımlı olduğunu tek taramada listele",
-        "Rol Karşılaştırma: iki sunucu grubunu yan yana koyup sadece farkları renkli olarak incele",
+        "Rol Karşılaştırma: iki sunucu grubunu yan yana koyup tüm ayrışan izinleri renkli olarak incele",
         "Sunucular Arası Kopyalama: bir sunucudaki rolü tüm izinleriyle açık başka bir sunucuya birebir aktar",
         "Hızlı izin arama ve sıfırlama"
       ],
@@ -355,15 +355,16 @@
     },
     sohbet: {
       cat:"Kayıtlar & Sohbet",
-      title:"Sohbet, BBCode Araç Çubuğu ve 8 Dil Çeviri",
-      summary:"Yabancı oyuncularla veya büyük topluluklarla doğrudan panel içinden iletişim kur.",
+      title:"Sohbet, BBCode Araç Çubuğu ve Otomatik Dil Çevirisi",
+      summary:"Yabancı oyuncularla veya büyük topluluklarla doğrudan panel içinden iletişim kur; gelen mesajların dili otomatik algılanıp anında çevrilir.",
       bullets:[
         "Sunucu ve kanal sohbetini aynı yerden takip etme ve yazma",
         "BBCode biçimlendirme araç çubuğu (kalın, italik, renk, bağlantı)",
-        "Gelen sohbet mesajlarını tek tıkla 8 farklı dile çevirme",
+        "Gelen mesajların dilini otomatik algılayıp anında seçili dile çevirme ([EN], [DE], [PT] etiketiyle)",
+        "Gönderirken tek tıkla hedef dile çevirip gönderme",
         "Hızlı veya flood korumalı güvenli modda toplu dürtme ve toplu özel mesaj"
       ],
-      tip:"Çok uluslu oyun klanlarında gelen mesajın yanındaki çeviri düğmesiyle farklı dillerdeki oyuncuları anında anlayabilirsin.",
+      tip:"Çok uluslu klanlarda başkasının yazdığı yabancı mesajlar otomatik dil algılamasıyla anında Türkçe'ye çevrilir; sen de karşı tarafın dilinde yanıt gönderebilirsin.",
       shot:"kanal-sohbeti"
     },
     ssh: {
