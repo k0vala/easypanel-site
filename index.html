@@ -63,7 +63,7 @@
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "Windows 10, Windows 11",
       "inLanguage": "tr",
-      "softwareVersion": "2.9.4",
+      "softwareVersion": "2.9.8",
       "author": { "@type": "Person", "name": "thedoctor" },
       "isPartOf": { "@id": "https://easypanel.tr/#website" }
     },
@@ -168,7 +168,7 @@
           </a>
           <button type="button" class="btn lg" id="heroPlayBtn">
             <svg viewBox="0 0 24 24"><polygon points="7 5 19 12 7 19" fill="currentColor" stroke="none"/></svg>
-            Tanıtımı izle (1:08)
+            Tanıtımı izle
           </button>
         </div>
         <div class="hero-checks">
@@ -182,9 +182,9 @@
         <div class="app-frame-bar">
           <div class="app-frame-title">
             <img src="assets/logo.png" alt="" width="16" height="16">
-            <span id="heroFrameTitle">EasyPanel — Tanıtım Videosu (1:08)</span>
+            <span id="heroFrameTitle">EasyPanel — Tanıtım Videosu</span>
           </div>
-          <span id="heroFrameHint">1080p HD · Sesli izle</span>
+          <span id="heroFrameHint"></span>
         </div>
         <div class="app-frame-stage is-video" id="heroStage">
           <div class="hero-video-wrap" id="heroVideoWrap">
@@ -199,7 +199,6 @@
                 </span>
                 <span class="hero-play-text">
                   <b>Tanıtım Videosunu İzle</b>
-                  <small>1:08 · 1080p HD · Sesli</small>
                 </span>
               </span>
             </button>
@@ -211,7 +210,7 @@
           </span>
         </div>
         <div class="hero-switcher" role="tablist" aria-label="Tanıtım videosu ve ekran önizlemesi">
-          <button type="button" class="on" data-shot="video">&#9654; Tanıtım (1:08)</button>
+          <button type="button" class="on" data-shot="video">&#9654; Tanıtım</button>
           <button type="button" data-shot="genel-bakis">Genel Bakış</button>
           <button type="button" data-shot="banlar-kalkan">Ban Kalkanı</button>
           <button type="button" data-shot="kayitli-kisiler">Yan Hesaplar</button>
@@ -708,7 +707,7 @@
   <div class="wrap">
     <div class="section-head">
       <div>
-        <span class="eyebrow">Güncelleme Notları · v2.9.3</span>
+        <span class="eyebrow">Güncelleme Notları · v2.9.8</span>
         <h2>Son sürümlerde neler değişti?</h2>
         <p class="section-sub">Yeni araçlar, kullanım kolaylıkları ve güvenlik iyileştirmeleri düzenli olarak uygulama içinden otomatik dağıtılır.</p>
       </div>
@@ -717,9 +716,9 @@
 
     <div class="steps-grid reveal">
       <div class="step-card">
-        <span class="step-num">v2.9.3 · GÜNCEL</span>
-        <h3>Hız İyileştirmesi, Aynı IP Paneli &amp; Sohbet Akışı</h3>
-        <p>GDI Font sızıntıları giderildi, gizli bölüm çizimleri kaldırıldı, toplu disk yazımı ve 5–10× hızlı tablo ekleme ile kasma çözüldü. Veritabanında <b>Aynı IP'deki Diğer Hesaplar</b> sütunu ve alt paneli eklendi; sohbet mesajları <b>aşağı doğru</b> akacak şekilde düzeltildi.</p>
+        <span class="step-num">v2.9.8 · GÜNCEL</span>
+        <h3>Odadan Odaya Toplu Çekme &amp; Otomatik Sohbet Çevirisi</h3>
+        <p>Bir odadaki (isteğe bağlı alt kanallar dahil) herkesi <b>tek komutla başka bir odaya çekme</b> eklendi. Gelen sohbet mesajları dili otomatik algılanarak <b>[EN], [DE], [PT]</b> etiketiyle anında çevrilir.</p>
       </div>
       <div class="step-card">
         <span class="step-num">v2.9.4</span>
@@ -727,9 +726,9 @@
         <p><b>Banlar &amp; Güvenlik Kalkanı</b> ile canlı /24 ban kaçağı ve VPN/Proxy tespiti, otomatik kick/ban, tek tıkla Tam Ban, asla silinmeyen <b>Ban Geçmişi (Kalıcı)</b> ve panel kapalıyken atılan ban/kick'lerin sunucu logundan kurtarılması eklendi.</p>
       </div>
       <div class="step-card">
-        <span class="step-num">v2.9.1</span>
-        <h3>10 Yeni İleri Sunucu Aracı &amp; Uygulama İçi Ticket</h3>
-        <p><b>Client Veritabanı (+CSV)</b>, <b>SSH Tüneli</b>, <b>İzin Bulucu</b>, <b>Rol Karşılaştırma</b>, <b>Sunucular Arası Rol Kopyalama</b>, <b>Toplu Kanal Oluşturma</b>, <b>Sanal Sunucular (Instance + gm)</b>, <b>Medya Galerisi</b>, <b>Ham Konsol</b>, <b>Canlı İstatistik Şeridi</b> ve uygulama içi ticket eklendi.</p>
+        <span class="step-num">v2.9.3</span>
+        <h3>Hız İyileştirmesi, Aynı IP Paneli &amp; Sohbet Akışı</h3>
+        <p>GDI Font sızıntıları giderildi, gizli bölüm çizimleri kaldırıldı, toplu disk yazımı ve 5–10× hızlı tablo ekleme ile kasma çözüldü. Veritabanında <b>Aynı IP'deki Diğer Hesaplar</b> sütunu ve alt paneli eklendi; sohbet mesajları <b>aşağı doğru</b> akacak şekilde düzeltildi.</p>
       </div>
     </div>
   </div>
@@ -914,7 +913,15 @@
     <div class="modal-body">
       <div class="cl-group">
         <div class="cl-item">
-          <div class="cl-head"><span class="cl-ver">v2.9.4</span><span class="cl-date">Güncel</span></div>
+          <div class="cl-head"><span class="cl-ver">v2.9.8</span><span class="cl-date">Güncel</span></div>
+          <b>Odadan Odaya Toplu Çekme &amp; Otomatik Sohbet Çevirisi</b>
+          <ul>
+            <li><b>Odadan Odaya Çekme:</b> Kanallar ve Kullanıcılar bölümlerinden herhangi bir odadaki (isteğe bağlı alt kanallar dahil) tüm kişileri tek komutla seçilen başka bir odaya taşıma.</li>
+            <li><b>Otomatik Sohbet Çevirisi:</b> Gelen mesajların dilini otomatik algılayarak [EN], [DE], [PT] gibi dil etiketiyle anında çevirme şeridi.</li>
+          </ul>
+        </div>
+        <div class="cl-item">
+          <div class="cl-head"><span class="cl-ver">v2.9.4</span><span class="cl-date">Önceki güncelleme</span></div>
           <b>Ban Kalkanı (/24 + VPN), Kalıcı Ban &amp; Kick Arşivi ve Siteden Üyelik</b>
           <ul>
             <li><b>Banlar &amp; Güvenlik Kalkanı:</b> Canlı /24 ban kaçağı ve VPN/Proxy tespiti, otomatik uyarı/kick/ban kalkanı, çevrimiçileri tarama ve tek tıkla <b>Tam Ban</b> (IP + tüm yan UID'ler).</li>

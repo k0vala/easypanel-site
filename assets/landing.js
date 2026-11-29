@@ -143,8 +143,8 @@
       if (heroImg) heroImg.classList.add("hidden");
       if (heroZoomBadge) heroZoomBadge.classList.add("hidden");
       if (heroStage) { heroStage.classList.add("is-video"); heroStage.removeAttribute("title"); }
-      if (heroTitle) heroTitle.textContent = "EasyPanel — Tanıtım Videosu (1:08)";
-      if (heroHint) heroHint.textContent = "1080p HD · Sesli izle";
+      if (heroTitle) heroTitle.textContent = "EasyPanel — Tanıtım Videosu";
+      if (heroHint) heroHint.textContent = "";
       return;
     }
     const s = SHOTS.find(x => x.key === key);
@@ -308,6 +308,7 @@
       bullets:[
         "Tam kanal düzenleyici: ad, konu, açıklama, şifre, kodek, kalite, Talk Power ve kalıcılık ayarları",
         "Toplu kanal oluşturma: tek şablondan numaralı odalar veya çok satırlı liste ile onlarca odayı tek seferde aç",
+        "Odadan odaya toplu çekme: bir odadaki (isteğe bağlı alt kanallar dahil) herkesi tek komutla başka bir odaya taşı",
         "Toplu ad biçimi: tüm kanal adlarına kalın/italik/özel yazı stili uygula ve istediğin an geri al",
         "Tek tek veya toplu kanal simgesi atama ve sürükle-taşı desteği"
       ],
