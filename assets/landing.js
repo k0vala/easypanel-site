@@ -123,25 +123,74 @@
     { key:"sohbet", label:"Sunucu Sohbeti", img:"assets/sohbet.webp?v=2", w:1650, h:1068, desc:"Sunucu, kanal ve özel sohbet sekmeleri; güvenli modda toplu mesaj ve dürtme." }
   ];
 
-  /* ── Hero Preview Switcher ── */
+  /* ── Hero Preview Switcher (Video + Screenshots) ── */
   const heroImg = $("heroShotImg");
   const heroTitle = $("heroFrameTitle");
-  let heroShotKey = "genel-bakis";
+  const heroHint = $("heroFrameHint");
+  const heroStage = $("heroStage");
+  const heroVideoWrap = $("heroVideoWrap");
+  const heroVideo = $("heroVideo");
+  const heroPlayOverlay = $("heroPlayOverlay");
+  const heroZoomBadge = $("heroZoomBadge");
+  const heroPlayBtn = $("heroPlayBtn");
+  let heroShotKey = "video";
+
+  function selectHeroTab(key){
+    heroShotKey = key;
+    document.querySelectorAll(".hero-switcher button").forEach(b => b.classList.toggle("on", b.dataset.shot === key));
+    if (key === "video") {
+      if (heroVideoWrap) heroVideoWrap.classList.remove("hidden");
+      if (heroImg) heroImg.classList.add("hidden");
+      if (heroZoomBadge) heroZoomBadge.classList.add("hidden");
+      if (heroStage) { heroStage.classList.add("is-video"); heroStage.removeAttribute("title"); }
+      if (heroTitle) heroTitle.textContent = "EasyPanel — Tanıtım Videosu (1:08)";
+      if (heroHint) heroHint.textContent = "1080p HD · Sesli izle";
+      return;
+    }
+    const s = SHOTS.find(x => x.key === key);
+    if (!s || !heroImg) return;
+    if (heroVideo && !heroVideo.paused) heroVideo.pause();
+    if (heroVideoWrap) heroVideoWrap.classList.add("hidden");
+    heroImg.classList.remove("hidden");
+    if (heroZoomBadge) heroZoomBadge.classList.remove("hidden");
+    if (heroStage) { heroStage.classList.remove("is-video"); heroStage.title = "Tam ekran aç"; }
+    heroImg.src = s.img;
+    heroImg.width = s.w;
+    heroImg.height = s.h;
+    heroImg.alt = "EasyPanel — " + s.label;
+    if (heroTitle) heroTitle.textContent = "EasyPanel — " + s.label;
+    if (heroHint) heroHint.textContent = "Önizlemek için tıkla";
+  }
+
+  function playHeroVideo(){
+    selectHeroTab("video");
+    if (heroVideoWrap) heroVideoWrap.classList.add("playing");
+    if (heroVideo) {
+      heroVideo.controls = true;
+      const p = heroVideo.play();
+      if (p && p.catch) p.catch(() => {});
+    }
+  }
+
   document.querySelectorAll(".hero-switcher button").forEach(btn => {
-    btn.onclick = () => {
-      const s = SHOTS.find(x => x.key === btn.dataset.shot);
-      if (!s || !heroImg) return;
-      heroShotKey = s.key;
-      document.querySelectorAll(".hero-switcher button").forEach(b => b.classList.toggle("on", b === btn));
-      heroImg.src = s.img;
-      heroImg.width = s.w;
-      heroImg.height = s.h;
-      heroImg.alt = "EasyPanel — " + s.label;
-      if (heroTitle) heroTitle.textContent = "EasyPanel — " + s.label;
-    };
+    btn.onclick = () => selectHeroTab(btn.dataset.shot);
   });
-  if ($("heroStage")) {
-    $("heroStage").onclick = () => openLightbox(SHOTS.findIndex(x => x.key === heroShotKey));
+  if (heroPlayOverlay) heroPlayOverlay.onclick = playHeroVideo;
+  if (heroPlayBtn) {
+    heroPlayBtn.onclick = () => {
+      if ($("tanitim")) $("tanitim").scrollIntoView({ behavior:"smooth", block:"center" });
+      playHeroVideo();
+    };
+  }
+  if (heroVideo) {
+    heroVideo.addEventListener("play", () => { if (heroVideoWrap) heroVideoWrap.classList.add("playing"); });
+    heroVideo.addEventListener("ended", () => { if (heroVideoWrap) heroVideoWrap.classList.remove("playing"); });
+  }
+  if (heroStage) {
+    heroStage.onclick = () => {
+      if (heroShotKey === "video") return;
+      openLightbox(SHOTS.findIndex(x => x.key === heroShotKey));
+    };
   }
 
   /* ── Gallery Showcase + Lightbox ── */
