@@ -1722,7 +1722,7 @@ function openMenu(btn, p){
 
 // ---------------------------------------------------------------- abonelik penceresi
 let subP = null, subMode = "days";
-[7,15,30,60,90,180,365].forEach(n => { const b = el("button",null,n===365?"1 yıl":n+" gün"); b.onclick = () => { $("days").value=n; subPreview(); }; $("dayChips").append(b); });
+[2,7,15,30,60,90,180,365].forEach(n => { const b = el("button",null,n===2?"48 saat (Deneme)":n===365?"1 yıl":n+" gün"); b.onclick = () => { $("days").value=n; subPreview(); }; $("dayChips").append(b); });
 $("modeDays").onclick = () => setMode("days"); $("modeRange").onclick = () => setMode("range");
 $("days").oninput = subPreview; $("rStart").oninput = subPreview; $("rEnd").oninput = subPreview;
 $("days").addEventListener("keydown", e => { if (e.key==="Enter") $("subOk").click(); });

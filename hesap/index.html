@@ -103,7 +103,7 @@
         <label>TeamSpeak adın <span class="muted" style="font-weight:400">(isteğe bağlı)</span></label><input id="sTs" type="text" maxlength="30" placeholder="ör. Burak">
         <button class="btn primary wide" id="sBtn">Kayıt ol</button>
         <div class="msg" id="sMsg"></div>
-        <p class="fieldhint" style="margin-top:10px">Kayıt sonrası e-postana onay bağlantısı gönderilir. Onayladıktan sonra hesabın açılır ve doğrudan ticket oluşturarak satın alım yapabilirsin.</p>
+        <p class="fieldhint" style="margin-top:10px">Kayıt sonrası e-postana onay bağlantısı gönderilir. Onayladıktan sonra <b>48 saat ücretsiz deneme</b> sürenin tanımlanması için hesap panelinden ticket açman gerekmektedir.</p>
       </div>
     </div>
   </div>
@@ -117,7 +117,7 @@
       <div class="csteps">
         <div><b>1</b><span>Gelen kutundaki (ve <strong>spam / gereksiz</strong> klasöründeki) EasyPanel onay e-postasını aç.</span></div>
         <div><b>2</b><span>E-postadaki <strong>onay bağlantısına tıkla</strong> — hesabın anında doğrulanıp açılır.</span></div>
-        <div><b>3</b><span>Açılan <strong>Hesabım</strong> panelinde <strong>Yeni ticket</strong> açarak abonelik satın alabilirsin.</span></div>
+        <div><b>3</b><span>Açılan <strong>Hesabım</strong> panelinde <strong>48 saat ücretsiz deneme</strong> sürenin tanımlanması için <strong>ticket açman gerekmektedir</strong> (yönetici tanımlayınca denemen başlar).</span></div>
       </div>
       <button class="btn primary wide" id="cResend">Onay e-postasını tekrar gönder</button>
       <button class="btn wide" id="cBack" style="margin-top:8px">Giriş ekranına dön</button>
@@ -516,8 +516,8 @@ function renderAccount(){
     const b = el("button","btn primary small","Yenilemek için ticket aç"); b.onclick = () => openNewTicket("Abonelik yenileme", "Merhaba, EasyPanel aboneliğimi yenilemek istiyorum.\nKullanıcı adım: " + me.username);
     cta.append(b);
   } else {
-    big.textContent = "Aboneliğin yok"; small.textContent = "Yeni kullanıcılara 48 saat ücretsiz deneme tanımlanır. Deneme veya abonelik için hemen ticket açabilirsin.";
-    const tBtn = el("button","btn primary small","48 saat ücretsiz deneme iste"); tBtn.onclick = () => openNewTicket("48 saat ücretsiz deneme talebi", "Merhaba, EasyPanel 48 saat ücretsiz deneme talep ediyorum.\nKullanıcı adım: " + me.username);
+    big.textContent = "Aboneliğin yok"; small.textContent = "48 saat ücretsiz deneme sürenin tanımlanması için aşağıdan ticket açman gerekmektedir. Yönetici onayladıktan sonra EasyPanel.exe indirme bağlantısı hesabında hemen açılır.";
+    const tBtn = el("button","btn primary small","48 saat ücretsiz deneme için ticket aç"); tBtn.onclick = () => openNewTicket("48 saat ücretsiz deneme talebi", "Merhaba, 48 saat ücretsiz deneme süremi tanımlamanızı rica ediyorum.\nKullanıcı adım: " + me.username);
     const b = el("button","btn small","Abonelik satın al"); b.onclick = () => openNewTicket("Abonelik satın alma", "Merhaba, EasyPanel aboneliği satın almak istiyorum.\nKullanıcı adım: " + me.username);
     cta.append(tBtn, b);
   }
@@ -531,7 +531,12 @@ function renderAccount(){
 async function loadRelease(){
   const box = $("dl"); box.innerHTML = "";
   const st = subState();
-  if (!(st === "active" || st === "soon")) { box.textContent = "Programı indirmek için aktif abonelik gerekiyor."; return; }
+  if (!(st === "active" || st === "soon")) {
+    box.textContent = st === "none"
+      ? "48 saat ücretsiz deneme sürenin tanımlanması için aşağıdan ticket açman gerekmektedir. Yönetici onayladığında EasyPanel.exe indirme bağlantısı burada açılır."
+      : "Programı indirmek için aktif abonelik gerekiyor.";
+    return;
+  }
   let rel = null;
   try { const rows = await api("GET","/rest/v1/app_releases?select=version,notes,file_path,created_at&order=created_at.desc&limit=1"); rel = rows && rows[0]; } catch(e){}
   if (!rel) { box.textContent = "İndirilebilir sürüm henüz yüklenmedi. Destek talebi (ticket) açarak bilgi alabilirsin."; return; }
@@ -561,9 +566,16 @@ async function loadTickets(){
   try { tickets = await api("GET","/rest/v1/tickets?select=*&order=updated_at.desc") || []; }
   catch(e){ tickets = []; if (/tickets|PGRST205/.test(e.message)) { $("tickets").innerHTML = ""; $("tickets").append(el("div","muted","Destek sistemi henüz kurulmadı.")); return; } }
   renderTickets();
+  if (me && subState() === "none" && $("banner").classList.contains("hidden")) {
+    if (!tickets.length) {
+      banner("48 saat ücretsiz deneme sürenin hesabına tanımlanması için aşağıdan ticket açman gerekmektedir.", true);
+    } else if (tickets.some(t => t.status !== "closed")) {
+      banner("Destek talebin alındı! Yönetici tanımladığında 48 saat ücretsiz deneme süren başlayacak ve indirme bağlantısı açılacaktır.", true);
+    }
+  }
   if (location.hash === "#destek") {
     if (me && subState() === "none" && !tickets.length && $("newTicket").classList.contains("hidden")) {
-      openNewTicket("Abonelik satın alma", "Merhaba, EasyPanel aboneliği satın almak istiyorum.\nKullanıcı adım: " + me.username);
+      openNewTicket("48 saat ücretsiz deneme talebi", "Merhaba, 48 saat ücretsiz deneme süremi tanımlamanızı rica ediyorum.\nKullanıcı adım: " + me.username);
     } else {
       $("destek").scrollIntoView({behavior:"smooth"});
     }
