@@ -228,7 +228,7 @@ function setAuthTab(mode){
   $("fSignup").classList.toggle("hidden", !isSignup);
   $("authTitle").textContent = isSignup ? "Yeni hesap oluştur" : "Hesabına gir";
   $("authSub").textContent = isSignup
-    ? "Üye ol, e-postanı onayla ve hemen ticket açarak satın al"
+    ? "Üye ol, e-postanı onayla ve ticket açarak 48 saat ücretsiz dene"
     : "E-posta ve şifrenle giriş yap — site ve program aynı hesabı kullanır";
   $("lMsg").textContent = ""; $("sMsg").textContent = "";
   setTimeout(() => $(isSignup ? "sUser" : "lEmail").focus(), 30);
@@ -516,9 +516,10 @@ function renderAccount(){
     const b = el("button","btn primary small","Yenilemek için ticket aç"); b.onclick = () => openNewTicket("Abonelik yenileme", "Merhaba, EasyPanel aboneliğimi yenilemek istiyorum.\nKullanıcı adım: " + me.username);
     cta.append(b);
   } else {
-    big.textContent = "Aboneliğin yok"; small.textContent = "Programı kullanmak için abonelik gerekiyor. Satın alma yalnızca ticket üzerinden yapılır.";
-    const b = el("button","btn primary small","Satın al / Abonelik talebi aç"); b.onclick = () => openNewTicket("Abonelik satın alma", "Merhaba, EasyPanel aboneliği satın almak istiyorum.\nKullanıcı adım: " + me.username);
-    cta.append(b);
+    big.textContent = "Aboneliğin yok"; small.textContent = "Yeni kullanıcılara 48 saat ücretsiz deneme tanımlanır. Deneme veya abonelik için hemen ticket açabilirsin.";
+    const tBtn = el("button","btn primary small","48 saat ücretsiz deneme iste"); tBtn.onclick = () => openNewTicket("48 saat ücretsiz deneme talebi", "Merhaba, EasyPanel 48 saat ücretsiz deneme talep ediyorum.\nKullanıcı adım: " + me.username);
+    const b = el("button","btn small","Abonelik satın al"); b.onclick = () => openNewTicket("Abonelik satın alma", "Merhaba, EasyPanel aboneliği satın almak istiyorum.\nKullanıcı adım: " + me.username);
+    cta.append(tBtn, b);
   }
   const kv = $("kv"); kv.innerHTML = "";
   const add = (k, v) => { kv.append(el("span", null, k), el("span", null, v || "—")); };

@@ -103,22 +103,24 @@
     }
   });
 
-  /* ── Screenshot Catalog (14 screens) ── */
+  /* ── Screenshot Catalog (16 screens — v2.9.4 Retina) ── */
   const SHOTS = [
-    { key:"genel-bakis", label:"Genel Bakış", img:"assets/genel-bakis.webp", w:1100, h:712, desc:"Çevrimiçi kullanıcılar, kanallar, roller, kayıtlı kişi sayısı, canlı ping / paket kaybı / bant genişliği ve son olaylar tek ekranda." },
-    { key:"roller", label:"Roller", img:"assets/roller.webp", w:1100, h:712, desc:"Yetkinin yettiği roller otomatik listelenir. Tek tek veya toplu rol ver/al, rol baloncuğundan tek tıkla rol geri al." },
-    { key:"rol-filtresi", label:"Rol Filtresi", img:"assets/rol-filtresi.webp", w:1100, h:712, desc:"Birden fazla rol seçip VE / VEYA mantığıyla kullanıcıları anında filtrele ve seçilenlere toplu işlem uygula." },
-    { key:"kullanicilar", label:"Kullanıcılar", img:"assets/kullanicilar.webp", w:1100, h:615, desc:"Çevrimiçi kullanıcılar, Client ID, DB ID, IP ve Unique ID tek tabloda; taşı, dürt, mesaj at, at veya banla." },
-    { key:"kanal-duzenleyici", label:"Kanal Düzenleyici", img:"assets/kanal-duzenleyici.webp", w:1100, h:712, desc:"Kanal ağacı, sürükle-taşı, simge atama, şifre/kodek/Talk Power ayarları ve toplu kanal oluşturma." },
-    { key:"toplu-kanal-adi", label:"Toplu Kanal Adı", img:"assets/toplu-kanal-adi.webp", w:996, h:659, desc:"Tüm kanal adlarını kalın/italik/özel yazı stiliyle tek seferde biçimlendir; istediğin an tek tıkla eski hâline al." },
-    { key:"izinler", label:"İzinler (265+)", img:"assets/izinler.webp", w:1100, h:631, desc:"TeamSpeak izin penceresinin tamamı Türkçe açıklamalarıyla. İzin bulucu, rol karşılaştırma ve sunucular arası kopyalama dahil." },
-    { key:"kisi-izinleri", label:"Kişi İzinleri", img:"assets/kisi-izinleri.webp", w:1100, h:712, desc:"Kişiye özel izinler, kanal izinleri ve kanal grupları aynı tutarlı arayüzde yönetilir." },
-    { key:"guc-onizleme", label:"Güç Önizleme", img:"assets/guc-onizleme.webp", w:996, h:719, desc:"Bir rolün veya kişinin gücünü değiştirmeden önce o güçle hangi rolleri verip alabileceğini canlı gör." },
-    { key:"rol-kayitlari", label:"Rol Kayıtları", img:"assets/rol-kayitlari.webp", w:1100, h:615, desc:"Hangi rolü kimin kime verdiğinin ve geri aldığının kalıcı zaman damgalı arşivi." },
-    { key:"kickler", label:"Kick Kayıtları", img:"assets/kickler.webp", w:1100, h:712, desc:"Sunucudan ve kanaldan atılanlar (kim, kimi, neden, ne zaman) otomatik kaydedilir." },
-    { key:"mikrofon-kayitlari", label:"Mikrofon Kayıtları", img:"assets/mikrofon-kayitlari.webp", w:1100, h:712, desc:"Mikrofonunu devre dışı bırakanların anlık listesi ve geçmiş süre takibi." },
-    { key:"kanal-sohbeti", label:"Kanal Sohbeti", img:"assets/kanal-sohbeti.webp", w:1100, h:615, desc:"BBCode biçimlendirme araç çubuğu ve gelen mesajları tek tıkla 8 dile çevirme." },
-    { key:"sohbet", label:"Sunucu Sohbeti", img:"assets/sohbet.webp", w:1100, h:712, desc:"Sunucu geneli sohbet, toplu dürtme ve güvenli modda toplu özel mesaj gönderimi." }
+    { key:"genel-bakis", label:"Genel Bakış", img:"assets/genel-bakis.webp?v=2", w:1650, h:1068, desc:"Çoklu sunucu sekmeleri, çevrimiçi kullanıcılar, kanallar, roller, kayıtlı kişi sayısı, canlı ping / paket kaybı / bant genişliği ve son olaylar tek ekranda." },
+    { key:"banlar-kalkan", label:"Banlar & Kalkan", img:"assets/banlar-kalkan.webp?v=2", w:1650, h:1068, desc:"Aktif banlar, asla silinmeyen Ban Geçmişi (Kalıcı), canlı /24 ban kaçağı ve VPN/Proxy tespiti, tek tıkla Tam Ban." },
+    { key:"kayitli-kisiler", label:"Kayıtlı Kişiler", img:"assets/kayitli-kisiler.webp?v=2", w:1650, h:1068, desc:"Client Veritabanı, silinmeyen eski isim geçmişi, Aynı IP ×N yan hesap sütunu, alt detay şeridi ve Hepsini banla." },
+    { key:"roller", label:"Roller", img:"assets/roller.webp?v=2", w:1650, h:1068, desc:"Yetkinin yettiği roller otomatik listelenir. Sürükle-bırak veya toplu rol ver/al, rol baloncuğundan tek tıkla rol geri al." },
+    { key:"rol-filtresi", label:"Rol Filtresi", img:"assets/rol-filtresi.webp?v=2", w:1650, h:1068, desc:"Birden fazla rol seçip VE / VEYA mantığıyla kullanıcıları anında filtrele ve seçilenlere toplu işlem uygula." },
+    { key:"kullanicilar", label:"Kullanıcılar", img:"assets/kullanicilar.webp?v=2", w:1650, h:1068, desc:"Çevrimiçi kullanıcılar, Client ID, DB ID, IP ve Unique ID tek tabloda; taşı, dürt, mesaj at, kickle veya Tam Ban uygula." },
+    { key:"kanal-duzenleyici", label:"Kanal Düzenleyici", img:"assets/kanal-duzenleyici.webp?v=2", w:1650, h:1068, desc:"Kanal ağacı, sürükle-taşı, simge atama, şifre/kodek/Talk Power ayarları ve şablondan toplu kanal oluşturma." },
+    { key:"toplu-kanal-adi", label:"Toplu Kanal Adı", img:"assets/toplu-kanal-adi.webp?v=2", w:1650, h:1068, desc:"Tüm kanal adlarını kalın/italik/özel yazı stiliyle tek seferde biçimlendir; istediğin an tek tıkla eski hâline al." },
+    { key:"izinler", label:"İzinler (265+)", img:"assets/izinler.webp?v=2", w:1650, h:1068, desc:"265+ TeamSpeak izni tamamen Türkçe açıklamalarıyla. İzin bulucu, rol karşılaştırma ve sunucular arası kopyalama dahil." },
+    { key:"kisi-izinleri", label:"Kişi İzinleri", img:"assets/kisi-izinleri.webp?v=2", w:1650, h:1068, desc:"Kişiye özel izinler, kanal izinleri ve kanal grupları aynı tutarlı arayüzde yönetilir." },
+    { key:"guc-onizleme", label:"Güç Önizleme", img:"assets/guc-onizleme.webp?v=2", w:1650, h:1068, desc:"Bir rolün veya kişinin gücünü değiştirmeden önce o güçle hangi rolleri verip alabileceğini canlı gör." },
+    { key:"rol-kayitlari", label:"Rol Kayıtları", img:"assets/rol-kayitlari.webp?v=2", w:1650, h:1068, desc:"Hangi rolü kimin kime verdiğinin ve geri aldığının kalıcı zaman damgalı arşivi — panel kapalıyken yapılanlar da kurtarılır." },
+    { key:"kickler", label:"Kick Kayıtları", img:"assets/kickler.webp?v=2", w:1650, h:1068, desc:"Sunucudan ve kanaldan atılanlar (kim, kimi, neden, ne zaman) asla silinmeden kalıcı kaydedilir." },
+    { key:"mikrofon-kayitlari", label:"Mikrofon Kayıtları", img:"assets/mikrofon-kayitlari.webp?v=2", w:1650, h:1068, desc:"Mikrofonunu devre dışı bırakanların anlık listesi ve geçmiş süre takibi." },
+    { key:"kanal-sohbeti", label:"Sohbet & Çeviri", img:"assets/kanal-sohbeti.webp?v=2", w:1650, h:1068, desc:"Aşağı akan modern sohbet, BBCode araç çubuğu ve gelen/giden mesajları tek tıkla 8 dile çevirme." },
+    { key:"sohbet", label:"Sunucu Sohbeti", img:"assets/sohbet.webp?v=2", w:1650, h:1068, desc:"Sunucu, kanal ve özel sohbet sekmeleri; güvenli modda toplu mesaj ve dürtme." }
   ];
 
   /* ── Hero Preview Switcher ── */
