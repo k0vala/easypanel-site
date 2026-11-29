@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TS3 Otomatik Sohbet Çevirisi, BBCode ve Toplu Dürtme/Mesaj | EasyPanel</title>
+<meta name="description" content="TeamSpeak 3 sohbetinde gelen yabancı mesajları otomatik dil algılayarak anında çevir, 8 dilde mesaj gönder ve flood korumalı toplu dürtme/mesaj kullan.">
+<meta name="keywords" content="ts3 sohbet çeviri, ts3 toplu dürtme, ts3 toplu mesaj, ts3 bbcode, teamspeak 3 otomatik çeviri">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://easypanel.tr/ts3-sohbet-ceviri/">
+<meta name="theme-color" content="#2563eb">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="EasyPanel">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:url" content="https://easypanel.tr/ts3-sohbet-ceviri/">
+<meta property="og:title" content="TS3 Otomatik Sohbet Çevirisi, BBCode ve Toplu Dürtme/Mesaj | EasyPanel">
+<meta property="og:description" content="TeamSpeak 3 sohbetinde gelen yabancı mesajları otomatik dil algılayarak anında çevir, 8 dilde mesaj gönder ve flood korumalı toplu dürtme/mesaj kullan.">
+<meta property="og:image" content="https://easypanel.tr/assets/kanal-sohbeti.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TS3 Otomatik Sohbet Çevirisi, BBCode ve Toplu Dürtme/Mesaj | EasyPanel">
+<meta name="twitter:description" content="TeamSpeak 3 sohbetinde gelen yabancı mesajları otomatik dil algılayarak anında çevir, 8 dilde mesaj gönder ve flood korumalı toplu dürtme/mesaj kullan.">
+<meta name="twitter:image" content="https://easypanel.tr/assets/kanal-sohbeti.png">
+<link rel="icon" type="image/png" href="../assets/logo.png">
+<link rel="apple-touch-icon" href="../assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/landing.css?v=3">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "EasyPanel",
+          "item": "https://easypanel.tr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Sohbet & Çeviri",
+          "item": "https://easypanel.tr/ts3-sohbet-ceviri/"
+        }
+      ]
+    },
+    {
+      "@type": "TechArticle",
+      "headline": "TS3 Otomatik Sohbet Çevirisi ve Toplu Dürtme / Mesaj",
+      "description": "TeamSpeak 3 sohbetinde gelen yabancı mesajları otomatik dil algılayarak anında çevir, 8 dilde mesaj gönder ve flood korumalı toplu dürtme/mesaj kullan.",
+      "url": "https://easypanel.tr/ts3-sohbet-ceviri/",
+      "image": "https://easypanel.tr/assets/kanal-sohbeti.png",
+      "inLanguage": "tr-TR",
+      "dateModified": "2026-11-30",
+      "author": {
+        "@type": "Person",
+        "name": "thedoctor"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "EasyPanel",
+        "url": "https://easypanel.tr/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Yabancı kullanıcıların yazdığı mesajları Türkçe görebilir miyim?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Evet. Sohbet bölümündeki otomatik çeviri şeridi açıkken yabancı dilde gelen mesajların dili otomatik algılanır ve anında Türkçe'ye çevrilir."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Toplu dürtme veya toplu özel mesaj atarken flood ban yer miyim?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "EasyPanel'de toplu gönderim için güvenli (flood korumalı) hız seçeneği bulunur; mesajları aralıklarla kuyruklayarak sunucu anti-flood sınırına takılmanı önler."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="scroll-progress" id="scrollBar" aria-hidden="true"></div>
+
+<header class="site-nav" id="siteNav">
+  <div class="nav-row">
+    <a class="brand" href="../">
+      <img src="../assets/logo.png" alt="EasyPanel logosu" width="32" height="32">
+      <span>EasyPanel</span>
+      <span class="beta-badge">BETA</span>
+    </a>
+    <nav class="nav-links" aria-label="Menü">
+      <a href="../">Ana sayfa</a>
+      <a href="../ts3-panel/">TS3 Panel</a>
+      <a href="../ts3-izin-rehberi/">265+ İzin</a>
+      <a href="../yatqa-alternatifi/">Karşılaştırma</a>
+      <a href="../kilavuz/">Kılavuz</a>
+      <a href="../guncellemeler/">Güncellemeler</a>
+    </nav>
+    <div class="nav-actions">
+      <button type="button" class="icon-btn" id="themeBtn" aria-label="Tema değiştir"></button>
+      <a class="btn primary small" href="../hesap/#kayit">48 Saat Ücretsiz Dene</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero" style="padding:52px 0 38px">
+  <div class="wrap">
+    <div class="hero-meta"><a href="../">EasyPanel</a> <span>/</span> Sohbet &amp; Çeviri <span>·</span> v2.9.8</div>
+    <h1 style="max-width:860px">TS3 Otomatik Sohbet Çevirisi ve Toplu Dürtme / Mesaj</h1>
+    <p class="hero-lead" style="max-width:760px">Yabancı oyuncularla dil bariyeri olmadan konuş: gelen mesajlar otomatik çevrilir, duyuruların BBCode ve flood korumalı kuyrukla tek tıkla herkese ulaşır.</p>
+    <div class="hero-cta">
+      <a class="btn primary lg" href="../hesap/#kayit">48 Saat Ücretsiz Dene</a>
+      <a class="btn lg" href="../#ekranlar">Ekran görüntülerini gör</a>
+    </div>
+  </div>
+</section>
+
+
+<section class="section">
+  <div class="wrap">
+    <figure class="guide-shot" style="margin-bottom:28px">
+      <img src="../assets/kanal-sohbeti.webp?v=2" alt="EasyPanel TS3 Otomatik Sohbet Çevirisi ve BBCode Araç Çubuğu" width="1650" height="1068" loading="lazy">
+      <figcaption>EasyPanel Sohbet bölümü: gelen mesajlarda otomatik dil algılama, BBCode biçimlendirme ve 8 dilde anında çeviri.</figcaption>
+    </figure>
+    <div class="guide-grid">
+      <div class="guide-card">
+        <h3>Gelen Mesajlarda Otomatik Dil Algılama</h3>
+        <p>Çok uluslu klanlarda ve uluslararası sunucularda başkalarının yazdığı yabancı mesajların dili otomatik algılanır. Seçtiğin hedef dile çevrilip <code>[EN]</code>, <code>[DE]</code>, <code>[PT]</code> gibi dil etiketiyle doğrudan Çeviri sütununda gösterilir.</p>
+      </div>
+      <div class="guide-card">
+        <h3>Gönderirken Tek Tıkla 8 Dilde Çeviri</h3>
+        <p>Kendi Türkçe mesajını yazıp hedef dili seçerek tek tıkla İngilizce, Almanca, Rusça, Fransızca, İspanyolca, Portekizce veya Arapça'ya çevirip doğrudan sunucu ya da kanal sohbetine gönderebilirsin.</p>
+      </div>
+      <div class="guide-card">
+        <h3>Flood Korumalı Toplu Dürtme &amp; Özel Mesaj</h3>
+        <p>Sunucudaki herkese, bulunduğun odaya veya seçtiğin kişilere tek seferde duyuru mesajı ya da dürtme (poke) gönder. Akıllı hız seçimiyle TeamSpeak flood korumasına takılmadan güvenle iletir.</p>
+      </div>
+      <div class="guide-card">
+        <h3>BBCode Biçimlendirme Araç Çubuğu</h3>
+        <p><code>[b]</code>, <code>[i]</code>, <code>[color]</code>, <code>[url]</code> etiketlerini elle yazmak yerine tek tıkla kalın, renkli ve bağlantılı duyurular hazırla.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><div><span class="eyebrow">Sık Sorulanlar</span><h2>Merak Edilenler</h2></div></div>
+    <div class="faq-grid">
+      <details class="faq-item"><summary>Yabancı kullanıcıların yazdığı mesajları Türkçe görebilir miyim?</summary><p>Evet. Sohbet bölümündeki otomatik çeviri şeridi açıkken yabancı dilde gelen mesajların dili otomatik algılanır ve anında Türkçe'ye çevrilir.</p></details>
+      <details class="faq-item"><summary>Toplu dürtme veya toplu özel mesaj atarken flood ban yer miyim?</summary><p>EasyPanel'de toplu gönderim için güvenli (flood korumalı) hız seçeneği bulunur; mesajları aralıklarla kuyruklayarak sunucu anti-flood sınırına takılmanı önler.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><div><span class="eyebrow">Diğer Rehberler</span><h2>TeamSpeak 3 Yönetim Rehberleri</h2></div></div>
+    <div class="related-grid">
+      <a class="related-link" href="../ts3-panel/"><b>TS3 Panel (Genel Bakış)</b><span>TeamSpeak 3 için Türkçe Windows yönetim paneli: 18 bölüm, tek .exe.</span></a>
+      <a class="related-link" href="../ts3-izin-rehberi/"><b>265+ TS3 İzin Rehberi</b><span>Tüm TeamSpeak 3 izinlerinin Türkçe açıklamaları ve Güç Önizleme.</span></a>
+      <a class="related-link" href="../ts3-ban-kalkani/"><b>TS3 Ban Kalkanı (/24 + VPN)</b><span>Modem reset ban kaçağı, VPN/Proxy tespiti ve kalıcı ban arşivi.</span></a>
+      <a class="related-link" href="../ts3-yan-hesap-tespiti/"><b>TS3 Yan Hesap &amp; Eski İsim</b><span>Aynı IP&#x27;deki yan hesapları ve kalıcı eski isim geçmişini anında yakala.</span></a>
+      <a class="related-link" href="../ts3-toplu-kanal-ve-rol/"><b>Toplu Kanal, Oda Çekme &amp; Rol</b><span>Onlarca kanal açma, odadan odaya çekme ve VE/VEYA toplu rol yönetimi.</span></a>
+      <a class="related-link" href="../clientquery-serverquery-rehberi/"><b>ClientQuery, ServerQuery &amp; SSH</b><span>API key alma, 10011 portu ve şifreli SSH tüneli kurulum rehberi.</span></a>
+      <a class="related-link" href="../yatqa-alternatifi/"><b>Panel Karşılaştırması</b><span>EasyPanel&#x27;in diğer popüler TS3 admin panellerine üstünlük tablosu.</span></a>
+      <a class="related-link" href="../kilavuz/"><b>Kullanım Kılavuzu (HTML &amp; PDF)</b><span>Tüm 18 bölümün adım adım Türkçe kullanım rehberi ve PDF indirme.</span></a>
+      <a class="related-link" href="../guncellemeler/"><b>Güncelleme Notları</b><span>v2.8.7&#x27;den v2.9.8&#x27;e kadar tüm EasyPanel sürüm notları.</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="cta-band">
+      <div>
+        <h2>EasyPanel'i 48 saat ücretsiz dene</h2>
+        <p>Siteden hesabını açıp e-postanı onayladıktan sonra Hesabım panelinden ticket açarak 48 saat ücretsiz denemeni hemen başlatabilirsin.</p>
+      </div>
+      <div class="cta-band-actions">
+        <a class="btn primary lg" href="../hesap/#kayit">48 Saat Ücretsiz Dene</a>
+        <a class="btn ghost-light lg" href="../">Ana sayfaya dön</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="../" style="margin-bottom:10px">
+          <img src="../assets/logo.png" alt="EasyPanel logosu" width="30" height="30">
+          <span>EasyPanel</span>
+        </a>
+        <p style="margin:8px 0 0;color:var(--muted);max-width:300px;font-size:13.5px">
+          TeamSpeak 3 sunucuları için modern Türkçe Windows yönetim paneli. Tek dosya, 18 bölüm, tam gizlilik.
+        </p>
+      </div>
+      <div class="foot-col">
+        <h4>TS3 Rehberleri</h4>
+        <a href="../ts3-panel/">TS3 Panel</a>
+        <a href="../ts3-izin-rehberi/">265+ TS3 İzin Rehberi</a>
+        <a href="../ts3-ban-kalkani/">TS3 Ban Kalkanı (/24 + VPN)</a>
+        <a href="../ts3-yan-hesap-tespiti/">Yan Hesap &amp; Eski İsim</a>
+      </div>
+      <div class="foot-col">
+        <h4>Araçlar &amp; Kaynaklar</h4>
+        <a href="../ts3-toplu-kanal-ve-rol/">Toplu Kanal, Oda Çekme &amp; Rol</a>
+        <a href="../clientquery-serverquery-rehberi/">ClientQuery, ServerQuery &amp; SSH</a>
+        <a href="../ts3-sohbet-ceviri/">Sohbet Çevirisi &amp; Toplu Mesaj</a>
+        <a href="../yatqa-alternatifi/">Panel Karşılaştırması</a>
+      </div>
+      <div class="foot-col">
+        <h4>Dokümantasyon &amp; Hesap</h4>
+        <a href="../kilavuz/">Kullanım Kılavuzu (HTML &amp; PDF)</a>
+        <a href="../guncellemeler/">Güncelleme Notları</a>
+        <a href="../hesap/#kayit">48 Saat Ücretsiz Dene</a>
+        <a href="../hesap/">Hesabım &amp; Ticket</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div><b>EasyPanel</b> © 2026 <i class="author">thedoctor</i> — Tüm hakları saklıdır.</div>
+      <div>EasyPanel bağımsız bir projedir; TeamSpeak Systems GmbH ile bağlantılı değildir. "TeamSpeak", hak sahibinin tescilli markasıdır.</div>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../assets/landing.js?v=3"></script>
+
+</body>
+</html>

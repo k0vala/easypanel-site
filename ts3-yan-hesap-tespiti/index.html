@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TS3 Yan Hesap Bulma, Aynı IP Tespiti ve Eski İsim Geçmişi | EasyPanel</title>
+<meta name="description" content="TeamSpeak 3 sunucularında aynı IP&#x27;deki yan hesapları otomatik tespit et, kalıcı eski isim geçmişini gör ve Client Veritabanı&#x27;nı CSV olarak dışa aktar.">
+<meta name="keywords" content="ts3 yan hesap bulma, ts3 aynı ip kontrol, ts3 eski isim görme, ts3 client veritabanı, teamspeak 3 multi hesap tespiti">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://easypanel.tr/ts3-yan-hesap-tespiti/">
+<meta name="theme-color" content="#2563eb">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="EasyPanel">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:url" content="https://easypanel.tr/ts3-yan-hesap-tespiti/">
+<meta property="og:title" content="TS3 Yan Hesap Bulma, Aynı IP Tespiti ve Eski İsim Geçmişi | EasyPanel">
+<meta property="og:description" content="TeamSpeak 3 sunucularında aynı IP&#x27;deki yan hesapları otomatik tespit et, kalıcı eski isim geçmişini gör ve Client Veritabanı&#x27;nı CSV olarak dışa aktar.">
+<meta property="og:image" content="https://easypanel.tr/assets/kayitli-kisiler.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TS3 Yan Hesap Bulma, Aynı IP Tespiti ve Eski İsim Geçmişi | EasyPanel">
+<meta name="twitter:description" content="TeamSpeak 3 sunucularında aynı IP&#x27;deki yan hesapları otomatik tespit et, kalıcı eski isim geçmişini gör ve Client Veritabanı&#x27;nı CSV olarak dışa aktar.">
+<meta name="twitter:image" content="https://easypanel.tr/assets/kayitli-kisiler.png">
+<link rel="icon" type="image/png" href="../assets/logo.png">
+<link rel="apple-touch-icon" href="../assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/landing.css?v=3">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "EasyPanel",
+          "item": "https://easypanel.tr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Yan Hesap Tespiti",
+          "item": "https://easypanel.tr/ts3-yan-hesap-tespiti/"
+        }
+      ]
+    },
+    {
+      "@type": "TechArticle",
+      "headline": "TS3 Yan Hesap Bulma, Aynı IP Tespiti ve Eski İsim Arşivi",
+      "description": "TeamSpeak 3 sunucularında aynı IP'deki yan hesapları otomatik tespit et, kalıcı eski isim geçmişini gör ve Client Veritabanı'nı CSV olarak dışa aktar.",
+      "url": "https://easypanel.tr/ts3-yan-hesap-tespiti/",
+      "image": "https://easypanel.tr/assets/kayitli-kisiler.png",
+      "inLanguage": "tr-TR",
+      "dateModified": "2026-11-30",
+      "author": {
+        "@type": "Person",
+        "name": "thedoctor"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "EasyPanel",
+        "url": "https://easypanel.tr/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "TeamSpeak 3'te bir kişinin yan hesaplarını nasıl bulurum?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "EasyPanel'deki Kayıtlı Kişiler (Client DB) bölümünde aynı IP adresinden bağlanmış tüm kimlikler otomatik olarak 'Aynı IP' sütununda gösterilir; satıra tıklayınca tüm yan hesaplar tek listede açılır."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kullanıcı ismini değiştirdiyse eski adını görebilir miyim?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Evet. EasyPanel kişinin Unique ID'sini takip ederek kullandığı tüm eski isimleri kalıcı olarak arşivler; eski isimle arama yaptığında bile o kişiyi bulursun."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="scroll-progress" id="scrollBar" aria-hidden="true"></div>
+
+<header class="site-nav" id="siteNav">
+  <div class="nav-row">
+    <a class="brand" href="../">
+      <img src="../assets/logo.png" alt="EasyPanel logosu" width="32" height="32">
+      <span>EasyPanel</span>
+      <span class="beta-badge">BETA</span>
+    </a>
+    <nav class="nav-links" aria-label="Menü">
+      <a href="../">Ana sayfa</a>
+      <a href="../ts3-panel/">TS3 Panel</a>
+      <a href="../ts3-izin-rehberi/">265+ İzin</a>
+      <a href="../yatqa-alternatifi/">Karşılaştırma</a>
+      <a href="../kilavuz/">Kılavuz</a>
+      <a href="../guncellemeler/">Güncellemeler</a>
+    </nav>
+    <div class="nav-actions">
+      <button type="button" class="icon-btn" id="themeBtn" aria-label="Tema değiştir"></button>
+      <a class="btn primary small" href="../hesap/#kayit">48 Saat Ücretsiz Dene</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero" style="padding:52px 0 38px">
+  <div class="wrap">
+    <div class="hero-meta"><a href="../">EasyPanel</a> <span>/</span> Yan Hesap Tespiti <span>·</span> v2.9.8</div>
+    <h1 style="max-width:860px">TS3 Yan Hesap Bulma, Aynı IP Tespiti ve Eski İsim Arşivi</h1>
+    <p class="hero-lead" style="max-width:760px">Yeni Unique ID ve farklı takma adla sunucuya giren yan hesapları Client Veritabanı'ndaki otomatik Aynı IP inceleyici ve kalıcı eski isim geçmişiyle anında yakala.</p>
+    <div class="hero-cta">
+      <a class="btn primary lg" href="../hesap/#kayit">48 Saat Ücretsiz Dene</a>
+      <a class="btn lg" href="../#ekranlar">Ekran görüntülerini gör</a>
+    </div>
+  </div>
+</section>
+
+
+<section class="section">
+  <div class="wrap">
+    <figure class="guide-shot" style="margin-bottom:28px">
+      <img src="../assets/kayitli-kisiler.webp?v=2" alt="EasyPanel TS3 Client Veritabanı ve Aynı IP Yan Hesap Tespiti" width="1650" height="1068" loading="lazy">
+      <figcaption>EasyPanel Kayıtlı Kişiler (Client Veritabanı): Aynı IP ×N uyarıları, kalıcı eski isim geçmişi ve alt detay inceleyici.</figcaption>
+    </figure>
+    <div class="guide-grid">
+      <div class="guide-card">
+        <h3>Otomatik Aynı IP ×N Yan Hesap Uyarısı</h3>
+        <p>Client Veritabanı ortak IP adresi paylaşan tüm hesapları otomatik gruplar ve <b>Aynı IP ×N</b> etiketiyle işaretler. Satıra tıkladığında alt panelde o IP'ye bağlı tüm hesapların adları, Unique ID'leri, DB ID'leri ve son görülme tarihleri listelenir.</p>
+      </div>
+      <div class="guide-card">
+        <h3>Asla Silinmeyen Eski İsim Geçmişi</h3>
+        <p>TeamSpeak 3 yalnızca kişinin en son kullandığı takma adı tutar. EasyPanel ise bir kişinin farklı günlerde kullandığı tüm eski isimleri yerel arşivde kalıcı olarak saklar ve arama kutusundan eski isimle bile kişiyi bulmanı sağlar.</p>
+      </div>
+      <div class="guide-card">
+        <h3>Tek Tıkla Banlama, Filtreleme ve CSV Dışa Aktarma</h3>
+        <p>Yan hesap detay penceresinden tüm bilgileri panoya kopyalayabilir, o IP'ye göre filtreleyebilir, tek tıkla banlayabilir veya tüm kayıtlı kullanıcı listesini Excel uyumlu CSV dosyası olarak dışa aktarabilirsin.</p>
+      </div>
+      <div class="guide-card">
+        <h3>Banlı Hesapları Renkli Ayırma</h3>
+        <p>Aktif ban listesiyle veritabanı otomatik eşleştirilir; banlı durumdaki hesaplar tabloda anında ayırt edilir, böylece aynı IP'deki diğer kimlikleri gözden kaçırmazsın.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><div><span class="eyebrow">Sık Sorulanlar</span><h2>Merak Edilenler</h2></div></div>
+    <div class="faq-grid">
+      <details class="faq-item"><summary>TeamSpeak 3&#x27;te bir kişinin yan hesaplarını nasıl bulurum?</summary><p>EasyPanel'deki Kayıtlı Kişiler (Client DB) bölümünde aynı IP adresinden bağlanmış tüm kimlikler otomatik olarak 'Aynı IP' sütununda gösterilir; satıra tıklayınca tüm yan hesaplar tek listede açılır.</p></details>
+      <details class="faq-item"><summary>Kullanıcı ismini değiştirdiyse eski adını görebilir miyim?</summary><p>Evet. EasyPanel kişinin Unique ID'sini takip ederek kullandığı tüm eski isimleri kalıcı olarak arşivler; eski isimle arama yaptığında bile o kişiyi bulursun.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><div><span class="eyebrow">Diğer Rehberler</span><h2>TeamSpeak 3 Yönetim Rehberleri</h2></div></div>
+    <div class="related-grid">
+      <a class="related-link" href="../ts3-panel/"><b>TS3 Panel (Genel Bakış)</b><span>TeamSpeak 3 için Türkçe Windows yönetim paneli: 18 bölüm, tek .exe.</span></a>
+      <a class="related-link" href="../ts3-izin-rehberi/"><b>265+ TS3 İzin Rehberi</b><span>Tüm TeamSpeak 3 izinlerinin Türkçe açıklamaları ve Güç Önizleme.</span></a>
+      <a class="related-link" href="../ts3-ban-kalkani/"><b>TS3 Ban Kalkanı (/24 + VPN)</b><span>Modem reset ban kaçağı, VPN/Proxy tespiti ve kalıcı ban arşivi.</span></a>
+      <a class="related-link" href="../ts3-toplu-kanal-ve-rol/"><b>Toplu Kanal, Oda Çekme &amp; Rol</b><span>Onlarca kanal açma, odadan odaya çekme ve VE/VEYA toplu rol yönetimi.</span></a>
+      <a class="related-link" href="../clientquery-serverquery-rehberi/"><b>ClientQuery, ServerQuery &amp; SSH</b><span>API key alma, 10011 portu ve şifreli SSH tüneli kurulum rehberi.</span></a>
+      <a class="related-link" href="../ts3-sohbet-ceviri/"><b>Otomatik Sohbet Çevirisi &amp; Toplu Mesaj</b><span>Gelen mesajlarda otomatik dil algılama, BBCode ve flood korumalı toplu dürtme.</span></a>
+      <a class="related-link" href="../yatqa-alternatifi/"><b>Panel Karşılaştırması</b><span>EasyPanel&#x27;in diğer popüler TS3 admin panellerine üstünlük tablosu.</span></a>
+      <a class="related-link" href="../kilavuz/"><b>Kullanım Kılavuzu (HTML &amp; PDF)</b><span>Tüm 18 bölümün adım adım Türkçe kullanım rehberi ve PDF indirme.</span></a>
+      <a class="related-link" href="../guncellemeler/"><b>Güncelleme Notları</b><span>v2.8.7&#x27;den v2.9.8&#x27;e kadar tüm EasyPanel sürüm notları.</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="cta-band">
+      <div>
+        <h2>EasyPanel'i 48 saat ücretsiz dene</h2>
+        <p>Siteden hesabını açıp e-postanı onayladıktan sonra Hesabım panelinden ticket açarak 48 saat ücretsiz denemeni hemen başlatabilirsin.</p>
+      </div>
+      <div class="cta-band-actions">
+        <a class="btn primary lg" href="../hesap/#kayit">48 Saat Ücretsiz Dene</a>
+        <a class="btn ghost-light lg" href="../">Ana sayfaya dön</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="../" style="margin-bottom:10px">
+          <img src="../assets/logo.png" alt="EasyPanel logosu" width="30" height="30">
+          <span>EasyPanel</span>
+        </a>
+        <p style="margin:8px 0 0;color:var(--muted);max-width:300px;font-size:13.5px">
+          TeamSpeak 3 sunucuları için modern Türkçe Windows yönetim paneli. Tek dosya, 18 bölüm, tam gizlilik.
+        </p>
+      </div>
+      <div class="foot-col">
+        <h4>TS3 Rehberleri</h4>
+        <a href="../ts3-panel/">TS3 Panel</a>
+        <a href="../ts3-izin-rehberi/">265+ TS3 İzin Rehberi</a>
+        <a href="../ts3-ban-kalkani/">TS3 Ban Kalkanı (/24 + VPN)</a>
+        <a href="../ts3-yan-hesap-tespiti/">Yan Hesap &amp; Eski İsim</a>
+      </div>
+      <div class="foot-col">
+        <h4>Araçlar &amp; Kaynaklar</h4>
+        <a href="../ts3-toplu-kanal-ve-rol/">Toplu Kanal, Oda Çekme &amp; Rol</a>
+        <a href="../clientquery-serverquery-rehberi/">ClientQuery, ServerQuery &amp; SSH</a>
+        <a href="../ts3-sohbet-ceviri/">Sohbet Çevirisi &amp; Toplu Mesaj</a>
+        <a href="../yatqa-alternatifi/">Panel Karşılaştırması</a>
+      </div>
+      <div class="foot-col">
+        <h4>Dokümantasyon &amp; Hesap</h4>
+        <a href="../kilavuz/">Kullanım Kılavuzu (HTML &amp; PDF)</a>
+        <a href="../guncellemeler/">Güncelleme Notları</a>
+        <a href="../hesap/#kayit">48 Saat Ücretsiz Dene</a>
+        <a href="../hesap/">Hesabım &amp; Ticket</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div><b>EasyPanel</b> © 2026 <i class="author">thedoctor</i> — Tüm hakları saklıdır.</div>
+      <div>EasyPanel bağımsız bir projedir; TeamSpeak Systems GmbH ile bağlantılı değildir. "TeamSpeak", hak sahibinin tescilli markasıdır.</div>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../assets/landing.js?v=3"></script>
+
+</body>
+</html>

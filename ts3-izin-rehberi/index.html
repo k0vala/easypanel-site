@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TeamSpeak 3 İzinleri Türkçe Rehberi (265+ Yetki Açıklaması) | EasyPanel</title>
+<meta name="description" content="Tüm 265+ TeamSpeak 3 izninin (i_group_member_add_power, b_client_ban_create, i_channel_join_power vb.) eksiksiz Türkçe açıklamaları, kategorili arama ve güç mantığı rehberi.">
+<meta name="keywords" content="ts3 izinleri türkçe, teamspeak 3 yetki ayarları, i_group_member_add_power, ts3 izin rehberi, teamspeak 3 permissions türkçe, ts3 güç önizleme">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://easypanel.tr/ts3-izin-rehberi/">
+<meta name="theme-color" content="#2563eb">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="EasyPanel">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:url" content="https://easypanel.tr/ts3-izin-rehberi/">
+<meta property="og:title" content="TeamSpeak 3 İzinleri Türkçe Rehberi (265+ Yetki Açıklaması) | EasyPanel">
+<meta property="og:description" content="Tüm 265+ TeamSpeak 3 izninin (i_group_member_add_power, b_client_ban_create, i_channel_join_power vb.) eksiksiz Türkçe açıklamaları, kategorili arama ve güç mantığı rehberi.">
+<meta property="og:image" content="https://easypanel.tr/assets/izinler.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TeamSpeak 3 İzinleri Türkçe Rehberi (265+ Yetki Açıklaması) | EasyPanel">
+<meta name="twitter:description" content="Tüm 265+ TeamSpeak 3 izninin (i_group_member_add_power, b_client_ban_create, i_channel_join_power vb.) eksiksiz Türkçe açıklamaları, kategorili arama ve güç mantığı rehberi.">
+<meta name="twitter:image" content="https://easypanel.tr/assets/izinler.png">
+<link rel="icon" type="image/png" href="../assets/logo.png">
+<link rel="apple-touch-icon" href="../assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/landing.css?v=3">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "EasyPanel",
+          "item": "https://easypanel.tr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "TS3 İzin Rehberi",
+          "item": "https://easypanel.tr/ts3-izin-rehberi/"
+        }
+      ]
+    },
+    {
+      "@type": "TechArticle",
+      "headline": "TeamSpeak 3 İzinleri Türkçe Rehberi (265+ Yetki)",
+      "description": "Tüm 265+ TeamSpeak 3 izninin (i_group_member_add_power, b_client_ban_create, i_channel_join_power vb.) eksiksiz Türkçe açıklamaları, kategorili arama ve güç mantığı rehberi.",
+      "url": "https://easypanel.tr/ts3-izin-rehberi/",
+      "image": "https://easypanel.tr/assets/izinler.png",
+      "inLanguage": "tr-TR",
+      "dateModified": "2026-11-30",
+      "author": {
+        "@type": "Person",
+        "name": "thedoctor"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "EasyPanel",
+        "url": "https://easypanel.tr/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "i_group_member_add_power ne işe yarar?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Bir yöneticinin başkalarına hangi sunucu rollerini verebileceğini belirler. Değer, verilmek istenen rolün i_group_needed_member_add_power değerine eşit veya büyük olmalıdır."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "b_client_skip_channelgroup_permissions neden kullanılır?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Bu izin açık olan bir sunucu rolünün yetkileri, kişinin girdiği kanallardaki kanal grubu izinleri tarafından ezilmez; sunucu rolü her kanalda geçerli kalır."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "TeamSpeak 3'te yetkileri bozmadan nasıl düzenlerim?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "EasyPanel'de değişiklik yapmadan önce Güç Önizleme ve iki rolü yan yana kıyaslayan Rol Karşılaştırma araçlarıyla etkiyi görebilir, Sunucu Yedekleme (.snapshot) ile anında geri dönebilirsin."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="scroll-progress" id="scrollBar" aria-hidden="true"></div>
+
+<header class="site-nav" id="siteNav">
+  <div class="nav-row">
+    <a class="brand" href="../">
+      <img src="../assets/logo.png" alt="EasyPanel logosu" width="32" height="32">
+      <span>EasyPanel</span>
+      <span class="beta-badge">BETA</span>
+    </a>
+    <nav class="nav-links" aria-label="Menü">
+      <a href="../">Ana sayfa</a>
+      <a href="../ts3-panel/">TS3 Panel</a>
+      <a class="active" href="../ts3-izin-rehberi/">265+ İzin</a>
+      <a href="../yatqa-alternatifi/">Karşılaştırma</a>
+      <a href="../kilavuz/">Kılavuz</a>
+      <a href="../guncellemeler/">Güncellemeler</a>
+    </nav>
+    <div class="nav-actions">
+      <button type="button" class="icon-btn" id="themeBtn" aria-label="Tema değiştir"></button>
+      <a class="btn primary small" href="../hesap/#kayit">48 Saat Ücretsiz Dene</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero" style="padding:52px 0 38px">
+  <div class="wrap">
+    <div class="hero-meta"><a href="../">EasyPanel</a> <span>/</span> TS3 İzin Rehberi <span>·</span> v2.9.8</div>
+    <h1 style="max-width:860px">TeamSpeak 3 İzinleri Türkçe Rehberi (265+ Yetki)</h1>
+    <p class="hero-lead" style="max-width:760px">Karmaşık İngilizce TeamSpeak 3 izin kodlarını tek tek ezberlemene gerek yok. Tüm izinlerin ne işe yaradığını aşağıdan arayabilir veya EasyPanel içinde doğrudan Türkçe olarak yönetebilirsin.</p>
+    <div class="hero-cta">
+      <a class="btn primary lg" href="../hesap/#kayit">48 Saat Ücretsiz Dene</a>
+      <a class="btn lg" href="../#ekranlar">Ekran görüntülerini gör</a>
+    </div>
+  </div>
+</section>
+
+
+<section class="section">
+  <div class="wrap">
+    <div class="guide-grid" style="margin-bottom:24px">
+      <div class="guide-card">
+        <h3>Güç (Power) ve Gereken Güç (Needed) Mantığı</h3>
+        <p>TeamSpeak 3 yetki sisteminde <code>i_*_power</code> izinleri senin yapma gücünü, <code>i_*_needed_*_power</code> izinleri ise karşı tarafın korunma eşiklerini belirler. Bir rolü verebilmek, birini taşıyabilmek veya banlayabilmek için senin gücün hedefin gereken gücüne <b>eşit veya büyük</b> olmalıdır.</p>
+      </div>
+      <div class="guide-card">
+        <h3>EasyPanel Güç Önizleme &amp; İzin Bulucu</h3>
+        <p>Hangi güç değeriyle hangi rolleri verebileceğini veya hangi kanallara girebileceğini tahmin etmek yerine EasyPanel'in <b>Güç Önizleme</b> ekranında anında görebilir, <b>İzin Bulucu</b> ile tek iznin tüm gruplardaki dağılımını tarayabilirsin.</p>
+      </div>
+    </div>
+    <figure class="guide-shot" style="margin-bottom:28px">
+      <img src="../assets/izinler.webp?v=2" alt="EasyPanel 265+ Türkçe TeamSpeak 3 İzin Düzenleyici" width="1650" height="1068" loading="lazy">
+      <figcaption>EasyPanel İzinler bölümü: 265+ izin sade Türkçe açıklamalarıyla, kategorili arama ve Güç Önizleme desteğiyle.</figcaption>
+    </figure>
+
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Tam Katalog · 265 İzin</span>
+        <h2>Tüm TeamSpeak 3 İzinleri (Türkçe Sözlük)</h2>
+        <p class="section-sub">Aşağıdaki arama kutusuna İngilizce izin kodunu (ör. <code>i_group_member_add_power</code>) veya Türkçe kelimeyi (ör. <code>ban</code>, <code>kanal</code>, <code>konuşma</code>) yazarak anında filtreleyebilirsin.</p>
+      </div>
+    </div>
+
+    <div class="perm-search-bar">
+      <input type="search" id="permSearch" placeholder="İzin kodu veya Türkçe açıklama ara… (ör. i_client_move_power, ban, talk power)" aria-label="TeamSpeak 3 izni ara">
+      <span class="perm-count" id="permCount">265 / 265 izin</span>
+    </div>
+    <div class="perm-cats">
+      <a href="#sunucu-ornegi-genel">Sunucu örneği (genel) (21)</a>
+      <a href="#sanal-sunucu-bilgi">Sanal sunucu – bilgi (12)</a>
+      <a href="#sanal-sunucu-yonetim">Sanal sunucu – yönetim (16)</a>
+      <a href="#sanal-sunucu-ayarlar">Sanal sunucu – ayarlar (30)</a>
+      <a href="#gruplar-ve-izin-gucu">Gruplar ve izin gücü (23)</a>
+      <a href="#kanallar-bilgi-ve-olusturma">Kanallar – bilgi ve oluşturma (24)</a>
+      <a href="#kanallar-duzenleme-ve-silme">Kanallar – düzenleme ve silme (27)</a>
+      <a href="#kanallar-erisim">Kanallar – erişim (22)</a>
+      <a href="#istemci-bilgi">İstemci – bilgi (7)</a>
+      <a href="#istemci-yonetim-kick-ban-tasima">İstemci – yönetim (kick, ban, taşıma) (24)</a>
+      <a href="#istemci-konusma-ve-mesaj">İstemci – konuşma ve mesaj (20)</a>
+      <a href="#istemci-diger">İstemci – diğer (23)</a>
+      <a href="#dosya-aktarimi">Dosya aktarımı (16)</a>
+    </div>
+
+    <div id="permCatalog">
+      <div class="perm-cat-block" id="sunucu-ornegi-genel">
+  <h3>Sunucu örneği (genel) <small>21 izin</small></h3>
+  <div class="perm-table-wrap"><table class="perm-table"><thead><tr><th>İzin Kodu</th><th>Türkçe Adı</th><th>Ne İşe Yarar?</th></tr></thead><tbody>
+<tr class="perm-row" data-q="b_serverinstance_help_view yardım komutlarını görme sorgu (query) bağlantısında help komutlarını kullanabilir."><td class="perm-code">b_serverinstance_help_view</td><td class="perm-title">Yardım komutlarını görme</td><td>Sorgu (query) bağlantısında help komutlarını kullanabilir.</td></tr>
+<tr class="perm-row" data-q="b_serverinstance_version_view sürüm bilgisini görme sunucu yazılımının sürümünü görebilir."><td class="perm-code">b_serverinstance_version_view</td><td class="perm-title">Sürüm bilgisini görme</td><td>Sunucu yazılımının sürümünü görebilir.</td></tr>
+<tr class="perm-row" data-q="b_serverinstance_info_view sunucu örneği bilgisini görme tüm sunucu makinesinin (instance) genel bilgilerini görebilir."><td class="perm-code">b_serverinstance_info_view</td><td class="perm-title">Sunucu örneği bilgisini görme</td><td>Tüm sunucu makinesinin (instance) genel bilgilerini görebilir.</td></tr>
+<tr class="perm-row" data-q="b_serverinstance_virtualserver_list sanal sunucuları listeleme makinedeki bütün sanal sunucuların listesini görebilir."><td class="perm-code">b_serverinstance_virtualserver_list</td><td class="perm-title">Sanal sunucuları listeleme</td><td>Makinedeki bütün sanal sunucuların listesini görebilir.</td></tr>
+<tr class="perm-row" data-q="b_serverinstance_binding_list ip bağlantılarını listeleme sunucunun dinlediği ip adreslerini görebilir."><td class="perm-code">b_serverinstance_binding_list</td><td class="perm-title">IP bağlantılarını listeleme</td><td>Sunucunun dinlediği IP adreslerini görebilir.</td></tr>
+<tr class="perm-row" data-q="b_serverinstance_permission_list i̇zin listesini görme sunucudaki bütün izinlerin listesini görebilir."><td class="perm-code">b_serverinstance_permission_list</td><td class="perm-title">İzin listesini görme</td><td>Sunucudaki bütün izinlerin listesini görebilir.</td></tr>
+<tr class="perm-row" data-q="b_serverinstance_permission_find i̇zin arama bir iznin kime/hangi gruba verildiğini arayabilir."><td class="perm-code">b_serverinstance_permission_find</td><td class="perm-title">İzin arama</td><td>Bir iznin kime/hangi gruba verildiğini arayabilir.</td></tr>
+<tr class="perm-row" data-q="b_virtualserver_create sanal sunucu oluşturma makinede yeni sanal sunucu açabilir (çok yüksek yetki)."><td class="perm-code">b_virtualserver_create</td><td class="perm-title">Sanal sunucu oluşturma</td><td>Makinede yeni sanal sunucu açabilir (çok yüksek yetki).</td></tr>
+<tr class="perm-row" data-q="b_virtualserver_delete sanal sunucu silme sanal sunucuyu tamamen silebilir (çok yüksek yetki)."><td class="perm-code">b_virtualserver_delete</td><td class="perm-title">Sanal sunucu silme</td><td>Sanal sunucuyu tamamen silebilir (çok yüksek yetki).</td></tr>
+<tr class="perm-row" data-q="b_virtualserver_start_any herhangi bir sunucuyu başlatma makinedeki herhangi bir sanal sunucuyu başlatabilir."><td class="perm-code">b_virtualserver_start_any</td><td class="perm-title">Herhangi bir sunucuyu başlatma</td><td>Makinedeki herhangi bir sanal sunucuyu başlatabilir.</td></tr>
+<tr class="perm-row" data-q="b_virtualserver_stop_any herhangi bir sunucuyu durdurma makinedeki herhangi bir sanal sunucuyu durdurabilir."><td class="perm-code">b_virtualserver_stop_any</td><td class="perm-title">Herhangi bir sunucuyu durdurma</td><td>Makinedeki herhangi bir sanal sunucuyu durdurabilir.</td></tr>
+<tr class="perm-row" data-q="b_virtualserver_change_machine_id makine kimliğini değiştirme sanal sunucunun makine kimliğini değiştirebilir."><td class="perm-code">b_virtualserver_change_machine_id</td><td class="perm-title">Makine kimliğini değiştirme</td><td>Sanal sunucunun makine kimliğini değiştirebilir.</td></tr>
+<tr class="perm-row" data-q="b_virtualserver_change_template şablon grubunu değiştirme varsayılan şablon gruplarını değiştirebilir."><td class="perm-code">b_virtualserver_change_template</td><td class="perm-title">Şablon grubunu değiştirme</td><td>Varsayılan şablon gruplarını değiştirebilir.</td></tr>
+<tr class="perm-row" data-q="b_serverquery_login serverquery girişi serverquery ile kullanıcı adı/şifreyle giriş yapabilir."><td class="perm-code">b_serverquery_login</td><td class="perm-title">ServerQuery girişi</td><td>ServerQuery ile kullanıcı adı/şifreyle giriş yapabilir.</td></tr>
+<tr class="perm-row" data-q="b_serverinstance_textmessage_send tüm sunuculara mesaj makinedeki bütün sanal sunuculara aynı anda mesaj gönderebilir."><td class="perm-code">b_serverinstance_textmessage_send</td><td class="perm-title">Tüm sunuculara mesaj</td><td>Makinedeki bütün sanal sunuculara aynı anda mesaj gönderebilir.</td></tr>
+<tr class="perm-row" data-q="b_serverinstance_log_view makine günlüğünü görme sunucu makinesinin günlük (log) kayıtlarını okuyabilir."><td class="perm-code">b_serverinstance_log_view</td><td class="perm-title">Makine günlüğünü görme</td><td>Sunucu makinesinin günlük (log) kayıtlarını okuyabilir.</td></tr>
+<tr class="perm-row" data-q="b_serverinstance_log_add makine günlüğüne yazma sunucu makinesinin günlüğüne kayıt ekleyebilir."><td class="perm-code">b_serverinstance_log_add</td><td class="perm-title">Makine günlüğüne yazma</td><td>Sunucu makinesinin günlüğüne kayıt ekleyebilir.</td></tr>
+<tr class="perm-row" data-q="b_serverinstance_stop sunucu makinesini kapatma bütün sunucu sürecini kapatabilir (çok yüksek yetki)."><td class="perm-code">b_serverinstance_stop</td><td class="perm-title">Sunucu makinesini kapatma</td><td>Bütün sunucu sürecini kapatabilir (çok yüksek yetki).</td></tr>
+<tr class="perm-row" data-q="b_serverinstance_modify_settings makine ayarlarını değiştirme sunucu makinesinin genel ayarlarını değiştirebilir."><td class="perm-code">b_serverinstance_modify_settings</td><td class="perm-title">Makine ayarlarını değiştirme</td><td>Sunucu makinesinin genel ayarlarını değiştirebilir.</td></tr>
+<tr class="perm-row" data-q="b_serverinstance_modify_querygroup query grubunu değiştirme serverquery kullanıcılarının varsayılan grubunu değiştirebilir."><td class="perm-code">b_serverinstance_modify_querygroup</td><td class="perm-title">Query grubunu değiştirme</td><td>ServerQuery kullanıcılarının varsayılan grubunu değiştirebilir.</td></tr>
+<tr class="perm-row" data-q="b_serverinstance_modify_templates şablon gruplarını değiştirme yeni sunucularda kullanılan şablon gruplarını değiştirebilir."><td class="perm-code">b_serverinstance_modify_templates</td><td class="perm-title">Şablon gruplarını değiştirme</td><td>Yeni sunucularda kullanılan şablon gruplarını değiştirebilir.</td></tr>
+</tbody></table></div>
+</div>
+<div class="perm-cat-block" id="sanal-sunucu-bilgi">
+  <h3>Sanal sunucu – bilgi <small>12 izin</small></h3>
+  <div class="perm-table-wrap"><table class="perm-table"><thead><tr><th>İzin Kodu</th><th>Türkçe Adı</th><th>Ne İşe Yarar?</th></tr></thead><tbody>
+<tr class="perm-row" data-q="b_virtualserver_select sunucu seçme (query) query bağlantısında bu sanal sunucuyu seçebilir."><td class="perm-code">b_virtualserver_select</td><td class="perm-title">Sunucu seçme (query)</td><td>Query bağlantısında bu sanal sunucuyu seçebilir.</td></tr>
+<tr class="perm-row" data-q="b_virtualserver_info_view sunucu bilgisini görme sunucu adı, slot, çalışma süresi gibi bilgileri görebilir."><td class="perm-code">b_virtualserver_info_view</td><td class="perm-title">Sunucu bilgisini görme</td><td>Sunucu adı, slot, çalışma süresi gibi bilgileri görebilir.</td></tr>
+<tr class="perm-row" data-q="b_virtualserver_connectioninfo_view bağlantı istatistiklerini görme sunucunun trafik ve bağlantı istatistiklerini görebilir."><td class="perm-code">b_virtualserver_connectioninfo_view</td><td class="perm-title">Bağlantı istatistiklerini görme</td><td>Sunucunun trafik ve bağlantı istatistiklerini görebilir.</td></tr>
+<tr class="perm-row" data-q="b_virtualserver_channel_list kanal listesini görme sunucudaki kanalların listesini alabilir."><td class="perm-code">b_virtualserver_channel_list</td><td class="perm-title">Kanal listesini görme</td><td>Sunucudaki kanalların listesini alabilir.</td></tr>
+<tr class="perm-row" data-q="b_virtualserver_channel_search kanal arama kanalları isimle arayabilir."><td class="perm-code">b_virtualserver_channel_search</td><td class="perm-title">Kanal arama</td><td>Kanalları isimle arayabilir.</td></tr>
+<tr class="perm-row" data-q="b_virtualserver_client_list çevrimiçi kişileri listeleme sunucudaki çevrimiçi kişilerin listesini alabilir."><td class="perm-code">b_virtualserver_client_list</td><td class="perm-title">Çevrimiçi kişileri listeleme</td><td>Sunucudaki çevrimiçi kişilerin listesini alabilir.</td></tr>
+<tr class="perm-row" data-q="b_virtualserver_client_search çevrimiçi kişi arama çevrimiçi kişileri isimle arayabilir."><td class="perm-code">b_virtualserver_client_search</td><td class="perm-title">Çevrimiçi kişi arama</td><td>Çevrimiçi kişileri isimle arayabilir.</td></tr>
+<tr class="perm-row" data-q="b_virtualserver_client_dblist kayıtlı kişileri listeleme sunucuya şimdiye kadar girmiş herkesin listesini görebilir (panelin &quot;tüm kişiler&quot; listesi bunu kullanır)."><td class="perm-code">b_virtualserver_client_dblist</td><td class="perm-title">Kayıtlı kişileri listeleme</td><td>Sunucuya şimdiye kadar girmiş herkesin listesini görebilir (panelin &quot;Tüm kişiler&quot; listesi bunu kullanır).</td></tr>
+<tr class="perm-row" data-q="b_virtualserver_client_dbsearch kayıtlı kişi arama sunucu veritabanındaki kişileri arayabilir."><td class="perm-code">b_virtualserver_client_dbsearch</td><td class="perm-title">Kayıtlı kişi arama</td><td>Sunucu veritabanındaki kişileri arayabilir.</td></tr>
+<tr class="perm-row" data-q="b_virtualserver_client_dbinfo kayıtlı kişi bilgisini görme veritabanındaki bir kişinin ayrıntılı bilgilerini görebilir."><td class="perm-code">b_virtualserver_client_dbinfo</td><td class="perm-title">Kayıtlı kişi bilgisini görme</td><td>Veritabanındaki bir kişinin ayrıntılı bilgilerini görebilir.</td></tr>
+<tr class="perm-row" data-q="b_virtualserver_permission_find sunucuda izin arama bir iznin bu sunucuda kime verildiğini arayabilir."><td class="perm-code">b_virtualserver_permission_find</td><td class="perm-title">Sunucuda izin arama</td><td>Bir iznin bu sunucuda kime verildiğini arayabilir.</td></tr>
+<tr class="perm-row" data-q="b_virtualserver_custom_search özel bilgi arama kişilere eklenmiş özel bilgilerde arama yapabilir."><td class="perm-code">b_virtualserver_custom_search</td><td class="perm-title">Özel bilgi arama</td><td>Kişilere eklenmiş özel bilgilerde arama yapabilir.</td></tr>
+</tbody></table></div>
+</div>
+<div class="perm-cat-block" id="sanal-sunucu-yonetim">
+  <h3>Sanal sunucu – yönetim <small>16 izin</small></h3>
+  <div class="perm-table-wrap"><table class="perm-table"><thead><tr><th>İzin Kodu</th><th>Türkçe Adı</th><th>Ne İşe Yarar?</th></tr></thead><tbody>
+<tr class="perm-row" data-q="b_virtualserver_start sunucuyu başlatma bu sanal sunucuyu başlatabilir."><td class="perm-code">b_virtualserver_start</td><td class="perm-title">Sunucuyu başlatma</td><td>Bu sanal sunucuyu başlatabilir.</td></tr>
+<tr class="perm-row" data-q="b_virtualserver_stop sunucuyu durdurma bu sanal sunucuyu durdurabilir."><td class="perm-code">b_virtualserver_stop</td><td class="perm-title">Sunucuyu durdurma</td><td>Bu sanal sunucuyu durdurabilir.</td></tr>
+<tr class="perm-row" data-q="b_virtualserver_token_list yetki anahtarlarını görme rol kazandıran yetki anahtarlarının (token) listesini görebilir."><td class="perm-code">b_virtualserver_token_list</td><td class="perm-title">Yetki anahtarlarını görme</td><td>Rol kazandıran yetki anahtarlarının (token) listesini görebilir.</td></tr>
+<tr class="perm-row" data-q="b_virtualserver_token_add yetki anahtarı oluşturma yeni yetki anahtarı (token) oluşturabilir."><td class="perm-code">b_virtualserver_token_add</td><td class="perm-title">Yetki anahtarı oluşturma</td><td>Yeni yetki anahtarı (token) oluşturabilir.</td></tr>
+<tr class="perm-row" data-q="b_virtualserver_token_use yetki anahtarı kullanma bir yetki anahtarını kullanarak rol alabilir."><td class="perm-code">b_virtualserver_token_use</td><td class="perm-title">Yetki anahtarı kullanma</td><td>Bir yetki anahtarını kullanarak rol alabilir.</td></tr>
+<tr class="perm-row" data-q="b_virtualserver_token_delete yetki anahtarı silme yetki anahtarlarını silebilir."><td class="perm-code">b_virtualserver_token_delete</td><td class="perm-title">Yetki anahtarı silme</td><td>Yetki anahtarlarını silebilir.</td></tr>
+<tr class="perm-row" data-q="b_virtualserver_log_view sunucu günlüğünü görme bu sunucunun günlük (log) kayıtlarını okuyabilir."><td class="perm-code">b_virtualserver_log_view</td><td class="perm-title">Sunucu günlüğünü görme</td><td>Bu sunucunun günlük (log) kayıtlarını okuyabilir.</td></tr>
+<tr class="perm-row" data-q="b_virtualserver_log_add sunucu günlüğüne yazma bu sunucunun günlüğüne kayıt ekleyebilir."><td class="perm-code">b_virtualserver_log_add</td><td class="perm-title">Sunucu günlüğüne yazma</td><td>Bu sunucunun günlüğüne kayıt ekleyebilir.</td></tr>
+<tr class="perm-row" data-q="b_virtualserver_join_ignore_password sunucu şifresini atlama sunucunun şifresi olsa bile şifresiz girebilir."><td class="perm-code">b_virtualserver_join_ignore_password</td><td class="perm-title">Sunucu şifresini atlama</td><td>Sunucunun şifresi olsa bile şifresiz girebilir.</td></tr>
+<tr class="perm-row" data-q="b_virtualserver_notify_register olay bildirimine abone olma query bağlantısında sunucu olaylarını (giriş/çıkış vb.) dinleyebilir."><td class="perm-code">b_virtualserver_notify_register</td><td class="perm-title">Olay bildirimine abone olma</td><td>Query bağlantısında sunucu olaylarını (giriş/çıkış vb.) dinleyebilir.</td></tr>
+<tr class="perm-row" data-q="b_virtualserver_notify_unregister olay bildirimini kapatma query bağlantısında olay aboneliğini bırakabilir."><td class="perm-code">b_virtualserver_notify_unregister</td><td class="perm-title">Olay bildirimini kapatma</td><td>Query bağlantısında olay aboneliğini bırakabilir.</td></tr>
+<tr class="perm-row" data-q="b_virtualserver_snapshot_create yedek (snapshot) alma sunucunun ayar yedeğini alabilir."><td class="perm-code">b_virtualserver_snapshot_create</td><td class="perm-title">Yedek (snapshot) alma</td><td>Sunucunun ayar yedeğini alabilir.</td></tr>
+<tr class="perm-row" data-q="b_virtualserver_snapshot_deploy yedeği geri yükleme alınmış bir yedeği sunucuya geri yükleyebilir (her şeyi değiştirir)."><td class="perm-code">b_virtualserver_snapshot_deploy</td><td class="perm-title">Yedeği geri yükleme</td><td>Alınmış bir yedeği sunucuya geri yükleyebilir (her şeyi değiştirir).</td></tr>
+<tr class="perm-row" data-q="b_virtualserver_permission_reset i̇zinleri sıfırlama sunucudaki bütün izinleri varsayılana döndürebilir (çok tehlikeli)."><td class="perm-code">b_virtualserver_permission_reset</td><td class="perm-title">İzinleri sıfırlama</td><td>Sunucudaki bütün izinleri varsayılana döndürebilir (çok tehlikeli).</td></tr>
+<tr class="perm-row" data-q="b_virtualserver_apikey_add api anahtarı oluşturma sunucu için api anahtarı oluşturabilir."><td class="perm-code">b_virtualserver_apikey_add</td><td class="perm-title">API anahtarı oluşturma</td><td>Sunucu için API anahtarı oluşturabilir.</td></tr>
+<tr class="perm-row" data-q="b_virtualserver_apikey_manage api anahtarlarını yönetme sunucunun api anahtarlarını yönetebilir."><td class="perm-code">b_virtualserver_apikey_manage</td><td class="perm-title">API anahtarlarını yönetme</td><td>Sunucunun API anahtarlarını yönetebilir.</td></tr>
+</tbody></table></div>
+</div>
+<div class="perm-cat-block" id="sanal-sunucu-ayarlar">
+  <h3>Sanal sunucu – ayarlar <small>30 izin</small></h3>
+  <div class="perm-table-wrap"><table class="perm-table"><thead><tr><th>İzin Kodu</th><th>Türkçe Adı</th><th>Ne İşe Yarar?</th></tr></thead><tbody>
+<tr class="perm-row" data-q="b_virtualserver_modify_name sunucu adını değiştirme sunucunun adını değiştirebilir."><td class="perm-code">b_virtualserver_modify_name</td><td class="perm-title">Sunucu adını değiştirme</td><td>Sunucunun adını değiştirebilir.</td></tr>
+<tr class="perm-row" data-q="b_virtualserver_modify_welcomemessage karşılama mesajını değiştirme girişte görünen karşılama mesajını değiştirebilir."><td class="perm-code">b_virtualserver_modify_welcomemessage</td><td class="perm-title">Karşılama mesajını değiştirme</td><td>Girişte görünen karşılama mesajını değiştirebilir.</td></tr>
+<tr class="perm-row" data-q="b_virtualserver_modify_maxclients slot sayısını değiştirme sunucunun en fazla kişi (slot) sayısını değiştirebilir."><td class="perm-code">b_virtualserver_modify_maxclients</td><td class="perm-title">Slot sayısını değiştirme</td><td>Sunucunun en fazla kişi (slot) sayısını değiştirebilir.</td></tr>
+<tr class="perm-row" data-q="b_virtualserver_modify_reserved_slots ayrılmış slotları değiştirme yetkililere ayrılan slot sayısını değiştirebilir."><td class="perm-code">b_virtualserver_modify_reserved_slots</td><td class="perm-title">Ayrılmış slotları değiştirme</td><td>Yetkililere ayrılan slot sayısını değiştirebilir.</td></tr>
+<tr class="perm-row" data-q="b_virtualserver_modify_password sunucu şifresini değiştirme sunucu şifresini koyabilir ya da kaldırabilir."><td class="perm-code">b_virtualserver_modify_password</td><td class="perm-title">Sunucu şifresini değiştirme</td><td>Sunucu şifresini koyabilir ya da kaldırabilir.</td></tr>
+<tr class="perm-row" data-q="b_virtualserver_modify_default_servergroup varsayılan rolü değiştirme yeni gelenlere otomatik verilen sunucu rolünü değiştirebilir."><td class="perm-code">b_virtualserver_modify_default_servergroup</td><td class="perm-title">Varsayılan rolü değiştirme</td><td>Yeni gelenlere otomatik verilen sunucu rolünü değiştirebilir.</td></tr>
+<tr class="perm-row" data-q="b_virtualserver_modify_default_channelgroup varsayılan kanal grubunu değiştirme kanallarda varsayılan kanal grubunu değiştirebilir."><td class="perm-code">b_virtualserver_modify_default_channelgroup</td><td class="perm-title">Varsayılan kanal grubunu değiştirme</td><td>Kanallarda varsayılan kanal grubunu değiştirebilir.</td></tr>
+<tr class="perm-row" data-q="b_virtualserver_modify_default_channeladmingroup kanal yöneticisi grubunu değiştirme kanal açan kişiye verilen kanal grubunu değiştirebilir."><td class="perm-code">b_virtualserver_modify_default_channeladmingroup</td><td class="perm-title">Kanal yöneticisi grubunu değiştirme</td><td>Kanal açan kişiye verilen kanal grubunu değiştirebilir.</td></tr>
+<tr class="perm-row" data-q="b_virtualserver_modify_channel_forced_silence zorunlu sessizlik ayarı kanallardaki zorunlu sessizlik ayarını değiştirebilir."><td class="perm-code">b_virtualserver_modify_channel_forced_silence</td><td class="perm-title">Zorunlu sessizlik ayarı</td><td>Kanallardaki zorunlu sessizlik ayarını değiştirebilir.</td></tr>
+<tr class="perm-row" data-q="b_virtualserver_modify_complain şikayet ayarlarını değiştirme otomatik ban için şikayet sayısı gibi ayarları değiştirebilir."><td class="perm-code">b_virtualserver_modify_complain</td><td class="perm-title">Şikayet ayarlarını değiştirme</td><td>Otomatik ban için şikayet sayısı gibi ayarları değiştirebilir.</td></tr>
+<tr class="perm-row" data-q="b_virtualserver_modify_antiflood flood korumasını değiştirme sunucunun flood (çok hızlı komut) koruma ayarlarını değiştirebilir."><td class="perm-code">b_virtualserver_modify_antiflood</td><td class="perm-title">Flood korumasını değiştirme</td><td>Sunucunun flood (çok hızlı komut) koruma ayarlarını değiştirebilir.</td></tr>
+<tr class="perm-row" data-q="b_virtualserver_modify_ft_settings dosya aktarım ayarları dosya yükleme/indirme ayarlarını değiştirebilir."><td class="perm-code">b_virtualserver_modify_ft_settings</td><td class="perm-title">Dosya aktarım ayarları</td><td>Dosya yükleme/indirme ayarlarını değiştirebilir.</td></tr>
+<tr class="perm-row" data-q="b_virtualserver_modify_ft_quotas dosya kotalarını değiştirme dosya aktarımı kotalarını değiştirebilir."><td class="perm-code">b_virtualserver_modify_ft_quotas</td><td class="perm-title">Dosya kotalarını değiştirme</td><td>Dosya aktarımı kotalarını değiştirebilir.</td></tr>
+<tr class="perm-row" data-q="b_virtualserver_modify_hostmessage sunucu duyurusunu değiştirme girişte gösterilen sunucu duyurusunu değiştirebilir."><td class="perm-code">b_virtualserver_modify_hostmessage</td><td class="perm-title">Sunucu duyurusunu değiştirme</td><td>Girişte gösterilen sunucu duyurusunu değiştirebilir.</td></tr>
+<tr class="perm-row" data-q="b_virtualserver_modify_hostbanner banner&#x27;ı değiştirme sunucunun üstte görünen banner resmini değiştirebilir."><td class="perm-code">b_virtualserver_modify_hostbanner</td><td class="perm-title">Banner&#x27;ı değiştirme</td><td>Sunucunun üstte görünen banner resmini değiştirebilir.</td></tr>
+<tr class="perm-row" data-q="b_virtualserver_modify_hostbutton sunucu butonunu değiştirme sunucu butonunun yazısını ve bağlantısını değiştirebilir."><td class="perm-code">b_virtualserver_modify_hostbutton</td><td class="perm-title">Sunucu butonunu değiştirme</td><td>Sunucu butonunun yazısını ve bağlantısını değiştirebilir.</td></tr>
+<tr class="perm-row" data-q="b_virtualserver_modify_port sunucu portunu değiştirme sunucunun ses portunu değiştirebilir."><td class="perm-code">b_virtualserver_modify_port</td><td class="perm-title">Sunucu portunu değiştirme</td><td>Sunucunun ses portunu değiştirebilir.</td></tr>
+<tr class="perm-row" data-q="b_virtualserver_modify_autostart otomatik başlatma ayarı sunucunun makine açılınca otomatik başlamasını ayarlayabilir."><td class="perm-code">b_virtualserver_modify_autostart</td><td class="perm-title">Otomatik başlatma ayarı</td><td>Sunucunun makine açılınca otomatik başlamasını ayarlayabilir.</td></tr>
+<tr class="perm-row" data-q="b_virtualserver_modify_needed_identity_security_level güvenlik seviyesi şartı girmek için gereken kimlik güvenlik seviyesini değiştirebilir."><td class="perm-code">b_virtualserver_modify_needed_identity_security_level</td><td class="perm-title">Güvenlik seviyesi şartı</td><td>Girmek için gereken kimlik güvenlik seviyesini değiştirebilir.</td></tr>
+<tr class="perm-row" data-q="b_virtualserver_modify_priority_speaker_dimm_modificator öncelikli konuşmacı kısma oranı öncelikli konuşmacı konuşurken diğerlerinin ne kadar kısılacağını değiştirebilir."><td class="perm-code">b_virtualserver_modify_priority_speaker_dimm_modificator</td><td class="perm-title">Öncelikli konuşmacı kısma oranı</td><td>Öncelikli konuşmacı konuşurken diğerlerinin ne kadar kısılacağını değiştirebilir.</td></tr>
+<tr class="perm-row" data-q="b_virtualserver_modify_log_settings günlük ayarları neyin günlüğe yazılacağını değiştirebilir."><td class="perm-code">b_virtualserver_modify_log_settings</td><td class="perm-title">Günlük ayarları</td><td>Neyin günlüğe yazılacağını değiştirebilir.</td></tr>
+<tr class="perm-row" data-q="b_virtualserver_modify_min_client_version en düşük istemci sürümü girmek için gereken en eski istemci sürümünü değiştirebilir."><td class="perm-code">b_virtualserver_modify_min_client_version</td><td class="perm-title">En düşük istemci sürümü</td><td>Girmek için gereken en eski istemci sürümünü değiştirebilir.</td></tr>
+<tr class="perm-row" data-q="b_virtualserver_modify_icon_id sunucu simgesini değiştirme sunucunun simgesini değiştirebilir."><td class="perm-code">b_virtualserver_modify_icon_id</td><td class="perm-title">Sunucu simgesini değiştirme</td><td>Sunucunun simgesini değiştirebilir.</td></tr>
+<tr class="perm-row" data-q="b_virtualserver_modify_weblist web listesinde görünme sunucunun herkese açık listede görünmesini ayarlayabilir."><td class="perm-code">b_virtualserver_modify_weblist</td><td class="perm-title">Web listesinde görünme</td><td>Sunucunun herkese açık listede görünmesini ayarlayabilir.</td></tr>
+<tr class="perm-row" data-q="b_virtualserver_modify_codec_encryption_mode ses şifreleme ayarı ses verisinin şifrelenme ayarını değiştirebilir."><td class="perm-code">b_virtualserver_modify_codec_encryption_mode</td><td class="perm-title">Ses şifreleme ayarı</td><td>Ses verisinin şifrelenme ayarını değiştirebilir.</td></tr>
+<tr class="perm-row" data-q="b_virtualserver_modify_temporary_passwords geçici şifreleri yönetme herkesin geçici sunucu şifrelerini yönetebilir."><td class="perm-code">b_virtualserver_modify_temporary_passwords</td><td class="perm-title">Geçici şifreleri yönetme</td><td>Herkesin geçici sunucu şifrelerini yönetebilir.</td></tr>
+<tr class="perm-row" data-q="b_virtualserver_modify_temporary_passwords_own kendi geçici şifreleri kendi oluşturduğu geçici şifreleri yönetebilir."><td class="perm-code">b_virtualserver_modify_temporary_passwords_own</td><td class="perm-title">Kendi geçici şifreleri</td><td>Kendi oluşturduğu geçici şifreleri yönetebilir.</td></tr>
+<tr class="perm-row" data-q="b_virtualserver_modify_channel_temp_delete_delay_default geçici kanal silme gecikmesi boş geçici kanalların silinme süresinin varsayılanını değiştirebilir."><td class="perm-code">b_virtualserver_modify_channel_temp_delete_delay_default</td><td class="perm-title">Geçici kanal silme gecikmesi</td><td>Boş geçici kanalların silinme süresinin varsayılanını değiştirebilir.</td></tr>
+<tr class="perm-row" data-q="b_virtualserver_modify_nickname sunucu takma adı sunucunun kısa takma adını değiştirebilir."><td class="perm-code">b_virtualserver_modify_nickname</td><td class="perm-title">Sunucu takma adı</td><td>Sunucunun kısa takma adını değiştirebilir.</td></tr>
+<tr class="perm-row" data-q="b_virtualserver_modify_integrations entegrasyonlar sunucu entegrasyon ayarlarını değiştirebilir."><td class="perm-code">b_virtualserver_modify_integrations</td><td class="perm-title">Entegrasyonlar</td><td>Sunucu entegrasyon ayarlarını değiştirebilir.</td></tr>
+</tbody></table></div>
+</div>
+<div class="perm-cat-block" id="gruplar-ve-izin-gucu">
+  <h3>Gruplar ve izin gücü <small>23 izin</small></h3>
+  <div class="perm-table-wrap"><table class="perm-table"><thead><tr><th>İzin Kodu</th><th>Türkçe Adı</th><th>Ne İşe Yarar?</th></tr></thead><tbody>
+<tr class="perm-row" data-q="b_virtualserver_servergroup_list rolleri listeleme sunucu rollerinin listesini görebilir."><td class="perm-code">b_virtualserver_servergroup_list</td><td class="perm-title">Rolleri listeleme</td><td>Sunucu rollerinin listesini görebilir.</td></tr>
+<tr class="perm-row" data-q="b_virtualserver_servergroup_permission_list rol izinlerini görme rollerin izinlerini görebilir."><td class="perm-code">b_virtualserver_servergroup_permission_list</td><td class="perm-title">Rol izinlerini görme</td><td>Rollerin izinlerini görebilir.</td></tr>
+<tr class="perm-row" data-q="b_virtualserver_servergroup_client_list rol üyelerini görme bir rolde kimlerin olduğunu görebilir."><td class="perm-code">b_virtualserver_servergroup_client_list</td><td class="perm-title">Rol üyelerini görme</td><td>Bir rolde kimlerin olduğunu görebilir.</td></tr>
+<tr class="perm-row" data-q="b_virtualserver_channelgroup_list kanal gruplarını listeleme kanal gruplarının listesini görebilir."><td class="perm-code">b_virtualserver_channelgroup_list</td><td class="perm-title">Kanal gruplarını listeleme</td><td>Kanal gruplarının listesini görebilir.</td></tr>
+<tr class="perm-row" data-q="b_virtualserver_channelgroup_permission_list kanal grubu izinlerini görme kanal gruplarının izinlerini görebilir."><td class="perm-code">b_virtualserver_channelgroup_permission_list</td><td class="perm-title">Kanal grubu izinlerini görme</td><td>Kanal gruplarının izinlerini görebilir.</td></tr>
+<tr class="perm-row" data-q="b_virtualserver_channelgroup_client_list kanal grubu üyelerini görme kanal gruplarında kimlerin olduğunu görebilir."><td class="perm-code">b_virtualserver_channelgroup_client_list</td><td class="perm-title">Kanal grubu üyelerini görme</td><td>Kanal gruplarında kimlerin olduğunu görebilir.</td></tr>
+<tr class="perm-row" data-q="b_virtualserver_servergroup_create rol oluşturma yeni sunucu rolü oluşturabilir."><td class="perm-code">b_virtualserver_servergroup_create</td><td class="perm-title">Rol oluşturma</td><td>Yeni sunucu rolü oluşturabilir.</td></tr>
+<tr class="perm-row" data-q="b_virtualserver_channelgroup_create kanal grubu oluşturma yeni kanal grubu oluşturabilir."><td class="perm-code">b_virtualserver_channelgroup_create</td><td class="perm-title">Kanal grubu oluşturma</td><td>Yeni kanal grubu oluşturabilir.</td></tr>
+<tr class="perm-row" data-q="b_virtualserver_servergroup_delete rol silme sunucu rolünü silebilir."><td class="perm-code">b_virtualserver_servergroup_delete</td><td class="perm-title">Rol silme</td><td>Sunucu rolünü silebilir.</td></tr>
+<tr class="perm-row" data-q="b_virtualserver_channelgroup_delete kanal grubu silme kanal grubunu silebilir."><td class="perm-code">b_virtualserver_channelgroup_delete</td><td class="perm-title">Kanal grubu silme</td><td>Kanal grubunu silebilir.</td></tr>
+<tr class="perm-row" data-q="i_group_modify_power grup düzenleme gücü rollerin/grupların adını ve izinlerini düzenleme gücü. bu bir güç değeridir: senin değerin, karşı tarafın &quot;gereken&quot; (needed) değerine eşit ya da büyükse işlem yapılabilir."><td class="perm-code">i_group_modify_power</td><td class="perm-title">Grup düzenleme gücü</td><td>Rollerin/grupların adını ve izinlerini düzenleme gücü. Bu bir güç değeridir: senin değerin, karşı tarafın &quot;gereken&quot; (needed) değerine eşit ya da büyükse işlem yapılabilir.</td></tr>
+<tr class="perm-row" data-q="i_group_needed_modify_power grup düzenleme için gereken güç bu grubu düzenleyebilmek için gereken güç. bu bir &quot;gereken güç&quot; değeridir: başkası bu kişiye işlem yapmak isterse, onun gücü bu değere eşit ya da büyük olmalı."><td class="perm-code">i_group_needed_modify_power</td><td class="perm-title">Grup düzenleme için gereken güç</td><td>Bu grubu düzenleyebilmek için gereken güç. Bu bir &quot;gereken güç&quot; değeridir: başkası bu kişiye işlem yapmak isterse, onun gücü bu değere eşit ya da büyük olmalı.</td></tr>
+<tr class="perm-row" data-q="i_group_member_add_power rol verme gücü başkalarına rol verme gücü. panelin roller bölümü hangi rolleri verebileceğini buna bakarak gösterir. bu bir güç değeridir: senin değerin, karşı tarafın &quot;gereken&quot; (needed) değerine eşit ya da büyükse işlem yapılabilir."><td class="perm-code">i_group_member_add_power</td><td class="perm-title">Rol verme gücü</td><td>Başkalarına rol verme gücü. Panelin Roller bölümü hangi rolleri verebileceğini buna bakarak gösterir. Bu bir güç değeridir: senin değerin, karşı tarafın &quot;gereken&quot; (needed) değerine eşit ya da büyükse işlem yapılabilir.</td></tr>
+<tr class="perm-row" data-q="i_group_needed_member_add_power rol vermek için gereken güç bu rolün birine verilebilmesi için verenin sahip olması gereken güç. bu bir &quot;gereken güç&quot; değeridir: başkası bu kişiye işlem yapmak isterse, onun gücü bu değere eşit ya da büyük olmalı."><td class="perm-code">i_group_needed_member_add_power</td><td class="perm-title">Rol vermek için gereken güç</td><td>Bu rolün birine verilebilmesi için verenin sahip olması gereken güç. Bu bir &quot;gereken güç&quot; değeridir: başkası bu kişiye işlem yapmak isterse, onun gücü bu değere eşit ya da büyük olmalı.</td></tr>
+<tr class="perm-row" data-q="i_group_member_remove_power rol alma gücü başkalarından rol alma gücü. bu bir güç değeridir: senin değerin, karşı tarafın &quot;gereken&quot; (needed) değerine eşit ya da büyükse işlem yapılabilir."><td class="perm-code">i_group_member_remove_power</td><td class="perm-title">Rol alma gücü</td><td>Başkalarından rol alma gücü. Bu bir güç değeridir: senin değerin, karşı tarafın &quot;gereken&quot; (needed) değerine eşit ya da büyükse işlem yapılabilir.</td></tr>
+<tr class="perm-row" data-q="i_group_needed_member_remove_power rol almak için gereken güç bu rolün birinden alınabilmesi için alanın sahip olması gereken güç. bu bir &quot;gereken güç&quot; değeridir: başkası bu kişiye işlem yapmak isterse, onun gücü bu değere eşit ya da büyük olmalı."><td class="perm-code">i_group_needed_member_remove_power</td><td class="perm-title">Rol almak için gereken güç</td><td>Bu rolün birinden alınabilmesi için alanın sahip olması gereken güç. Bu bir &quot;gereken güç&quot; değeridir: başkası bu kişiye işlem yapmak isterse, onun gücü bu değere eşit ya da büyük olmalı.</td></tr>
+<tr class="perm-row" data-q="i_permission_modify_power i̇zin düzenleme gücü i̇zin verip alabilme gücü. bir izni verebilmek için bu değer, o iznin &quot;gereken düzenleme gücüne&quot; eşit ya da büyük olmalı."><td class="perm-code">i_permission_modify_power</td><td class="perm-title">İzin düzenleme gücü</td><td>İzin verip alabilme gücü. Bir izni verebilmek için bu değer, o iznin &quot;gereken düzenleme gücüne&quot; eşit ya da büyük olmalı.</td></tr>
+<tr class="perm-row" data-q="b_permission_modify_power_ignore i̇zin gücü sınırını yok say güç sınırlarına bakmadan her izni verip alabilir (çok yüksek yetki)."><td class="perm-code">b_permission_modify_power_ignore</td><td class="perm-title">İzin gücü sınırını yok say</td><td>Güç sınırlarına bakmadan her izni verip alabilir (çok yüksek yetki).</td></tr>
+<tr class="perm-row" data-q="i_group_sort_id rol sıralaması rolün listede ve isim yanında hangi sırada görüneceği."><td class="perm-code">i_group_sort_id</td><td class="perm-title">Rol sıralaması</td><td>Rolün listede ve isim yanında hangi sırada görüneceği.</td></tr>
+<tr class="perm-row" data-q="i_group_show_name_in_tree rol adını isim yanında gösterme rol adının kanal ağacında kişinin adının önünde/arkasında görünmesi."><td class="perm-code">i_group_show_name_in_tree</td><td class="perm-title">Rol adını isim yanında gösterme</td><td>Rol adının kanal ağacında kişinin adının önünde/arkasında görünmesi.</td></tr>
+<tr class="perm-row" data-q="i_group_auto_update_type otomatik güncelleme türü şablon grupları için otomatik güncelleme ayarı."><td class="perm-code">i_group_auto_update_type</td><td class="perm-title">Otomatik güncelleme türü</td><td>Şablon grupları için otomatik güncelleme ayarı.</td></tr>
+<tr class="perm-row" data-q="i_group_auto_update_max_value otomatik güncelleme en yüksek değer şablon grupları için otomatik güncelleme sınırı."><td class="perm-code">i_group_auto_update_max_value</td><td class="perm-title">Otomatik güncelleme en yüksek değer</td><td>Şablon grupları için otomatik güncelleme sınırı.</td></tr>
+<tr class="perm-row" data-q="b_group_is_permanent kalıcı grup grubun sunucu kapanıp açılınca da kalması."><td class="perm-code">b_group_is_permanent</td><td class="perm-title">Kalıcı grup</td><td>Grubun sunucu kapanıp açılınca da kalması.</td></tr>
+</tbody></table></div>
+</div>
+<div class="perm-cat-block" id="kanallar-bilgi-ve-olusturma">
+  <h3>Kanallar – bilgi ve oluşturma <small>24 izin</small></h3>
+  <div class="perm-table-wrap"><table class="perm-table"><thead><tr><th>İzin Kodu</th><th>Türkçe Adı</th><th>Ne İşe Yarar?</th></tr></thead><tbody>
+<tr class="perm-row" data-q="b_channel_info_view kanal bilgisini görme kanalların ayrıntılı bilgilerini görebilir."><td class="perm-code">b_channel_info_view</td><td class="perm-title">Kanal bilgisini görme</td><td>Kanalların ayrıntılı bilgilerini görebilir.</td></tr>
+<tr class="perm-row" data-q="b_channel_create_child alt kanal oluşturma başka bir kanalın altında kanal açabilir."><td class="perm-code">b_channel_create_child</td><td class="perm-title">Alt kanal oluşturma</td><td>Başka bir kanalın altında kanal açabilir.</td></tr>
+<tr class="perm-row" data-q="b_channel_create_permanent kalıcı kanal oluşturma sunucu kapansa da kalan kalıcı kanal açabilir."><td class="perm-code">b_channel_create_permanent</td><td class="perm-title">Kalıcı kanal oluşturma</td><td>Sunucu kapansa da kalan kalıcı kanal açabilir.</td></tr>
+<tr class="perm-row" data-q="b_channel_create_semi_permanent yarı kalıcı kanal oluşturma sunucu yeniden başlayana kadar kalan kanal açabilir."><td class="perm-code">b_channel_create_semi_permanent</td><td class="perm-title">Yarı kalıcı kanal oluşturma</td><td>Sunucu yeniden başlayana kadar kalan kanal açabilir.</td></tr>
+<tr class="perm-row" data-q="b_channel_create_temporary geçici kanal oluşturma boşalınca silinen geçici kanal açabilir."><td class="perm-code">b_channel_create_temporary</td><td class="perm-title">Geçici kanal oluşturma</td><td>Boşalınca silinen geçici kanal açabilir.</td></tr>
+<tr class="perm-row" data-q="b_channel_create_private özel kanal oluşturma özel kanal açabilir."><td class="perm-code">b_channel_create_private</td><td class="perm-title">Özel kanal oluşturma</td><td>Özel kanal açabilir.</td></tr>
+<tr class="perm-row" data-q="b_channel_create_with_topic konulu kanal oluşturma açtığı kanala konu yazabilir."><td class="perm-code">b_channel_create_with_topic</td><td class="perm-title">Konulu kanal oluşturma</td><td>Açtığı kanala konu yazabilir.</td></tr>
+<tr class="perm-row" data-q="b_channel_create_with_description açıklamalı kanal oluşturma açtığı kanala açıklama yazabilir."><td class="perm-code">b_channel_create_with_description</td><td class="perm-title">Açıklamalı kanal oluşturma</td><td>Açtığı kanala açıklama yazabilir.</td></tr>
+<tr class="perm-row" data-q="b_channel_create_with_password şifreli kanal oluşturma açtığı kanala şifre koyabilir."><td class="perm-code">b_channel_create_with_password</td><td class="perm-title">Şifreli kanal oluşturma</td><td>Açtığı kanala şifre koyabilir.</td></tr>
+<tr class="perm-row" data-q="b_channel_create_modify_with_force_password şifre zorunlu kanal kanalı şifreli açmak zorunda olur."><td class="perm-code">b_channel_create_modify_with_force_password</td><td class="perm-title">Şifre zorunlu kanal</td><td>Kanalı şifreli açmak zorunda olur.</td></tr>
+<tr class="perm-row" data-q="b_channel_create_modify_with_codec_speex8 speex 8 khz kodek kanalda speex narrowband kodeğini kullanabilir."><td class="perm-code">b_channel_create_modify_with_codec_speex8</td><td class="perm-title">Speex 8 kHz kodek</td><td>Kanalda Speex Narrowband kodeğini kullanabilir.</td></tr>
+<tr class="perm-row" data-q="b_channel_create_modify_with_codec_speex16 speex 16 khz kodek kanalda speex wideband kodeğini kullanabilir."><td class="perm-code">b_channel_create_modify_with_codec_speex16</td><td class="perm-title">Speex 16 kHz kodek</td><td>Kanalda Speex Wideband kodeğini kullanabilir.</td></tr>
+<tr class="perm-row" data-q="b_channel_create_modify_with_codec_speex32 speex 32 khz kodek kanalda speex ultra-wideband kodeğini kullanabilir."><td class="perm-code">b_channel_create_modify_with_codec_speex32</td><td class="perm-title">Speex 32 kHz kodek</td><td>Kanalda Speex Ultra-Wideband kodeğini kullanabilir.</td></tr>
+<tr class="perm-row" data-q="b_channel_create_modify_with_codec_celtmono48 celt kodek kanalda celt mono kodeğini kullanabilir."><td class="perm-code">b_channel_create_modify_with_codec_celtmono48</td><td class="perm-title">CELT kodek</td><td>Kanalda CELT Mono kodeğini kullanabilir.</td></tr>
+<tr class="perm-row" data-q="b_channel_create_modify_with_codec_opusvoice opus ses kodeği kanalda opus voice kodeğini kullanabilir."><td class="perm-code">b_channel_create_modify_with_codec_opusvoice</td><td class="perm-title">Opus Ses kodeği</td><td>Kanalda Opus Voice kodeğini kullanabilir.</td></tr>
+<tr class="perm-row" data-q="b_channel_create_modify_with_codec_opusmusic opus müzik kodeği kanalda opus music kodeğini kullanabilir."><td class="perm-code">b_channel_create_modify_with_codec_opusmusic</td><td class="perm-title">Opus Müzik kodeği</td><td>Kanalda Opus Music kodeğini kullanabilir.</td></tr>
+<tr class="perm-row" data-q="i_channel_create_modify_with_codec_maxquality en yüksek ses kalitesi kanalda seçebileceği en yüksek ses kalitesi (0-10)."><td class="perm-code">i_channel_create_modify_with_codec_maxquality</td><td class="perm-title">En yüksek ses kalitesi</td><td>Kanalda seçebileceği en yüksek ses kalitesi (0-10).</td></tr>
+<tr class="perm-row" data-q="i_channel_create_modify_with_codec_latency_factor_min en düşük gecikme çarpanı kanal kodeği için seçebileceği en düşük gecikme değeri."><td class="perm-code">i_channel_create_modify_with_codec_latency_factor_min</td><td class="perm-title">En düşük gecikme çarpanı</td><td>Kanal kodeği için seçebileceği en düşük gecikme değeri.</td></tr>
+<tr class="perm-row" data-q="b_channel_create_with_maxclients kişi sınırlı kanal oluşturma açtığı kanala kişi sınırı koyabilir."><td class="perm-code">b_channel_create_with_maxclients</td><td class="perm-title">Kişi sınırlı kanal oluşturma</td><td>Açtığı kanala kişi sınırı koyabilir.</td></tr>
+<tr class="perm-row" data-q="b_channel_create_with_maxfamilyclients aile kişi sınırı kanal ve alt kanalları için toplam kişi sınırı koyabilir."><td class="perm-code">b_channel_create_with_maxfamilyclients</td><td class="perm-title">Aile kişi sınırı</td><td>Kanal ve alt kanalları için toplam kişi sınırı koyabilir.</td></tr>
+<tr class="perm-row" data-q="b_channel_create_with_sortorder kanal sırası belirleme açtığı kanalın sırasını belirleyebilir."><td class="perm-code">b_channel_create_with_sortorder</td><td class="perm-title">Kanal sırası belirleme</td><td>Açtığı kanalın sırasını belirleyebilir.</td></tr>
+<tr class="perm-row" data-q="b_channel_create_with_default varsayılan kanal oluşturma herkesin girişte düştüğü varsayılan kanalı açabilir."><td class="perm-code">b_channel_create_with_default</td><td class="perm-title">Varsayılan kanal oluşturma</td><td>Herkesin girişte düştüğü varsayılan kanalı açabilir.</td></tr>
+<tr class="perm-row" data-q="b_channel_create_with_needed_talk_power konuşma gücü şartlı kanal açtığı kanalda konuşmak için talk power şartı koyabilir."><td class="perm-code">b_channel_create_with_needed_talk_power</td><td class="perm-title">Konuşma gücü şartlı kanal</td><td>Açtığı kanalda konuşmak için Talk Power şartı koyabilir.</td></tr>
+<tr class="perm-row" data-q="i_channel_create_modify_with_temp_delete_delay geçici kanal silinme gecikmesi geçici kanalın boşaldıktan kaç saniye sonra silineceği."><td class="perm-code">i_channel_create_modify_with_temp_delete_delay</td><td class="perm-title">Geçici kanal silinme gecikmesi</td><td>Geçici kanalın boşaldıktan kaç saniye sonra silineceği.</td></tr>
+</tbody></table></div>
+</div>
+<div class="perm-cat-block" id="kanallar-duzenleme-ve-silme">
+  <h3>Kanallar – düzenleme ve silme <small>27 izin</small></h3>
+  <div class="perm-table-wrap"><table class="perm-table"><thead><tr><th>İzin Kodu</th><th>Türkçe Adı</th><th>Ne İşe Yarar?</th></tr></thead><tbody>
+<tr class="perm-row" data-q="b_channel_modify_parent kanalı taşıma kanalı başka bir kanalın altına taşıyabilir."><td class="perm-code">b_channel_modify_parent</td><td class="perm-title">Kanalı taşıma</td><td>Kanalı başka bir kanalın altına taşıyabilir.</td></tr>
+<tr class="perm-row" data-q="b_channel_modify_make_default varsayılan kanal yapma bir kanalı varsayılan kanal yapabilir."><td class="perm-code">b_channel_modify_make_default</td><td class="perm-title">Varsayılan kanal yapma</td><td>Bir kanalı varsayılan kanal yapabilir.</td></tr>
+<tr class="perm-row" data-q="b_channel_modify_make_permanent kalıcı yapma kanalı kalıcı yapabilir."><td class="perm-code">b_channel_modify_make_permanent</td><td class="perm-title">Kalıcı yapma</td><td>Kanalı kalıcı yapabilir.</td></tr>
+<tr class="perm-row" data-q="b_channel_modify_make_semi_permanent yarı kalıcı yapma kanalı yarı kalıcı yapabilir."><td class="perm-code">b_channel_modify_make_semi_permanent</td><td class="perm-title">Yarı kalıcı yapma</td><td>Kanalı yarı kalıcı yapabilir.</td></tr>
+<tr class="perm-row" data-q="b_channel_modify_make_temporary geçici yapma kanalı geçici yapabilir."><td class="perm-code">b_channel_modify_make_temporary</td><td class="perm-title">Geçici yapma</td><td>Kanalı geçici yapabilir.</td></tr>
+<tr class="perm-row" data-q="b_channel_modify_name kanal adını değiştirme kanalların adını değiştirebilir (toplu ad biçimi de bunu kullanır)."><td class="perm-code">b_channel_modify_name</td><td class="perm-title">Kanal adını değiştirme</td><td>Kanalların adını değiştirebilir (toplu ad biçimi de bunu kullanır).</td></tr>
+<tr class="perm-row" data-q="b_channel_modify_topic kanal konusunu değiştirme kanalların konusunu değiştirebilir."><td class="perm-code">b_channel_modify_topic</td><td class="perm-title">Kanal konusunu değiştirme</td><td>Kanalların konusunu değiştirebilir.</td></tr>
+<tr class="perm-row" data-q="b_channel_modify_description kanal açıklamasını değiştirme kanalların açıklamasını değiştirebilir."><td class="perm-code">b_channel_modify_description</td><td class="perm-title">Kanal açıklamasını değiştirme</td><td>Kanalların açıklamasını değiştirebilir.</td></tr>
+<tr class="perm-row" data-q="b_channel_modify_password kanal şifresini değiştirme kanal şifresini koyabilir ya da kaldırabilir."><td class="perm-code">b_channel_modify_password</td><td class="perm-title">Kanal şifresini değiştirme</td><td>Kanal şifresini koyabilir ya da kaldırabilir.</td></tr>
+<tr class="perm-row" data-q="b_channel_modify_codec kodeği değiştirme kanalın ses kodeğini değiştirebilir."><td class="perm-code">b_channel_modify_codec</td><td class="perm-title">Kodeği değiştirme</td><td>Kanalın ses kodeğini değiştirebilir.</td></tr>
+<tr class="perm-row" data-q="b_channel_modify_codec_quality ses kalitesini değiştirme kanalın ses kalitesini değiştirebilir."><td class="perm-code">b_channel_modify_codec_quality</td><td class="perm-title">Ses kalitesini değiştirme</td><td>Kanalın ses kalitesini değiştirebilir.</td></tr>
+<tr class="perm-row" data-q="b_channel_modify_codec_latency_factor gecikme ayarını değiştirme kanalın ses gecikme ayarını değiştirebilir."><td class="perm-code">b_channel_modify_codec_latency_factor</td><td class="perm-title">Gecikme ayarını değiştirme</td><td>Kanalın ses gecikme ayarını değiştirebilir.</td></tr>
+<tr class="perm-row" data-q="b_channel_modify_maxclients kişi sınırını değiştirme kanalın kişi sınırını değiştirebilir."><td class="perm-code">b_channel_modify_maxclients</td><td class="perm-title">Kişi sınırını değiştirme</td><td>Kanalın kişi sınırını değiştirebilir.</td></tr>
+<tr class="perm-row" data-q="b_channel_modify_maxfamilyclients aile kişi sınırını değiştirme kanal ve alt kanallarının toplam kişi sınırını değiştirebilir."><td class="perm-code">b_channel_modify_maxfamilyclients</td><td class="perm-title">Aile kişi sınırını değiştirme</td><td>Kanal ve alt kanallarının toplam kişi sınırını değiştirebilir.</td></tr>
+<tr class="perm-row" data-q="b_channel_modify_sortorder kanal sırasını değiştirme kanalların sırasını değiştirebilir."><td class="perm-code">b_channel_modify_sortorder</td><td class="perm-title">Kanal sırasını değiştirme</td><td>Kanalların sırasını değiştirebilir.</td></tr>
+<tr class="perm-row" data-q="b_channel_modify_needed_talk_power konuşma şartını değiştirme kanalda konuşmak için gereken talk power&#x27;ı değiştirebilir."><td class="perm-code">b_channel_modify_needed_talk_power</td><td class="perm-title">Konuşma şartını değiştirme</td><td>Kanalda konuşmak için gereken Talk Power&#x27;ı değiştirebilir.</td></tr>
+<tr class="perm-row" data-q="b_channel_modify_make_codec_encrypted ses şifrelemeyi değiştirme kanalın ses şifrelemesini açıp kapatabilir."><td class="perm-code">b_channel_modify_make_codec_encrypted</td><td class="perm-title">Ses şifrelemeyi değiştirme</td><td>Kanalın ses şifrelemesini açıp kapatabilir.</td></tr>
+<tr class="perm-row" data-q="b_channel_modify_temp_delete_delay silinme gecikmesini değiştirme geçici kanalın silinme gecikmesini değiştirebilir."><td class="perm-code">b_channel_modify_temp_delete_delay</td><td class="perm-title">Silinme gecikmesini değiştirme</td><td>Geçici kanalın silinme gecikmesini değiştirebilir.</td></tr>
+<tr class="perm-row" data-q="i_channel_modify_power kanal düzenleme gücü kanalları düzenleme gücü. bu bir güç değeridir: senin değerin, karşı tarafın &quot;gereken&quot; (needed) değerine eşit ya da büyükse işlem yapılabilir."><td class="perm-code">i_channel_modify_power</td><td class="perm-title">Kanal düzenleme gücü</td><td>Kanalları düzenleme gücü. Bu bir güç değeridir: senin değerin, karşı tarafın &quot;gereken&quot; (needed) değerine eşit ya da büyükse işlem yapılabilir.</td></tr>
+<tr class="perm-row" data-q="i_channel_needed_modify_power kanal düzenlemek için gereken güç bu kanalı düzenleyebilmek için gereken güç. bu bir &quot;gereken güç&quot; değeridir: başkası bu kişiye işlem yapmak isterse, onun gücü bu değere eşit ya da büyük olmalı."><td class="perm-code">i_channel_needed_modify_power</td><td class="perm-title">Kanal düzenlemek için gereken güç</td><td>Bu kanalı düzenleyebilmek için gereken güç. Bu bir &quot;gereken güç&quot; değeridir: başkası bu kişiye işlem yapmak isterse, onun gücü bu değere eşit ya da büyük olmalı.</td></tr>
+<tr class="perm-row" data-q="b_channel_delete_permanent kalıcı kanal silme kalıcı kanalları silebilir."><td class="perm-code">b_channel_delete_permanent</td><td class="perm-title">Kalıcı kanal silme</td><td>Kalıcı kanalları silebilir.</td></tr>
+<tr class="perm-row" data-q="b_channel_delete_semi_permanent yarı kalıcı kanal silme yarı kalıcı kanalları silebilir."><td class="perm-code">b_channel_delete_semi_permanent</td><td class="perm-title">Yarı kalıcı kanal silme</td><td>Yarı kalıcı kanalları silebilir.</td></tr>
+<tr class="perm-row" data-q="b_channel_delete_temporary geçici kanal silme geçici kanalları silebilir."><td class="perm-code">b_channel_delete_temporary</td><td class="perm-title">Geçici kanal silme</td><td>Geçici kanalları silebilir.</td></tr>
+<tr class="perm-row" data-q="b_channel_delete_flag_force i̇çinde kişi olan kanalı silme i̇çinde kişi olsa bile kanalı zorla silebilir."><td class="perm-code">b_channel_delete_flag_force</td><td class="perm-title">İçinde kişi olan kanalı silme</td><td>İçinde kişi olsa bile kanalı zorla silebilir.</td></tr>
+<tr class="perm-row" data-q="i_channel_delete_power kanal silme gücü kanal silme gücü. bu bir güç değeridir: senin değerin, karşı tarafın &quot;gereken&quot; (needed) değerine eşit ya da büyükse işlem yapılabilir."><td class="perm-code">i_channel_delete_power</td><td class="perm-title">Kanal silme gücü</td><td>Kanal silme gücü. Bu bir güç değeridir: senin değerin, karşı tarafın &quot;gereken&quot; (needed) değerine eşit ya da büyükse işlem yapılabilir.</td></tr>
+<tr class="perm-row" data-q="i_channel_needed_delete_power kanal silmek için gereken güç bu kanalı silebilmek için gereken güç. bu bir &quot;gereken güç&quot; değeridir: başkası bu kişiye işlem yapmak isterse, onun gücü bu değere eşit ya da büyük olmalı."><td class="perm-code">i_channel_needed_delete_power</td><td class="perm-title">Kanal silmek için gereken güç</td><td>Bu kanalı silebilmek için gereken güç. Bu bir &quot;gereken güç&quot; değeridir: başkası bu kişiye işlem yapmak isterse, onun gücü bu değere eşit ya da büyük olmalı.</td></tr>
+<tr class="perm-row" data-q="b_channel_conversation_history_delete kanal sohbet geçmişini silme kanalın kayıtlı sohbet geçmişini silebilir."><td class="perm-code">b_channel_conversation_history_delete</td><td class="perm-title">Kanal sohbet geçmişini silme</td><td>Kanalın kayıtlı sohbet geçmişini silebilir.</td></tr>
+</tbody></table></div>
+</div>
+<div class="perm-cat-block" id="kanallar-erisim">
+  <h3>Kanallar – erişim <small>22 izin</small></h3>
+  <div class="perm-table-wrap"><table class="perm-table"><thead><tr><th>İzin Kodu</th><th>Türkçe Adı</th><th>Ne İşe Yarar?</th></tr></thead><tbody>
+<tr class="perm-row" data-q="b_channel_join_permanent kalıcı kanallara girme kalıcı kanallara girebilir."><td class="perm-code">b_channel_join_permanent</td><td class="perm-title">Kalıcı kanallara girme</td><td>Kalıcı kanallara girebilir.</td></tr>
+<tr class="perm-row" data-q="b_channel_join_semi_permanent yarı kalıcı kanallara girme yarı kalıcı kanallara girebilir."><td class="perm-code">b_channel_join_semi_permanent</td><td class="perm-title">Yarı kalıcı kanallara girme</td><td>Yarı kalıcı kanallara girebilir.</td></tr>
+<tr class="perm-row" data-q="b_channel_join_temporary geçici kanallara girme geçici kanallara girebilir."><td class="perm-code">b_channel_join_temporary</td><td class="perm-title">Geçici kanallara girme</td><td>Geçici kanallara girebilir.</td></tr>
+<tr class="perm-row" data-q="b_channel_join_ignore_password kanal şifresini atlama şifreli kanallara şifresiz girebilir."><td class="perm-code">b_channel_join_ignore_password</td><td class="perm-title">Kanal şifresini atlama</td><td>Şifreli kanallara şifresiz girebilir.</td></tr>
+<tr class="perm-row" data-q="b_channel_join_ignore_maxclients dolu kanala girme kişi sınırı dolu olan kanallara da girebilir."><td class="perm-code">b_channel_join_ignore_maxclients</td><td class="perm-title">Dolu kanala girme</td><td>Kişi sınırı dolu olan kanallara da girebilir.</td></tr>
+<tr class="perm-row" data-q="i_channel_join_power kanala girme gücü kanallara girme gücü. bu bir güç değeridir: senin değerin, karşı tarafın &quot;gereken&quot; (needed) değerine eşit ya da büyükse işlem yapılabilir."><td class="perm-code">i_channel_join_power</td><td class="perm-title">Kanala girme gücü</td><td>Kanallara girme gücü. Bu bir güç değeridir: senin değerin, karşı tarafın &quot;gereken&quot; (needed) değerine eşit ya da büyükse işlem yapılabilir.</td></tr>
+<tr class="perm-row" data-q="i_channel_needed_join_power kanala girmek için gereken güç bu kanala girebilmek için gereken güç. bu bir &quot;gereken güç&quot; değeridir: başkası bu kişiye işlem yapmak isterse, onun gücü bu değere eşit ya da büyük olmalı."><td class="perm-code">i_channel_needed_join_power</td><td class="perm-title">Kanala girmek için gereken güç</td><td>Bu kanala girebilmek için gereken güç. Bu bir &quot;gereken güç&quot; değeridir: başkası bu kişiye işlem yapmak isterse, onun gücü bu değere eşit ya da büyük olmalı.</td></tr>
+<tr class="perm-row" data-q="i_channel_subscribe_power kanala abone olma gücü kanalı dışarıdan izleme (kimin içeride olduğunu görme) gücü. bu bir güç değeridir: senin değerin, karşı tarafın &quot;gereken&quot; (needed) değerine eşit ya da büyükse işlem yapılabilir."><td class="perm-code">i_channel_subscribe_power</td><td class="perm-title">Kanala abone olma gücü</td><td>Kanalı dışarıdan izleme (kimin içeride olduğunu görme) gücü. Bu bir güç değeridir: senin değerin, karşı tarafın &quot;gereken&quot; (needed) değerine eşit ya da büyükse işlem yapılabilir.</td></tr>
+<tr class="perm-row" data-q="i_channel_needed_subscribe_power abone olmak için gereken güç bu kanala abone olabilmek için gereken güç. bu bir &quot;gereken güç&quot; değeridir: başkası bu kişiye işlem yapmak isterse, onun gücü bu değere eşit ya da büyük olmalı."><td class="perm-code">i_channel_needed_subscribe_power</td><td class="perm-title">Abone olmak için gereken güç</td><td>Bu kanala abone olabilmek için gereken güç. Bu bir &quot;gereken güç&quot; değeridir: başkası bu kişiye işlem yapmak isterse, onun gücü bu değere eşit ya da büyük olmalı.</td></tr>
+<tr class="perm-row" data-q="i_channel_description_view_power kanal açıklamasını görme gücü kanal açıklamalarını görme gücü. bu bir güç değeridir: senin değerin, karşı tarafın &quot;gereken&quot; (needed) değerine eşit ya da büyükse işlem yapılabilir."><td class="perm-code">i_channel_description_view_power</td><td class="perm-title">Kanal açıklamasını görme gücü</td><td>Kanal açıklamalarını görme gücü. Bu bir güç değeridir: senin değerin, karşı tarafın &quot;gereken&quot; (needed) değerine eşit ya da büyükse işlem yapılabilir.</td></tr>
+<tr class="perm-row" data-q="i_channel_needed_description_view_power açıklamayı görmek için gereken güç bu kanalın açıklamasını görebilmek için gereken güç. bu bir &quot;gereken güç&quot; değeridir: başkası bu kişiye işlem yapmak isterse, onun gücü bu değere eşit ya da büyük olmalı."><td class="perm-code">i_channel_needed_description_view_power</td><td class="perm-title">Açıklamayı görmek için gereken güç</td><td>Bu kanalın açıklamasını görebilmek için gereken güç. Bu bir &quot;gereken güç&quot; değeridir: başkası bu kişiye işlem yapmak isterse, onun gücü bu değere eşit ya da büyük olmalı.</td></tr>
+<tr class="perm-row" data-q="i_channel_permission_modify_power kanal izni düzenleme gücü kanalların izinlerini (kanal simgesi dahil) düzenleme gücü. bu bir güç değeridir: senin değerin, karşı tarafın &quot;gereken&quot; (needed) değerine eşit ya da büyükse işlem yapılabilir."><td class="perm-code">i_channel_permission_modify_power</td><td class="perm-title">Kanal izni düzenleme gücü</td><td>Kanalların izinlerini (kanal simgesi dahil) düzenleme gücü. Bu bir güç değeridir: senin değerin, karşı tarafın &quot;gereken&quot; (needed) değerine eşit ya da büyükse işlem yapılabilir.</td></tr>
+<tr class="perm-row" data-q="i_channel_needed_permission_modify_power kanal izni düzenlemek için gereken güç bu kanalın izinlerini düzenleyebilmek için gereken güç. bu bir &quot;gereken güç&quot; değeridir: başkası bu kişiye işlem yapmak isterse, onun gücü bu değere eşit ya da büyük olmalı."><td class="perm-code">i_channel_needed_permission_modify_power</td><td class="perm-title">Kanal izni düzenlemek için gereken güç</td><td>Bu kanalın izinlerini düzenleyebilmek için gereken güç. Bu bir &quot;gereken güç&quot; değeridir: başkası bu kişiye işlem yapmak isterse, onun gücü bu değere eşit ya da büyük olmalı.</td></tr>
+<tr class="perm-row" data-q="b_channel_ignore_join_power girme gücünü yok say kanala girme gücü şartına bakılmaz."><td class="perm-code">b_channel_ignore_join_power</td><td class="perm-title">Girme gücünü yok say</td><td>Kanala girme gücü şartına bakılmaz.</td></tr>
+<tr class="perm-row" data-q="b_channel_ignore_subscribe_power abonelik gücünü yok say abone olma gücü şartına bakılmaz."><td class="perm-code">b_channel_ignore_subscribe_power</td><td class="perm-title">Abonelik gücünü yok say</td><td>Abone olma gücü şartına bakılmaz.</td></tr>
+<tr class="perm-row" data-q="b_channel_ignore_description_view_power açıklama gücünü yok say açıklama görme gücü şartına bakılmaz."><td class="perm-code">b_channel_ignore_description_view_power</td><td class="perm-title">Açıklama gücünü yok say</td><td>Açıklama görme gücü şartına bakılmaz.</td></tr>
+<tr class="perm-row" data-q="i_channel_min_depth en az kanal derinliği kanal açarken en az kaç seviye altta açılabileceği."><td class="perm-code">i_channel_min_depth</td><td class="perm-title">En az kanal derinliği</td><td>Kanal açarken en az kaç seviye altta açılabileceği.</td></tr>
+<tr class="perm-row" data-q="i_channel_max_depth en fazla kanal derinliği kanal açarken en fazla kaç seviye alta inilebileceği."><td class="perm-code">i_channel_max_depth</td><td class="perm-title">En fazla kanal derinliği</td><td>Kanal açarken en fazla kaç seviye alta inilebileceği.</td></tr>
+<tr class="perm-row" data-q="b_channel_group_inheritance_end kanal grubu mirasını bitirme alt kanallara kanal grubu aktarımını durdurur."><td class="perm-code">b_channel_group_inheritance_end</td><td class="perm-title">Kanal grubu mirasını bitirme</td><td>Alt kanallara kanal grubu aktarımını durdurur.</td></tr>
+<tr class="perm-row" data-q="i_icon_id simge rolün, kanalın ya da kişinin yanında görünen simge (panelin &quot;kanal simgesi&quot; özelliği bunu kullanır)."><td class="perm-code">i_icon_id</td><td class="perm-title">Simge</td><td>Rolün, kanalın ya da kişinin yanında görünen simge (panelin &quot;Kanal simgesi&quot; özelliği bunu kullanır).</td></tr>
+<tr class="perm-row" data-q="i_max_icon_filesize en büyük simge boyutu yüklenebilecek simge dosyasının en büyük boyutu."><td class="perm-code">i_max_icon_filesize</td><td class="perm-title">En büyük simge boyutu</td><td>Yüklenebilecek simge dosyasının en büyük boyutu.</td></tr>
+<tr class="perm-row" data-q="b_icon_manage simgeleri yönetme sunucuya simge yükleyip silebilir."><td class="perm-code">b_icon_manage</td><td class="perm-title">Simgeleri yönetme</td><td>Sunucuya simge yükleyip silebilir.</td></tr>
+</tbody></table></div>
+</div>
+<div class="perm-cat-block" id="istemci-bilgi">
+  <h3>İstemci – bilgi <small>7 izin</small></h3>
+  <div class="perm-table-wrap"><table class="perm-table"><thead><tr><th>İzin Kodu</th><th>Türkçe Adı</th><th>Ne İşe Yarar?</th></tr></thead><tbody>
+<tr class="perm-row" data-q="b_client_info_view kişi bilgisini görme kişilerin ayrıntılı bilgilerini (sürüm, bağlantı süresi vb.) görebilir."><td class="perm-code">b_client_info_view</td><td class="perm-title">Kişi bilgisini görme</td><td>Kişilerin ayrıntılı bilgilerini (sürüm, bağlantı süresi vb.) görebilir.</td></tr>
+<tr class="perm-row" data-q="b_client_permissionoverview_view başkalarının izin özetini görme başka kişilerin izin özetini görebilir."><td class="perm-code">b_client_permissionoverview_view</td><td class="perm-title">Başkalarının izin özetini görme</td><td>Başka kişilerin izin özetini görebilir.</td></tr>
+<tr class="perm-row" data-q="b_client_permissionoverview_own kendi izin özetini görme kendi izin özetini görebilir."><td class="perm-code">b_client_permissionoverview_own</td><td class="perm-title">Kendi izin özetini görme</td><td>Kendi izin özetini görebilir.</td></tr>
+<tr class="perm-row" data-q="b_client_remoteaddress_view ip adresini görme kişilerin ip adreslerini görebilir."><td class="perm-code">b_client_remoteaddress_view</td><td class="perm-title">IP adresini görme</td><td>Kişilerin IP adreslerini görebilir.</td></tr>
+<tr class="perm-row" data-q="i_client_serverquery_view_power query kullanıcılarını görme gücü serverquery botlarını listede görme gücü. bu bir güç değeridir: senin değerin, karşı tarafın &quot;gereken&quot; (needed) değerine eşit ya da büyükse işlem yapılabilir."><td class="perm-code">i_client_serverquery_view_power</td><td class="perm-title">Query kullanıcılarını görme gücü</td><td>ServerQuery botlarını listede görme gücü. Bu bir güç değeridir: senin değerin, karşı tarafın &quot;gereken&quot; (needed) değerine eşit ya da büyükse işlem yapılabilir.</td></tr>
+<tr class="perm-row" data-q="i_client_needed_serverquery_view_power query&#x27;yi görmek için gereken güç bu query kullanıcısını görebilmek için gereken güç. bu bir &quot;gereken güç&quot; değeridir: başkası bu kişiye işlem yapmak isterse, onun gücü bu değere eşit ya da büyük olmalı."><td class="perm-code">i_client_needed_serverquery_view_power</td><td class="perm-title">Query&#x27;yi görmek için gereken güç</td><td>Bu query kullanıcısını görebilmek için gereken güç. Bu bir &quot;gereken güç&quot; değeridir: başkası bu kişiye işlem yapmak isterse, onun gücü bu değere eşit ya da büyük olmalı.</td></tr>
+<tr class="perm-row" data-q="b_client_custom_info_view özel bilgileri görme kişilere eklenmiş özel bilgileri görebilir."><td class="perm-code">b_client_custom_info_view</td><td class="perm-title">Özel bilgileri görme</td><td>Kişilere eklenmiş özel bilgileri görebilir.</td></tr>
+</tbody></table></div>
+</div>
+<div class="perm-cat-block" id="istemci-yonetim-kick-ban-tasima">
+  <h3>İstemci – yönetim (kick, ban, taşıma) <small>24 izin</small></h3>
+  <div class="perm-table-wrap"><table class="perm-table"><thead><tr><th>İzin Kodu</th><th>Türkçe Adı</th><th>Ne İşe Yarar?</th></tr></thead><tbody>
+<tr class="perm-row" data-q="i_client_kick_from_server_power sunucudan atma gücü kişileri sunucudan atma (kick) gücü. bu bir güç değeridir: senin değerin, karşı tarafın &quot;gereken&quot; (needed) değerine eşit ya da büyükse işlem yapılabilir."><td class="perm-code">i_client_kick_from_server_power</td><td class="perm-title">Sunucudan atma gücü</td><td>Kişileri sunucudan atma (kick) gücü. Bu bir güç değeridir: senin değerin, karşı tarafın &quot;gereken&quot; (needed) değerine eşit ya da büyükse işlem yapılabilir.</td></tr>
+<tr class="perm-row" data-q="i_client_needed_kick_from_server_power sunucudan atılmamak için gereken güç bu kişiyi sunucudan atabilmek için gereken güç. bu bir &quot;gereken güç&quot; değeridir: başkası bu kişiye işlem yapmak isterse, onun gücü bu değere eşit ya da büyük olmalı."><td class="perm-code">i_client_needed_kick_from_server_power</td><td class="perm-title">Sunucudan atılmamak için gereken güç</td><td>Bu kişiyi sunucudan atabilmek için gereken güç. Bu bir &quot;gereken güç&quot; değeridir: başkası bu kişiye işlem yapmak isterse, onun gücü bu değere eşit ya da büyük olmalı.</td></tr>
+<tr class="perm-row" data-q="i_client_kick_from_channel_power kanaldan atma gücü kişileri kanaldan atma gücü. bu bir güç değeridir: senin değerin, karşı tarafın &quot;gereken&quot; (needed) değerine eşit ya da büyükse işlem yapılabilir."><td class="perm-code">i_client_kick_from_channel_power</td><td class="perm-title">Kanaldan atma gücü</td><td>Kişileri kanaldan atma gücü. Bu bir güç değeridir: senin değerin, karşı tarafın &quot;gereken&quot; (needed) değerine eşit ya da büyükse işlem yapılabilir.</td></tr>
+<tr class="perm-row" data-q="i_client_needed_kick_from_channel_power kanaldan atılmamak için gereken güç bu kişiyi kanaldan atabilmek için gereken güç. bu bir &quot;gereken güç&quot; değeridir: başkası bu kişiye işlem yapmak isterse, onun gücü bu değere eşit ya da büyük olmalı."><td class="perm-code">i_client_needed_kick_from_channel_power</td><td class="perm-title">Kanaldan atılmamak için gereken güç</td><td>Bu kişiyi kanaldan atabilmek için gereken güç. Bu bir &quot;gereken güç&quot; değeridir: başkası bu kişiye işlem yapmak isterse, onun gücü bu değere eşit ya da büyük olmalı.</td></tr>
+<tr class="perm-row" data-q="i_client_ban_power banlama gücü kişileri banlama gücü. bu bir güç değeridir: senin değerin, karşı tarafın &quot;gereken&quot; (needed) değerine eşit ya da büyükse işlem yapılabilir."><td class="perm-code">i_client_ban_power</td><td class="perm-title">Banlama gücü</td><td>Kişileri banlama gücü. Bu bir güç değeridir: senin değerin, karşı tarafın &quot;gereken&quot; (needed) değerine eşit ya da büyükse işlem yapılabilir.</td></tr>
+<tr class="perm-row" data-q="i_client_needed_ban_power banlanmamak için gereken güç bu kişiyi banlayabilmek için gereken güç. bu bir &quot;gereken güç&quot; değeridir: başkası bu kişiye işlem yapmak isterse, onun gücü bu değere eşit ya da büyük olmalı."><td class="perm-code">i_client_needed_ban_power</td><td class="perm-title">Banlanmamak için gereken güç</td><td>Bu kişiyi banlayabilmek için gereken güç. Bu bir &quot;gereken güç&quot; değeridir: başkası bu kişiye işlem yapmak isterse, onun gücü bu değere eşit ya da büyük olmalı.</td></tr>
+<tr class="perm-row" data-q="i_client_move_power taşıma gücü kişileri başka kanala taşıma gücü. bu bir güç değeridir: senin değerin, karşı tarafın &quot;gereken&quot; (needed) değerine eşit ya da büyükse işlem yapılabilir."><td class="perm-code">i_client_move_power</td><td class="perm-title">Taşıma gücü</td><td>Kişileri başka kanala taşıma gücü. Bu bir güç değeridir: senin değerin, karşı tarafın &quot;gereken&quot; (needed) değerine eşit ya da büyükse işlem yapılabilir.</td></tr>
+<tr class="perm-row" data-q="i_client_needed_move_power taşınmamak için gereken güç bu kişiyi taşıyabilmek için gereken güç. bu bir &quot;gereken güç&quot; değeridir: başkası bu kişiye işlem yapmak isterse, onun gücü bu değere eşit ya da büyük olmalı."><td class="perm-code">i_client_needed_move_power</td><td class="perm-title">Taşınmamak için gereken güç</td><td>Bu kişiyi taşıyabilmek için gereken güç. Bu bir &quot;gereken güç&quot; değeridir: başkası bu kişiye işlem yapmak isterse, onun gücü bu değere eşit ya da büyük olmalı.</td></tr>
+<tr class="perm-row" data-q="i_client_complain_power şikayet etme gücü başkalarını şikayet etme gücü. bu bir güç değeridir: senin değerin, karşı tarafın &quot;gereken&quot; (needed) değerine eşit ya da büyükse işlem yapılabilir."><td class="perm-code">i_client_complain_power</td><td class="perm-title">Şikayet etme gücü</td><td>Başkalarını şikayet etme gücü. Bu bir güç değeridir: senin değerin, karşı tarafın &quot;gereken&quot; (needed) değerine eşit ya da büyükse işlem yapılabilir.</td></tr>
+<tr class="perm-row" data-q="i_client_needed_complain_power şikayet edilmek için gereken güç bu kişiyi şikayet edebilmek için gereken güç. bu bir &quot;gereken güç&quot; değeridir: başkası bu kişiye işlem yapmak isterse, onun gücü bu değere eşit ya da büyük olmalı."><td class="perm-code">i_client_needed_complain_power</td><td class="perm-title">Şikayet edilmek için gereken güç</td><td>Bu kişiyi şikayet edebilmek için gereken güç. Bu bir &quot;gereken güç&quot; değeridir: başkası bu kişiye işlem yapmak isterse, onun gücü bu değere eşit ya da büyük olmalı.</td></tr>
+<tr class="perm-row" data-q="b_client_complain_list şikayetleri görme şikayet listesini görebilir."><td class="perm-code">b_client_complain_list</td><td class="perm-title">Şikayetleri görme</td><td>Şikayet listesini görebilir.</td></tr>
+<tr class="perm-row" data-q="b_client_complain_delete_own kendi şikayetini silme kendi yaptığı şikayetleri silebilir."><td class="perm-code">b_client_complain_delete_own</td><td class="perm-title">Kendi şikayetini silme</td><td>Kendi yaptığı şikayetleri silebilir.</td></tr>
+<tr class="perm-row" data-q="b_client_complain_delete şikayet silme bütün şikayetleri silebilir."><td class="perm-code">b_client_complain_delete</td><td class="perm-title">Şikayet silme</td><td>Bütün şikayetleri silebilir.</td></tr>
+<tr class="perm-row" data-q="b_client_ban_list ban listesini görme ban listesini görebilir."><td class="perm-code">b_client_ban_list</td><td class="perm-title">Ban listesini görme</td><td>Ban listesini görebilir.</td></tr>
+<tr class="perm-row" data-q="b_client_ban_list_global genel ban listesini görme genel ban listesini görebilir."><td class="perm-code">b_client_ban_list_global</td><td class="perm-title">Genel ban listesini görme</td><td>Genel ban listesini görebilir.</td></tr>
+<tr class="perm-row" data-q="b_client_ban_trigger_list ban tetiklenmelerini görme banlı birinin girmeye çalıştığı kayıtları görebilir."><td class="perm-code">b_client_ban_trigger_list</td><td class="perm-title">Ban tetiklenmelerini görme</td><td>Banlı birinin girmeye çalıştığı kayıtları görebilir.</td></tr>
+<tr class="perm-row" data-q="b_client_ban_create ban ekleme elle ban ekleyebilir (ip / isim / kimlik)."><td class="perm-code">b_client_ban_create</td><td class="perm-title">Ban ekleme</td><td>Elle ban ekleyebilir (IP / isim / kimlik).</td></tr>
+<tr class="perm-row" data-q="b_client_ban_create_global genel ban ekleme genel ban listesine ekleme yapabilir."><td class="perm-code">b_client_ban_create_global</td><td class="perm-title">Genel ban ekleme</td><td>Genel ban listesine ekleme yapabilir.</td></tr>
+<tr class="perm-row" data-q="b_client_ban_name i̇simle banlama i̇sim kuralıyla ban koyabilir."><td class="perm-code">b_client_ban_name</td><td class="perm-title">İsimle banlama</td><td>İsim kuralıyla ban koyabilir.</td></tr>
+<tr class="perm-row" data-q="b_client_ban_ip ip ile banlama ip adresiyle ban koyabilir."><td class="perm-code">b_client_ban_ip</td><td class="perm-title">IP ile banlama</td><td>IP adresiyle ban koyabilir.</td></tr>
+<tr class="perm-row" data-q="b_client_ban_hwid cihaz kimliğiyle banlama donanım kimliğiyle ban koyabilir."><td class="perm-code">b_client_ban_hwid</td><td class="perm-title">Cihaz kimliğiyle banlama</td><td>Donanım kimliğiyle ban koyabilir.</td></tr>
+<tr class="perm-row" data-q="b_client_ban_delete_own kendi banını kaldırma kendi koyduğu banları kaldırabilir."><td class="perm-code">b_client_ban_delete_own</td><td class="perm-title">Kendi banını kaldırma</td><td>Kendi koyduğu banları kaldırabilir.</td></tr>
+<tr class="perm-row" data-q="b_client_ban_delete ban kaldırma bütün banları kaldırabilir."><td class="perm-code">b_client_ban_delete</td><td class="perm-title">Ban kaldırma</td><td>Bütün banları kaldırabilir.</td></tr>
+<tr class="perm-row" data-q="i_client_ban_max_bantime en uzun ban süresi koyabileceği en uzun ban süresi (saniye). 0 veya -1 sınırsız olabilir."><td class="perm-code">i_client_ban_max_bantime</td><td class="perm-title">En uzun ban süresi</td><td>Koyabileceği en uzun ban süresi (saniye). 0 veya -1 sınırsız olabilir.</td></tr>
+</tbody></table></div>
+</div>
+<div class="perm-cat-block" id="istemci-konusma-ve-mesaj">
+  <h3>İstemci – konuşma ve mesaj <small>20 izin</small></h3>
+  <div class="perm-table-wrap"><table class="perm-table"><thead><tr><th>İzin Kodu</th><th>Türkçe Adı</th><th>Ne İşe Yarar?</th></tr></thead><tbody>
+<tr class="perm-row" data-q="i_client_talk_power konuşma gücü (talk power) konuşma için talk power isteyen kanallarda konuşabilmek için gereken güç. kanalın &quot;gereken talk power&quot; değerine eşit ya da büyük olmalı."><td class="perm-code">i_client_talk_power</td><td class="perm-title">Konuşma gücü (Talk Power)</td><td>Konuşma için Talk Power isteyen kanallarda konuşabilmek için gereken güç. Kanalın &quot;gereken Talk Power&quot; değerine eşit ya da büyük olmalı.</td></tr>
+<tr class="perm-row" data-q="i_client_needed_talk_power konuşma isteği için gereken güç bu kişiye konuşma izni verebilmek için gereken güç. bu bir &quot;gereken güç&quot; değeridir: başkası bu kişiye işlem yapmak isterse, onun gücü bu değere eşit ya da büyük olmalı."><td class="perm-code">i_client_needed_talk_power</td><td class="perm-title">Konuşma isteği için gereken güç</td><td>Bu kişiye konuşma izni verebilmek için gereken güç. Bu bir &quot;gereken güç&quot; değeridir: başkası bu kişiye işlem yapmak isterse, onun gücü bu değere eşit ya da büyük olmalı.</td></tr>
+<tr class="perm-row" data-q="b_client_set_flag_talker konuşma izni verme başkalarına talk power (konuşma izni) verip alabilir."><td class="perm-code">b_client_set_flag_talker</td><td class="perm-title">Konuşma izni verme</td><td>Başkalarına Talk Power (konuşma izni) verip alabilir.</td></tr>
+<tr class="perm-row" data-q="b_client_request_talker konuşma izni isteme konuşma izni (talk power) isteyebilir."><td class="perm-code">b_client_request_talker</td><td class="perm-title">Konuşma izni isteme</td><td>Konuşma izni (Talk Power) isteyebilir.</td></tr>
+<tr class="perm-row" data-q="i_client_private_textmessage_power özel mesaj gönderme gücü başkalarına özel mesaj atma gücü. bu bir güç değeridir: senin değerin, karşı tarafın &quot;gereken&quot; (needed) değerine eşit ya da büyükse işlem yapılabilir."><td class="perm-code">i_client_private_textmessage_power</td><td class="perm-title">Özel mesaj gönderme gücü</td><td>Başkalarına özel mesaj atma gücü. Bu bir güç değeridir: senin değerin, karşı tarafın &quot;gereken&quot; (needed) değerine eşit ya da büyükse işlem yapılabilir.</td></tr>
+<tr class="perm-row" data-q="i_client_needed_private_textmessage_power özel mesaj almak için gereken güç bu kişiye özel mesaj atabilmek için gereken güç. bu bir &quot;gereken güç&quot; değeridir: başkası bu kişiye işlem yapmak isterse, onun gücü bu değere eşit ya da büyük olmalı."><td class="perm-code">i_client_needed_private_textmessage_power</td><td class="perm-title">Özel mesaj almak için gereken güç</td><td>Bu kişiye özel mesaj atabilmek için gereken güç. Bu bir &quot;gereken güç&quot; değeridir: başkası bu kişiye işlem yapmak isterse, onun gücü bu değere eşit ya da büyük olmalı.</td></tr>
+<tr class="perm-row" data-q="b_client_server_textmessage_send sunucu sohbetine yazma sunucu sohbetine mesaj yazabilir."><td class="perm-code">b_client_server_textmessage_send</td><td class="perm-title">Sunucu sohbetine yazma</td><td>Sunucu sohbetine mesaj yazabilir.</td></tr>
+<tr class="perm-row" data-q="b_client_channel_textmessage_send kanal sohbetine yazma kanal sohbetine mesaj yazabilir."><td class="perm-code">b_client_channel_textmessage_send</td><td class="perm-title">Kanal sohbetine yazma</td><td>Kanal sohbetine mesaj yazabilir.</td></tr>
+<tr class="perm-row" data-q="b_client_offline_textmessage_send çevrimdışı mesaj gönderme çevrimdışı kişilere mesaj bırakabilir."><td class="perm-code">b_client_offline_textmessage_send</td><td class="perm-title">Çevrimdışı mesaj gönderme</td><td>Çevrimdışı kişilere mesaj bırakabilir.</td></tr>
+<tr class="perm-row" data-q="i_client_poke_power dürtme gücü başkalarını dürtme (poke) gücü. bu bir güç değeridir: senin değerin, karşı tarafın &quot;gereken&quot; (needed) değerine eşit ya da büyükse işlem yapılabilir."><td class="perm-code">i_client_poke_power</td><td class="perm-title">Dürtme gücü</td><td>Başkalarını dürtme (poke) gücü. Bu bir güç değeridir: senin değerin, karşı tarafın &quot;gereken&quot; (needed) değerine eşit ya da büyükse işlem yapılabilir.</td></tr>
+<tr class="perm-row" data-q="i_client_needed_poke_power dürtülmek için gereken güç bu kişiyi dürtebilmek için gereken güç. bu bir &quot;gereken güç&quot; değeridir: başkası bu kişiye işlem yapmak isterse, onun gücü bu değere eşit ya da büyük olmalı."><td class="perm-code">i_client_needed_poke_power</td><td class="perm-title">Dürtülmek için gereken güç</td><td>Bu kişiyi dürtebilmek için gereken güç. Bu bir &quot;gereken güç&quot; değeridir: başkası bu kişiye işlem yapmak isterse, onun gücü bu değere eşit ya da büyük olmalı.</td></tr>
+<tr class="perm-row" data-q="i_client_whisper_power fısıldama gücü başkalarına fısıltı (whisper) gönderme gücü. bu bir güç değeridir: senin değerin, karşı tarafın &quot;gereken&quot; (needed) değerine eşit ya da büyükse işlem yapılabilir."><td class="perm-code">i_client_whisper_power</td><td class="perm-title">Fısıldama gücü</td><td>Başkalarına fısıltı (whisper) gönderme gücü. Bu bir güç değeridir: senin değerin, karşı tarafın &quot;gereken&quot; (needed) değerine eşit ya da büyükse işlem yapılabilir.</td></tr>
+<tr class="perm-row" data-q="i_client_needed_whisper_power fısıltı almak için gereken güç bu kişiye fısıldayabilmek için gereken güç. bu bir &quot;gereken güç&quot; değeridir: başkası bu kişiye işlem yapmak isterse, onun gücü bu değere eşit ya da büyük olmalı."><td class="perm-code">i_client_needed_whisper_power</td><td class="perm-title">Fısıltı almak için gereken güç</td><td>Bu kişiye fısıldayabilmek için gereken güç. Bu bir &quot;gereken güç&quot; değeridir: başkası bu kişiye işlem yapmak isterse, onun gücü bu değere eşit ya da büyük olmalı.</td></tr>
+<tr class="perm-row" data-q="b_client_use_channel_commander kanal komutanı olma kanal komutanı (channel commander) modunu açabilir."><td class="perm-code">b_client_use_channel_commander</td><td class="perm-title">Kanal komutanı olma</td><td>Kanal komutanı (channel commander) modunu açabilir.</td></tr>
+<tr class="perm-row" data-q="b_client_is_priority_speaker öncelikli konuşmacı konuşurken diğerlerinin sesi kısılır."><td class="perm-code">b_client_is_priority_speaker</td><td class="perm-title">Öncelikli konuşmacı</td><td>Konuşurken diğerlerinin sesi kısılır.</td></tr>
+<tr class="perm-row" data-q="b_client_force_push_to_talk bas-konuş zorunlu ses aktivasyonu yerine bas-konuş kullanmak zorunda olur."><td class="perm-code">b_client_force_push_to_talk</td><td class="perm-title">Bas-konuş zorunlu</td><td>Ses aktivasyonu yerine bas-konuş kullanmak zorunda olur.</td></tr>
+<tr class="perm-row" data-q="b_client_ignore_vad ses algılamayı yok say ses aktivasyonu kısıtlamalarından etkilenmez."><td class="perm-code">b_client_ignore_vad</td><td class="perm-title">Ses algılamayı yok say</td><td>Ses aktivasyonu kısıtlamalarından etkilenmez.</td></tr>
+<tr class="perm-row" data-q="b_client_use_bbcode_any sohbette bbcode kullanma sohbette kalın, renk gibi bbcode biçimlerini kullanabilir."><td class="perm-code">b_client_use_bbcode_any</td><td class="perm-title">Sohbette BBCode kullanma</td><td>Sohbette kalın, renk gibi BBCode biçimlerini kullanabilir.</td></tr>
+<tr class="perm-row" data-q="b_client_use_bbcode_url sohbette bağlantı sohbette tıklanabilir bağlantı paylaşabilir."><td class="perm-code">b_client_use_bbcode_url</td><td class="perm-title">Sohbette bağlantı</td><td>Sohbette tıklanabilir bağlantı paylaşabilir.</td></tr>
+<tr class="perm-row" data-q="b_client_use_bbcode_image sohbette resim sohbette resim gösterebilir."><td class="perm-code">b_client_use_bbcode_image</td><td class="perm-title">Sohbette resim</td><td>Sohbette resim gösterebilir.</td></tr>
+</tbody></table></div>
+</div>
+<div class="perm-cat-block" id="istemci-diger">
+  <h3>İstemci – diğer <small>23 izin</small></h3>
+  <div class="perm-table-wrap"><table class="perm-table"><thead><tr><th>İzin Kodu</th><th>Türkçe Adı</th><th>Ne İşe Yarar?</th></tr></thead><tbody>
+<tr class="perm-row" data-q="b_client_ignore_bans banları yok say banlı olsa bile sunucuya girebilir."><td class="perm-code">b_client_ignore_bans</td><td class="perm-title">Banları yok say</td><td>Banlı olsa bile sunucuya girebilir.</td></tr>
+<tr class="perm-row" data-q="b_client_ignore_antiflood flood korumasını yok say çok hızlı komut/mesaj gönderince flood korumasına takılmaz."><td class="perm-code">b_client_ignore_antiflood</td><td class="perm-title">Flood korumasını yok say</td><td>Çok hızlı komut/mesaj gönderince flood korumasına takılmaz.</td></tr>
+<tr class="perm-row" data-q="b_client_ignore_sticky sabitlemeyi yok say kanala sabitlenmiş olsa bile kanaldan çıkabilir."><td class="perm-code">b_client_ignore_sticky</td><td class="perm-title">Sabitlemeyi yok say</td><td>Kanala sabitlenmiş olsa bile kanaldan çıkabilir.</td></tr>
+<tr class="perm-row" data-q="b_client_is_sticky kanala sabitlenmiş kişi bulunduğu kanaldan kendi başına çıkamaz."><td class="perm-code">b_client_is_sticky</td><td class="perm-title">Kanala sabitlenmiş</td><td>Kişi bulunduğu kanaldan kendi başına çıkamaz.</td></tr>
+<tr class="perm-row" data-q="b_client_issue_client_query_command i̇stemci sorgu komutu gönderme bazı istemci-sorgu komutlarını kullanabilir."><td class="perm-code">b_client_issue_client_query_command</td><td class="perm-title">İstemci sorgu komutu gönderme</td><td>Bazı istemci-sorgu komutlarını kullanabilir.</td></tr>
+<tr class="perm-row" data-q="b_client_use_reserved_slot ayrılmış slotu kullanma sunucu doluyken yetkililere ayrılan slottan girebilir."><td class="perm-code">b_client_use_reserved_slot</td><td class="perm-title">Ayrılmış slotu kullanma</td><td>Sunucu doluyken yetkililere ayrılan slottan girebilir.</td></tr>
+<tr class="perm-row" data-q="b_client_skip_channelgroup_permissions kanal grubu izinlerini atla kanal grubunun izinleri bu kişiyi etkilemez, sunucu rolleri geçerli olur."><td class="perm-code">b_client_skip_channelgroup_permissions</td><td class="perm-title">Kanal grubu izinlerini atla</td><td>Kanal grubunun izinleri bu kişiyi etkilemez, sunucu rolleri geçerli olur.</td></tr>
+<tr class="perm-row" data-q="b_client_avatar_delete_other başkasının avatarını silme başka kişilerin profil resmini silebilir."><td class="perm-code">b_client_avatar_delete_other</td><td class="perm-title">Başkasının avatarını silme</td><td>Başka kişilerin profil resmini silebilir.</td></tr>
+<tr class="perm-row" data-q="i_client_max_avatar_filesize en büyük avatar boyutu yüklenebilecek profil resminin en büyük boyutu (bayt)."><td class="perm-code">i_client_max_avatar_filesize</td><td class="perm-title">En büyük avatar boyutu</td><td>Yüklenebilecek profil resminin en büyük boyutu (bayt).</td></tr>
+<tr class="perm-row" data-q="i_client_max_clones_uid aynı kimlikle en fazla bağlantı aynı kimlikle aynı anda kaç kez bağlanabileceği."><td class="perm-code">i_client_max_clones_uid</td><td class="perm-title">Aynı kimlikle en fazla bağlantı</td><td>Aynı kimlikle aynı anda kaç kez bağlanabileceği.</td></tr>
+<tr class="perm-row" data-q="i_client_max_idletime en uzun boşta kalma süresi kaç saniye hareketsiz kalınca sunucudan atılacağı."><td class="perm-code">i_client_max_idletime</td><td class="perm-title">En uzun boşta kalma süresi</td><td>Kaç saniye hareketsiz kalınca sunucudan atılacağı.</td></tr>
+<tr class="perm-row" data-q="i_client_max_channel_subscriptions en fazla kanal aboneliği aynı anda en fazla kaç kanala abone olabileceği."><td class="perm-code">i_client_max_channel_subscriptions</td><td class="perm-title">En fazla kanal aboneliği</td><td>Aynı anda en fazla kaç kanala abone olabileceği.</td></tr>
+<tr class="perm-row" data-q="i_client_max_channels en fazla kanal açabileceği toplam kanal sayısı."><td class="perm-code">i_client_max_channels</td><td class="perm-title">En fazla kanal</td><td>Açabileceği toplam kanal sayısı.</td></tr>
+<tr class="perm-row" data-q="i_client_max_temporary_channels en fazla geçici kanal açabileceği geçici kanal sayısı."><td class="perm-code">i_client_max_temporary_channels</td><td class="perm-title">En fazla geçici kanal</td><td>Açabileceği geçici kanal sayısı.</td></tr>
+<tr class="perm-row" data-q="i_client_max_semi_channels en fazla yarı kalıcı kanal açabileceği yarı kalıcı kanal sayısı."><td class="perm-code">i_client_max_semi_channels</td><td class="perm-title">En fazla yarı kalıcı kanal</td><td>Açabileceği yarı kalıcı kanal sayısı.</td></tr>
+<tr class="perm-row" data-q="i_client_max_permanent_channels en fazla kalıcı kanal açabileceği kalıcı kanal sayısı."><td class="perm-code">i_client_max_permanent_channels</td><td class="perm-title">En fazla kalıcı kanal</td><td>Açabileceği kalıcı kanal sayısı.</td></tr>
+<tr class="perm-row" data-q="b_client_modify_description başkasının açıklamasını değiştirme kişilerin açıklamasını değiştirebilir."><td class="perm-code">b_client_modify_description</td><td class="perm-title">Başkasının açıklamasını değiştirme</td><td>Kişilerin açıklamasını değiştirebilir.</td></tr>
+<tr class="perm-row" data-q="b_client_modify_own_description kendi açıklamasını değiştirme kendi açıklamasını değiştirebilir."><td class="perm-code">b_client_modify_own_description</td><td class="perm-title">Kendi açıklamasını değiştirme</td><td>Kendi açıklamasını değiştirebilir.</td></tr>
+<tr class="perm-row" data-q="b_client_modify_dbproperties kayıtlı kişi bilgisini değiştirme veritabanındaki kişi bilgilerini değiştirebilir."><td class="perm-code">b_client_modify_dbproperties</td><td class="perm-title">Kayıtlı kişi bilgisini değiştirme</td><td>Veritabanındaki kişi bilgilerini değiştirebilir.</td></tr>
+<tr class="perm-row" data-q="b_client_delete_dbproperties kayıtlı kişiyi silme kişiyi sunucu veritabanından silebilir."><td class="perm-code">b_client_delete_dbproperties</td><td class="perm-title">Kayıtlı kişiyi silme</td><td>Kişiyi sunucu veritabanından silebilir.</td></tr>
+<tr class="perm-row" data-q="b_client_create_modify_serverquery_login kendi serverquery girişi kendine serverquery kullanıcı adı/şifresi oluşturabilir."><td class="perm-code">b_client_create_modify_serverquery_login</td><td class="perm-title">Kendi ServerQuery girişi</td><td>Kendine ServerQuery kullanıcı adı/şifresi oluşturabilir.</td></tr>
+<tr class="perm-row" data-q="i_client_permission_modify_power kişi izni düzenleme gücü kişilere özel izin verip alma gücü (bu bölümün kullandığı). bu bir güç değeridir: senin değerin, karşı tarafın &quot;gereken&quot; (needed) değerine eşit ya da büyükse işlem yapılabilir."><td class="perm-code">i_client_permission_modify_power</td><td class="perm-title">Kişi izni düzenleme gücü</td><td>Kişilere özel izin verip alma gücü (bu bölümün kullandığı). Bu bir güç değeridir: senin değerin, karşı tarafın &quot;gereken&quot; (needed) değerine eşit ya da büyükse işlem yapılabilir.</td></tr>
+<tr class="perm-row" data-q="i_client_needed_permission_modify_power kişi izni için gereken güç bu kişinin özel izinlerini düzenleyebilmek için gereken güç. bu bir &quot;gereken güç&quot; değeridir: başkası bu kişiye işlem yapmak isterse, onun gücü bu değere eşit ya da büyük olmalı."><td class="perm-code">i_client_needed_permission_modify_power</td><td class="perm-title">Kişi izni için gereken güç</td><td>Bu kişinin özel izinlerini düzenleyebilmek için gereken güç. Bu bir &quot;gereken güç&quot; değeridir: başkası bu kişiye işlem yapmak isterse, onun gücü bu değere eşit ya da büyük olmalı.</td></tr>
+</tbody></table></div>
+</div>
+<div class="perm-cat-block" id="dosya-aktarimi">
+  <h3>Dosya aktarımı <small>16 izin</small></h3>
+  <div class="perm-table-wrap"><table class="perm-table"><thead><tr><th>İzin Kodu</th><th>Türkçe Adı</th><th>Ne İşe Yarar?</th></tr></thead><tbody>
+<tr class="perm-row" data-q="b_ft_ignore_password dosya şifresini atlama şifreli kanalların dosyalarına şifresiz erişebilir."><td class="perm-code">b_ft_ignore_password</td><td class="perm-title">Dosya şifresini atlama</td><td>Şifreli kanalların dosyalarına şifresiz erişebilir.</td></tr>
+<tr class="perm-row" data-q="b_ft_transfer_list aktarımları görme devam eden dosya aktarımlarını görebilir."><td class="perm-code">b_ft_transfer_list</td><td class="perm-title">Aktarımları görme</td><td>Devam eden dosya aktarımlarını görebilir.</td></tr>
+<tr class="perm-row" data-q="i_ft_file_upload_power dosya yükleme gücü kanallara dosya yükleme gücü. bu bir güç değeridir: senin değerin, karşı tarafın &quot;gereken&quot; (needed) değerine eşit ya da büyükse işlem yapılabilir."><td class="perm-code">i_ft_file_upload_power</td><td class="perm-title">Dosya yükleme gücü</td><td>Kanallara dosya yükleme gücü. Bu bir güç değeridir: senin değerin, karşı tarafın &quot;gereken&quot; (needed) değerine eşit ya da büyükse işlem yapılabilir.</td></tr>
+<tr class="perm-row" data-q="i_ft_needed_file_upload_power yükleme için gereken güç bu kanala dosya yüklemek için gereken güç. bu bir &quot;gereken güç&quot; değeridir: başkası bu kişiye işlem yapmak isterse, onun gücü bu değere eşit ya da büyük olmalı."><td class="perm-code">i_ft_needed_file_upload_power</td><td class="perm-title">Yükleme için gereken güç</td><td>Bu kanala dosya yüklemek için gereken güç. Bu bir &quot;gereken güç&quot; değeridir: başkası bu kişiye işlem yapmak isterse, onun gücü bu değere eşit ya da büyük olmalı.</td></tr>
+<tr class="perm-row" data-q="i_ft_file_download_power dosya indirme gücü kanallardan dosya indirme gücü. bu bir güç değeridir: senin değerin, karşı tarafın &quot;gereken&quot; (needed) değerine eşit ya da büyükse işlem yapılabilir."><td class="perm-code">i_ft_file_download_power</td><td class="perm-title">Dosya indirme gücü</td><td>Kanallardan dosya indirme gücü. Bu bir güç değeridir: senin değerin, karşı tarafın &quot;gereken&quot; (needed) değerine eşit ya da büyükse işlem yapılabilir.</td></tr>
+<tr class="perm-row" data-q="i_ft_needed_file_download_power i̇ndirme için gereken güç bu kanaldan dosya indirmek için gereken güç. bu bir &quot;gereken güç&quot; değeridir: başkası bu kişiye işlem yapmak isterse, onun gücü bu değere eşit ya da büyük olmalı."><td class="perm-code">i_ft_needed_file_download_power</td><td class="perm-title">İndirme için gereken güç</td><td>Bu kanaldan dosya indirmek için gereken güç. Bu bir &quot;gereken güç&quot; değeridir: başkası bu kişiye işlem yapmak isterse, onun gücü bu değere eşit ya da büyük olmalı.</td></tr>
+<tr class="perm-row" data-q="i_ft_file_delete_power dosya silme gücü kanal dosyalarını silme gücü. bu bir güç değeridir: senin değerin, karşı tarafın &quot;gereken&quot; (needed) değerine eşit ya da büyükse işlem yapılabilir."><td class="perm-code">i_ft_file_delete_power</td><td class="perm-title">Dosya silme gücü</td><td>Kanal dosyalarını silme gücü. Bu bir güç değeridir: senin değerin, karşı tarafın &quot;gereken&quot; (needed) değerine eşit ya da büyükse işlem yapılabilir.</td></tr>
+<tr class="perm-row" data-q="i_ft_needed_file_delete_power silme için gereken güç bu kanalın dosyalarını silmek için gereken güç. bu bir &quot;gereken güç&quot; değeridir: başkası bu kişiye işlem yapmak isterse, onun gücü bu değere eşit ya da büyük olmalı."><td class="perm-code">i_ft_needed_file_delete_power</td><td class="perm-title">Silme için gereken güç</td><td>Bu kanalın dosyalarını silmek için gereken güç. Bu bir &quot;gereken güç&quot; değeridir: başkası bu kişiye işlem yapmak isterse, onun gücü bu değere eşit ya da büyük olmalı.</td></tr>
+<tr class="perm-row" data-q="i_ft_file_rename_power dosya adı değiştirme gücü kanal dosyalarının adını değiştirme gücü. bu bir güç değeridir: senin değerin, karşı tarafın &quot;gereken&quot; (needed) değerine eşit ya da büyükse işlem yapılabilir."><td class="perm-code">i_ft_file_rename_power</td><td class="perm-title">Dosya adı değiştirme gücü</td><td>Kanal dosyalarının adını değiştirme gücü. Bu bir güç değeridir: senin değerin, karşı tarafın &quot;gereken&quot; (needed) değerine eşit ya da büyükse işlem yapılabilir.</td></tr>
+<tr class="perm-row" data-q="i_ft_needed_file_rename_power ad değiştirme için gereken güç bu kanalın dosyalarının adını değiştirmek için gereken güç. bu bir &quot;gereken güç&quot; değeridir: başkası bu kişiye işlem yapmak isterse, onun gücü bu değere eşit ya da büyük olmalı."><td class="perm-code">i_ft_needed_file_rename_power</td><td class="perm-title">Ad değiştirme için gereken güç</td><td>Bu kanalın dosyalarının adını değiştirmek için gereken güç. Bu bir &quot;gereken güç&quot; değeridir: başkası bu kişiye işlem yapmak isterse, onun gücü bu değere eşit ya da büyük olmalı.</td></tr>
+<tr class="perm-row" data-q="i_ft_file_browse_power dosyalara göz atma gücü kanal dosyalarını listeleme gücü. bu bir güç değeridir: senin değerin, karşı tarafın &quot;gereken&quot; (needed) değerine eşit ya da büyükse işlem yapılabilir."><td class="perm-code">i_ft_file_browse_power</td><td class="perm-title">Dosyalara göz atma gücü</td><td>Kanal dosyalarını listeleme gücü. Bu bir güç değeridir: senin değerin, karşı tarafın &quot;gereken&quot; (needed) değerine eşit ya da büyükse işlem yapılabilir.</td></tr>
+<tr class="perm-row" data-q="i_ft_needed_file_browse_power göz atma için gereken güç bu kanalın dosyalarını listelemek için gereken güç. bu bir &quot;gereken güç&quot; değeridir: başkası bu kişiye işlem yapmak isterse, onun gücü bu değere eşit ya da büyük olmalı."><td class="perm-code">i_ft_needed_file_browse_power</td><td class="perm-title">Göz atma için gereken güç</td><td>Bu kanalın dosyalarını listelemek için gereken güç. Bu bir &quot;gereken güç&quot; değeridir: başkası bu kişiye işlem yapmak isterse, onun gücü bu değere eşit ya da büyük olmalı.</td></tr>
+<tr class="perm-row" data-q="i_ft_directory_create_power klasör oluşturma gücü kanal dosyalarında klasör açma gücü. bu bir güç değeridir: senin değerin, karşı tarafın &quot;gereken&quot; (needed) değerine eşit ya da büyükse işlem yapılabilir."><td class="perm-code">i_ft_directory_create_power</td><td class="perm-title">Klasör oluşturma gücü</td><td>Kanal dosyalarında klasör açma gücü. Bu bir güç değeridir: senin değerin, karşı tarafın &quot;gereken&quot; (needed) değerine eşit ya da büyükse işlem yapılabilir.</td></tr>
+<tr class="perm-row" data-q="i_ft_needed_directory_create_power klasör için gereken güç bu kanalda klasör açmak için gereken güç. bu bir &quot;gereken güç&quot; değeridir: başkası bu kişiye işlem yapmak isterse, onun gücü bu değere eşit ya da büyük olmalı."><td class="perm-code">i_ft_needed_directory_create_power</td><td class="perm-title">Klasör için gereken güç</td><td>Bu kanalda klasör açmak için gereken güç. Bu bir &quot;gereken güç&quot; değeridir: başkası bu kişiye işlem yapmak isterse, onun gücü bu değere eşit ya da büyük olmalı.</td></tr>
+<tr class="perm-row" data-q="i_ft_quota_mb_download_per_client i̇ndirme kotası (mb) kişi başına indirilebilecek toplam mb."><td class="perm-code">i_ft_quota_mb_download_per_client</td><td class="perm-title">İndirme kotası (MB)</td><td>Kişi başına indirilebilecek toplam MB.</td></tr>
+<tr class="perm-row" data-q="i_ft_quota_mb_upload_per_client yükleme kotası (mb) kişi başına yüklenebilecek toplam mb."><td class="perm-code">i_ft_quota_mb_upload_per_client</td><td class="perm-title">Yükleme kotası (MB)</td><td>Kişi başına yüklenebilecek toplam MB.</td></tr>
+</tbody></table></div>
+</div>
+    </div>
+  </div>
+</section>
+
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><div><span class="eyebrow">Sık Sorulanlar</span><h2>Merak Edilenler</h2></div></div>
+    <div class="faq-grid">
+      <details class="faq-item"><summary>i_group_member_add_power ne işe yarar?</summary><p>Bir yöneticinin başkalarına hangi sunucu rollerini verebileceğini belirler. Değer, verilmek istenen rolün <code>i_group_needed_member_add_power</code> değerine eşit veya büyük olmalıdır.</p></details>
+      <details class="faq-item"><summary>b_client_skip_channelgroup_permissions neden kullanılır?</summary><p>Bu izin açık olan bir sunucu rolünün yetkileri, kişinin girdiği kanallardaki kanal grubu izinleri tarafından ezilmez; sunucu rolü her kanalda geçerli kalır.</p></details>
+      <details class="faq-item"><summary>TeamSpeak 3&#x27;te yetkileri bozmadan nasıl düzenlerim?</summary><p>EasyPanel'de değişiklik yapmadan önce Güç Önizleme ve iki rolü yan yana kıyaslayan Rol Karşılaştırma araçlarıyla etkiyi görebilir, Sunucu Yedekleme (.snapshot) ile anında geri dönebilirsin.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><div><span class="eyebrow">Diğer Rehberler</span><h2>TeamSpeak 3 Yönetim Rehberleri</h2></div></div>
+    <div class="related-grid">
+      <a class="related-link" href="../ts3-panel/"><b>TS3 Panel (Genel Bakış)</b><span>TeamSpeak 3 için Türkçe Windows yönetim paneli: 18 bölüm, tek .exe.</span></a>
+      <a class="related-link" href="../ts3-ban-kalkani/"><b>TS3 Ban Kalkanı (/24 + VPN)</b><span>Modem reset ban kaçağı, VPN/Proxy tespiti ve kalıcı ban arşivi.</span></a>
+      <a class="related-link" href="../ts3-yan-hesap-tespiti/"><b>TS3 Yan Hesap &amp; Eski İsim</b><span>Aynı IP&#x27;deki yan hesapları ve kalıcı eski isim geçmişini anında yakala.</span></a>
+      <a class="related-link" href="../ts3-toplu-kanal-ve-rol/"><b>Toplu Kanal, Oda Çekme &amp; Rol</b><span>Onlarca kanal açma, odadan odaya çekme ve VE/VEYA toplu rol yönetimi.</span></a>
+      <a class="related-link" href="../clientquery-serverquery-rehberi/"><b>ClientQuery, ServerQuery &amp; SSH</b><span>API key alma, 10011 portu ve şifreli SSH tüneli kurulum rehberi.</span></a>
+      <a class="related-link" href="../ts3-sohbet-ceviri/"><b>Otomatik Sohbet Çevirisi &amp; Toplu Mesaj</b><span>Gelen mesajlarda otomatik dil algılama, BBCode ve flood korumalı toplu dürtme.</span></a>
+      <a class="related-link" href="../yatqa-alternatifi/"><b>Panel Karşılaştırması</b><span>EasyPanel&#x27;in diğer popüler TS3 admin panellerine üstünlük tablosu.</span></a>
+      <a class="related-link" href="../kilavuz/"><b>Kullanım Kılavuzu (HTML &amp; PDF)</b><span>Tüm 18 bölümün adım adım Türkçe kullanım rehberi ve PDF indirme.</span></a>
+      <a class="related-link" href="../guncellemeler/"><b>Güncelleme Notları</b><span>v2.8.7&#x27;den v2.9.8&#x27;e kadar tüm EasyPanel sürüm notları.</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="cta-band">
+      <div>
+        <h2>EasyPanel'i 48 saat ücretsiz dene</h2>
+        <p>Siteden hesabını açıp e-postanı onayladıktan sonra Hesabım panelinden ticket açarak 48 saat ücretsiz denemeni hemen başlatabilirsin.</p>
+      </div>
+      <div class="cta-band-actions">
+        <a class="btn primary lg" href="../hesap/#kayit">48 Saat Ücretsiz Dene</a>
+        <a class="btn ghost-light lg" href="../">Ana sayfaya dön</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="../" style="margin-bottom:10px">
+          <img src="../assets/logo.png" alt="EasyPanel logosu" width="30" height="30">
+          <span>EasyPanel</span>
+        </a>
+        <p style="margin:8px 0 0;color:var(--muted);max-width:300px;font-size:13.5px">
+          TeamSpeak 3 sunucuları için modern Türkçe Windows yönetim paneli. Tek dosya, 18 bölüm, tam gizlilik.
+        </p>
+      </div>
+      <div class="foot-col">
+        <h4>TS3 Rehberleri</h4>
+        <a href="../ts3-panel/">TS3 Panel</a>
+        <a href="../ts3-izin-rehberi/">265+ TS3 İzin Rehberi</a>
+        <a href="../ts3-ban-kalkani/">TS3 Ban Kalkanı (/24 + VPN)</a>
+        <a href="../ts3-yan-hesap-tespiti/">Yan Hesap &amp; Eski İsim</a>
+      </div>
+      <div class="foot-col">
+        <h4>Araçlar &amp; Kaynaklar</h4>
+        <a href="../ts3-toplu-kanal-ve-rol/">Toplu Kanal, Oda Çekme &amp; Rol</a>
+        <a href="../clientquery-serverquery-rehberi/">ClientQuery, ServerQuery &amp; SSH</a>
+        <a href="../ts3-sohbet-ceviri/">Sohbet Çevirisi &amp; Toplu Mesaj</a>
+        <a href="../yatqa-alternatifi/">Panel Karşılaştırması</a>
+      </div>
+      <div class="foot-col">
+        <h4>Dokümantasyon &amp; Hesap</h4>
+        <a href="../kilavuz/">Kullanım Kılavuzu (HTML &amp; PDF)</a>
+        <a href="../guncellemeler/">Güncelleme Notları</a>
+        <a href="../hesap/#kayit">48 Saat Ücretsiz Dene</a>
+        <a href="../hesap/">Hesabım &amp; Ticket</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div><b>EasyPanel</b> © 2026 <i class="author">thedoctor</i> — Tüm hakları saklıdır.</div>
+      <div>EasyPanel bağımsız bir projedir; TeamSpeak Systems GmbH ile bağlantılı değildir. "TeamSpeak", hak sahibinin tescilli markasıdır.</div>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../assets/landing.js?v=3"></script>
+<script>
+(function(){
+  const inp = document.getElementById("permSearch");
+  const cnt = document.getElementById("permCount");
+  if (!inp) return;
+  const rows = Array.from(document.querySelectorAll(".perm-row"));
+  const blocks = Array.from(document.querySelectorAll(".perm-cat-block"));
+  const total = rows.length;
+  inp.addEventListener("input", () => {
+    const q = inp.value.trim().toLowerCase();
+    let shown = 0;
+    rows.forEach(r => {
+      const ok = !q || r.dataset.q.indexOf(q) !== -1;
+      r.classList.toggle("perm-hidden", !ok);
+      if (ok) shown++;
+    });
+    blocks.forEach(b => {
+      const hasVisible = b.querySelector(".perm-row:not(.perm-hidden)");
+      b.classList.toggle("perm-hidden", !hasVisible);
+    });
+    if (cnt) cnt.textContent = shown + " / " + total + " izin";
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TS3 Ban Kalkanı — /24 Ban Kaçağı ve VPN/Proxy Engelleme | EasyPanel</title>
+<meta name="description" content="TeamSpeak 3 sunucularında modem reset ban kaçağını (/24), VPN/Proxy girişlerini engelleyen canlı Ban Kalkanı, tek tıkla Tam Ban ve kalıcı ban arşivi.">
+<meta name="keywords" content="ts3 ban kaçağı engelleme, ts3 vpn engelleme, ts3 modem reset ban, ts3 ban kalkanı, ts3 tam ban, teamspeak 3 güvenlik">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://easypanel.tr/ts3-ban-kalkani/">
+<meta name="theme-color" content="#2563eb">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="EasyPanel">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:url" content="https://easypanel.tr/ts3-ban-kalkani/">
+<meta property="og:title" content="TS3 Ban Kalkanı — /24 Ban Kaçağı ve VPN/Proxy Engelleme | EasyPanel">
+<meta property="og:description" content="TeamSpeak 3 sunucularında modem reset ban kaçağını (/24), VPN/Proxy girişlerini engelleyen canlı Ban Kalkanı, tek tıkla Tam Ban ve kalıcı ban arşivi.">
+<meta property="og:image" content="https://easypanel.tr/assets/banlar-kalkan.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TS3 Ban Kalkanı — /24 Ban Kaçağı ve VPN/Proxy Engelleme | EasyPanel">
+<meta name="twitter:description" content="TeamSpeak 3 sunucularında modem reset ban kaçağını (/24), VPN/Proxy girişlerini engelleyen canlı Ban Kalkanı, tek tıkla Tam Ban ve kalıcı ban arşivi.">
+<meta name="twitter:image" content="https://easypanel.tr/assets/banlar-kalkan.png">
+<link rel="icon" type="image/png" href="../assets/logo.png">
+<link rel="apple-touch-icon" href="../assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/landing.css?v=3">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "EasyPanel",
+          "item": "https://easypanel.tr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "TS3 Ban Kalkanı",
+          "item": "https://easypanel.tr/ts3-ban-kalkani/"
+        }
+      ]
+    },
+    {
+      "@type": "TechArticle",
+      "headline": "TS3 Ban Kalkanı: /24 Ban Kaçağı ve VPN/Proxy Engelleme",
+      "description": "TeamSpeak 3 sunucularında modem reset ban kaçağını (/24), VPN/Proxy girişlerini engelleyen canlı Ban Kalkanı, tek tıkla Tam Ban ve kalıcı ban arşivi.",
+      "url": "https://easypanel.tr/ts3-ban-kalkani/",
+      "image": "https://easypanel.tr/assets/banlar-kalkan.png",
+      "inLanguage": "tr-TR",
+      "dateModified": "2026-11-30",
+      "author": {
+        "@type": "Person",
+        "name": "thedoctor"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "EasyPanel",
+        "url": "https://easypanel.tr/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Modem resetleyip tekrar giren kişileri TS3'te nasıl engellerim?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "EasyPanel'in Ban Kalkanı bölümünden /24 ban kaçağı korumasını açtığında, banlı bir IP bloğundan yeni kimlikle giren kişiler anında yakalanır ve otomatik engellenebilir."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ban Kalkanı sunucumdaki normal oyuncuları yanlışlıkla banlar mı?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hayır. İstersen kalkanı 'Sadece uyar' modunda çalıştırıp Ban Uyarıları sekmesinde görerek tek tıkla kendin karar verebilirsin; ayrıca güvendiğin kişileri beyaz listeye alabilirsin."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="scroll-progress" id="scrollBar" aria-hidden="true"></div>
+
+<header class="site-nav" id="siteNav">
+  <div class="nav-row">
+    <a class="brand" href="../">
+      <img src="../assets/logo.png" alt="EasyPanel logosu" width="32" height="32">
+      <span>EasyPanel</span>
+      <span class="beta-badge">BETA</span>
+    </a>
+    <nav class="nav-links" aria-label="Menü">
+      <a href="../">Ana sayfa</a>
+      <a href="../ts3-panel/">TS3 Panel</a>
+      <a href="../ts3-izin-rehberi/">265+ İzin</a>
+      <a href="../yatqa-alternatifi/">Karşılaştırma</a>
+      <a href="../kilavuz/">Kılavuz</a>
+      <a href="../guncellemeler/">Güncellemeler</a>
+    </nav>
+    <div class="nav-actions">
+      <button type="button" class="icon-btn" id="themeBtn" aria-label="Tema değiştir"></button>
+      <a class="btn primary small" href="../hesap/#kayit">48 Saat Ücretsiz Dene</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero" style="padding:52px 0 38px">
+  <div class="wrap">
+    <div class="hero-meta"><a href="../">EasyPanel</a> <span>/</span> TS3 Ban Kalkanı <span>·</span> v2.9.8</div>
+    <h1 style="max-width:860px">TS3 Ban Kalkanı: /24 Ban Kaçağı ve VPN/Proxy Engelleme</h1>
+    <p class="hero-lead" style="max-width:760px">Banlanan kullanıcıların modem resetleyerek veya VPN açarak yeni kimlikle sunucuna geri dönmesini canlı koruma kalkanıyla durdur.</p>
+    <div class="hero-cta">
+      <a class="btn primary lg" href="../hesap/#kayit">48 Saat Ücretsiz Dene</a>
+      <a class="btn lg" href="../#ekranlar">Ekran görüntülerini gör</a>
+    </div>
+  </div>
+</section>
+
+
+<section class="section">
+  <div class="wrap">
+    <figure class="guide-shot" style="margin-bottom:28px">
+      <img src="../assets/banlar-kalkan.webp?v=2" alt="EasyPanel TS3 Ban Kalkanı (/24 + VPN/Proxy) ekranı" width="1650" height="1068" loading="lazy">
+      <figcaption>EasyPanel Banlar &amp; Güvenlik Kalkanı: canlı /24 ban kaçağı, VPN/Proxy tespiti, otomatik işlem kuralları ve kalıcı ban geçmişi.</figcaption>
+    </figure>
+    <div class="guide-grid">
+      <div class="guide-card">
+        <h3>/24 Modem Reset Ban Kaçağı Tespiti</h3>
+        <p>Banlanan bir kişi modemini yeniden başlatıp yeni Unique ID ile sunucuya girdiğinde genellikle aynı <code>/24</code> IP bloğu içinden bağlanır. EasyPanel Ban Kalkanı bunu saniyeler içinde yakalar ve seçtiğin kurala göre uyarı verir, kickler veya otomatik banlar.</p>
+      </div>
+      <div class="guide-card">
+        <h3>Canlı VPN &amp; Proxy Koruması</h3>
+        <p>Sunucuya VPN, Proxy veya veri merkezi IP'siyle girmeye çalışan hesapları canlı olarak tespit eder. İstersen yalnızca yöneticiye uyarı düşmesini, istersen otomatik kick veya ban uygulanmasını seçebilirsin.</p>
+      </div>
+      <div class="guide-card">
+        <h3>Tek Tıkla Tam Ban (IP + Tüm Yan UID'ler)</h3>
+        <p>Sadece tek bir kimliği banlamak yerine, hedefin IP adresini ve geçmişte aynı IP üzerinden bağlanmış tüm yan hesaplarının Unique ID'lerini tek seferde banlayabilirsin.</p>
+      </div>
+      <div class="guide-card">
+        <h3>Asla Silinmeyen Ban Arşivi &amp; Log Kurtarma</h3>
+        <p>Süresi dolan veya kaldırılan banlar TeamSpeak'te kaybolur; EasyPanel ise her banı, kaldırmayı ve kick'i yerel kalıcı dosyada arşivler. Panel kapalıyken yapılan işlemleri bile sunucu logundan otomatik kurtarır.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><div><span class="eyebrow">Sık Sorulanlar</span><h2>Merak Edilenler</h2></div></div>
+    <div class="faq-grid">
+      <details class="faq-item"><summary>Modem resetleyip tekrar giren kişileri TS3&#x27;te nasıl engellerim?</summary><p>EasyPanel'in Ban Kalkanı bölümünden /24 ban kaçağı korumasını açtığında, banlı bir IP bloğundan yeni kimlikle giren kişiler anında yakalanır ve otomatik engellenebilir.</p></details>
+      <details class="faq-item"><summary>Ban Kalkanı sunucumdaki normal oyuncuları yanlışlıkla banlar mı?</summary><p>Hayır. İstersen kalkanı 'Sadece uyar' modunda çalıştırıp Ban Uyarıları sekmesinde görerek tek tıkla kendin karar verebilirsin; ayrıca güvendiğin kişileri beyaz listeye alabilirsin.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><div><span class="eyebrow">Diğer Rehberler</span><h2>TeamSpeak 3 Yönetim Rehberleri</h2></div></div>
+    <div class="related-grid">
+      <a class="related-link" href="../ts3-panel/"><b>TS3 Panel (Genel Bakış)</b><span>TeamSpeak 3 için Türkçe Windows yönetim paneli: 18 bölüm, tek .exe.</span></a>
+      <a class="related-link" href="../ts3-izin-rehberi/"><b>265+ TS3 İzin Rehberi</b><span>Tüm TeamSpeak 3 izinlerinin Türkçe açıklamaları ve Güç Önizleme.</span></a>
+      <a class="related-link" href="../ts3-yan-hesap-tespiti/"><b>TS3 Yan Hesap &amp; Eski İsim</b><span>Aynı IP&#x27;deki yan hesapları ve kalıcı eski isim geçmişini anında yakala.</span></a>
+      <a class="related-link" href="../ts3-toplu-kanal-ve-rol/"><b>Toplu Kanal, Oda Çekme &amp; Rol</b><span>Onlarca kanal açma, odadan odaya çekme ve VE/VEYA toplu rol yönetimi.</span></a>
+      <a class="related-link" href="../clientquery-serverquery-rehberi/"><b>ClientQuery, ServerQuery &amp; SSH</b><span>API key alma, 10011 portu ve şifreli SSH tüneli kurulum rehberi.</span></a>
+      <a class="related-link" href="../ts3-sohbet-ceviri/"><b>Otomatik Sohbet Çevirisi &amp; Toplu Mesaj</b><span>Gelen mesajlarda otomatik dil algılama, BBCode ve flood korumalı toplu dürtme.</span></a>
+      <a class="related-link" href="../yatqa-alternatifi/"><b>Panel Karşılaştırması</b><span>EasyPanel&#x27;in diğer popüler TS3 admin panellerine üstünlük tablosu.</span></a>
+      <a class="related-link" href="../kilavuz/"><b>Kullanım Kılavuzu (HTML &amp; PDF)</b><span>Tüm 18 bölümün adım adım Türkçe kullanım rehberi ve PDF indirme.</span></a>
+      <a class="related-link" href="../guncellemeler/"><b>Güncelleme Notları</b><span>v2.8.7&#x27;den v2.9.8&#x27;e kadar tüm EasyPanel sürüm notları.</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="cta-band">
+      <div>
+        <h2>EasyPanel'i 48 saat ücretsiz dene</h2>
+        <p>Siteden hesabını açıp e-postanı onayladıktan sonra Hesabım panelinden ticket açarak 48 saat ücretsiz denemeni hemen başlatabilirsin.</p>
+      </div>
+      <div class="cta-band-actions">
+        <a class="btn primary lg" href="../hesap/#kayit">48 Saat Ücretsiz Dene</a>
+        <a class="btn ghost-light lg" href="../">Ana sayfaya dön</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="../" style="margin-bottom:10px">
+          <img src="../assets/logo.png" alt="EasyPanel logosu" width="30" height="30">
+          <span>EasyPanel</span>
+        </a>
+        <p style="margin:8px 0 0;color:var(--muted);max-width:300px;font-size:13.5px">
+          TeamSpeak 3 sunucuları için modern Türkçe Windows yönetim paneli. Tek dosya, 18 bölüm, tam gizlilik.
+        </p>
+      </div>
+      <div class="foot-col">
+        <h4>TS3 Rehberleri</h4>
+        <a href="../ts3-panel/">TS3 Panel</a>
+        <a href="../ts3-izin-rehberi/">265+ TS3 İzin Rehberi</a>
+        <a href="../ts3-ban-kalkani/">TS3 Ban Kalkanı (/24 + VPN)</a>
+        <a href="../ts3-yan-hesap-tespiti/">Yan Hesap &amp; Eski İsim</a>
+      </div>
+      <div class="foot-col">
+        <h4>Araçlar &amp; Kaynaklar</h4>
+        <a href="../ts3-toplu-kanal-ve-rol/">Toplu Kanal, Oda Çekme &amp; Rol</a>
+        <a href="../clientquery-serverquery-rehberi/">ClientQuery, ServerQuery &amp; SSH</a>
+        <a href="../ts3-sohbet-ceviri/">Sohbet Çevirisi &amp; Toplu Mesaj</a>
+        <a href="../yatqa-alternatifi/">Panel Karşılaştırması</a>
+      </div>
+      <div class="foot-col">
+        <h4>Dokümantasyon &amp; Hesap</h4>
+        <a href="../kilavuz/">Kullanım Kılavuzu (HTML &amp; PDF)</a>
+        <a href="../guncellemeler/">Güncelleme Notları</a>
+        <a href="../hesap/#kayit">48 Saat Ücretsiz Dene</a>
+        <a href="../hesap/">Hesabım &amp; Ticket</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div><b>EasyPanel</b> © 2026 <i class="author">thedoctor</i> — Tüm hakları saklıdır.</div>
+      <div>EasyPanel bağımsız bir projedir; TeamSpeak Systems GmbH ile bağlantılı değildir. "TeamSpeak", hak sahibinin tescilli markasıdır.</div>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../assets/landing.js?v=3"></script>
+
+</body>
+</html>
