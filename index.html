@@ -6,10 +6,13 @@
 <title>EasyPanel — TS3 Panel | TeamSpeak 3 İçin Türkçe Yönetim Paneli</title>
 <meta name="description" content="EasyPanel, TeamSpeak 3 sunucuları için en kapsamlı Türkçe Windows TS3 paneli. 18 yönetim bölümü, 265+ açıklamalı izin, canlı Ban Kalkanı (/24 + VPN), Client Veritabanı, yan hesap tespiti, odadan odaya çekme ve SSH tüneli tek .exe dosyasında.">
 <meta name="keywords" content="ts3 panel, EasyPanel, EasyPanel TS3, TeamSpeak 3 yönetim paneli, TS3 admin panel, en iyi TS3 yönetim paneli, TeamSpeak rol verme, TeamSpeak kanal düzenleme, ServerQuery, ClientQuery, TS3 yan hesap tespiti, TS3 ban kalkanı, TS3 izinleri türkçe">
-<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>(function(){var h=location.hash||"",s=location.search||"";if(/(access_token|error_code|error=|token_hash|type=(signup|recovery|email_change))/.test(h+s)){var t=/type=recovery/.test(h+s)?"hesap/":"onay/";location.replace(t+s+h);}})();</script>
 <link rel="canonical" href="https://easypanel.tr/">
+<link rel="alternate" hreflang="tr" href="https://easypanel.tr/">
+<link rel="alternate" hreflang="x-default" href="https://easypanel.tr/">
+<link rel="alternate" type="text/plain" title="LLMs.txt" href="https://easypanel.tr/llms.txt">
 <meta name="theme-color" content="#2563eb">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="EasyPanel">
@@ -31,18 +34,39 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/tanitim-poster.webp" type="image/webp">
-<link rel="stylesheet" href="assets/landing.css?v=4">
+<link rel="stylesheet" href="assets/landing.css?v=5">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://easypanel.tr/#org",
+      "name": "EasyPanel",
+      "url": "https://easypanel.tr/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://easypanel.tr/assets/logo.png"
+      },
+      "founder": { "@type": "Person", "name": "thedoctor" },
+      "areaServed": "TR",
+      "knowsAbout": [
+        "TeamSpeak 3",
+        "TS3 ServerQuery",
+        "TS3 ClientQuery",
+        "TeamSpeak 3 Permissions",
+        "TeamSpeak 3 Ban Shield",
+        "SSH Tunnel"
+      ]
+    },
     {
       "@type": "WebSite",
       "@id": "https://easypanel.tr/#website",
       "url": "https://easypanel.tr/",
       "name": "EasyPanel",
       "alternateName": ["EasyPanel TS3", "EasyPanel TS3 Panel"],
-      "inLanguage": "tr-TR"
+      "inLanguage": "tr-TR",
+      "publisher": { "@id": "https://easypanel.tr/#org" }
     },
     {
       "@type": "VideoObject",
@@ -51,14 +75,15 @@
       "thumbnailUrl": "https://easypanel.tr/assets/tanitim-poster.webp",
       "contentUrl": "https://easypanel.tr/assets/tanitim.mp4",
       "uploadDate": "2026-11-29T12:00:00+03:00",
-      "inLanguage": "tr-TR"
+      "inLanguage": "tr-TR",
+      "publisher": { "@id": "https://easypanel.tr/#org" }
     },
     {
       "@type": "SoftwareApplication",
       "@id": "https://easypanel.tr/#app",
       "name": "EasyPanel",
       "alternateName": "EasyPanel TeamSpeak 3 Yönetim Paneli",
-      "description": "TeamSpeak 3 sunucuları için en kapsamlı, tamamen Türkçe Windows yönetim paneli. 18 yönetim bölümü, 265+ Türkçe izin, canlı Ban Kalkanı, Client Veritabanı, aynı IP yan hesap tespiti, SSH tüneli, toplu kanal oluşturma ve kalıcı moderasyon kayıtları.",
+      "description": "TeamSpeak 3 sunucuları için en kapsamlı, tamamen Türkçe Windows yönetim paneli ve Android/iOS mobil uygulaması. 18 yönetim bölümü, 265+ Türkçe izin, canlı Ban Kalkanı (/24 + VPN), Client Veritabanı, aynı IP yan hesap tespiti, odadan odaya toplu çekme, SSH tüneli, otomatik sohbet çevirisi ve kalıcı moderasyon kayıtları.",
       "url": "https://easypanel.tr/",
       "image": "https://easypanel.tr/assets/genel-bakis.png",
       "screenshot": [
@@ -67,20 +92,55 @@
         "https://easypanel.tr/assets/kullanicilar.png",
         "https://easypanel.tr/assets/izinler.png",
         "https://easypanel.tr/assets/kanal-duzenleyici.png",
-        "https://easypanel.tr/assets/rol-kayitlari.png"
+        "https://easypanel.tr/assets/rol-kayitlari.png",
+        "https://easypanel.tr/assets/mobil-genel-bakis.png"
       ],
       "applicationCategory": "UtilitiesApplication",
-      "operatingSystem": "Windows 10, Windows 11",
-      "inLanguage": "tr",
+      "operatingSystem": "Windows 10, Windows 11, Android, iOS",
+      "softwareRequirements": "Windows 10/11 (.NET Framework 4.x), Android APK veya iOS Sideloadly",
+      "inLanguage": ["tr", "en"],
       "softwareVersion": "2.9.8",
+      "dateModified": "2026-12-01",
+      "featureList": [
+        "18 yönetim bölümü ve çoklu sunucu sekmeleri",
+        "265+ TeamSpeak 3 izni için Türkçe açıklama ve Güç Önizleme",
+        "ClientQuery, ServerQuery ve yerleşik şifreli SSH tüneli",
+        "Canlı Ban Kalkanı (/24 modem reset + VPN/Proxy tespiti) ve tek tıkla Tam Ban",
+        "Client Veritabanı, Aynı IP yan hesap tespiti ve kalıcı eski isim arşivi",
+        "Odadan odaya toplu çekme, toplu kanal oluşturma ve VE/VEYA rol filtresi",
+        "Otomatik dil algılamalı 8 dil sohbet çevirisi",
+        "Android (APK) ve iOS (Sideloadly) Mobil App desteği",
+        "%100 yerel veri gizliliği (şifre ve loglar sadece kullanıcı cihazında)"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "name": "48 Saat Ücretsiz Deneme",
+        "price": "0",
+        "priceCurrency": "TRY",
+        "availability": "https://schema.org/InStock",
+        "url": "https://easypanel.tr/hesap/#kayit"
+      },
       "author": { "@type": "Person", "name": "thedoctor" },
+      "publisher": { "@id": "https://easypanel.tr/#org" },
       "isPartOf": { "@id": "https://easypanel.tr/#website" }
+    },
+    {
+      "@type": "HowTo",
+      "name": "3 Adımda EasyPanel ile TeamSpeak 3 Sunucuna Bağlanma",
+      "description": "Kurulum sihirbazı veya veritabanı ayarı olmadan dakikalar içinde EasyPanel ile TeamSpeak 3 sunucunu yönetmeye başla.",
+      "inLanguage": "tr-TR",
+      "step": [
+        { "@type": "HowToStep", "position": 1, "name": "Siteden hesabını aç ve e-postanı onayla", "text": "easypanel.tr/hesap/#kayit sayfasından hesabını oluştur ve gelen kutundaki onay bağlantısına tıkla." },
+        { "@type": "HowToStep", "position": 2, "name": "48 saat ücretsiz deneme için ticket aç", "text": "Hesabım panelinde tek tıkla destek talebi (ticket) açarak 48 saat ücretsiz deneme veya abonelik başlat." },
+        { "@type": "HowToStep", "position": 3, "name": "Tek .exe dosyasını çalıştır ve bağlan", "text": "Hesabından EasyPanel.exe'yi indirip giriş yap; ClientQuery, ServerQuery veya SSH tüneliyle bağlanıp 18 bölümü kullan." }
+      ]
     },
     {
       "@type": "FAQPage",
       "mainEntity": [
         { "@type": "Question", "name": "EasyPanel'i nasıl edinebilirim?", "acceptedAnswer": { "@type": "Answer", "text": "EasyPanel'i 48 saat ücretsiz deneyebilirsin. Sitedeki Üye ol (easypanel.tr/hesap/#kayit) sayfasından hesabını açıp e-postanı onayladıktan sonra Hesabım panelinden destek talebi (ticket) açarak 48 saat ücretsiz deneme veya abonelik başlatabilirsin." } },
         { "@type": "Question", "name": "EasyPanel diğer TS3 admin panellerinden neden daha üstün?", "acceptedAnswer": { "@type": "Answer", "text": "EasyPanel eski nesil araçların sunmadığı canlı Ban Kalkanı (/24 + VPN), asla silinmeyen ban/kick/rol/eski isim arşivi, otomatik Aynı IP yan hesap tespiti, ClientQuery + ServerQuery + SSH desteği, 265+ Türkçe izin açıklaması, Güç Önizleme ve otomatik dil algılamalı sohbet çevirisiyle açık ara daha kapsamlı ve moderndir." } },
+        { "@type": "Question", "name": "EasyPanel'in Android ve iOS mobil uygulaması var mı?", "acceptedAnswer": { "@type": "Answer", "text": "Evet. EasyPanel Mobil App (easypanel.tr/mobil/) henüz mağaza geliştirici abonelikleri alınmadığı için şimdilik Android'de doğrudan APK, iOS'ta ise IPA dosyası ve Sideloadly ile kurulabilir; kullanıcılarımızın destekleriyle ileride Google Play Store ve Apple App Store'da yayınlanacaktır." } },
         { "@type": "Question", "name": "ServerQuery olmadan sadece açık TeamSpeak ile çalışır mı?", "acceptedAnswer": { "@type": "Answer", "text": "Evet. EasyPanel hem açık TeamSpeak 3 istemcin üzerinden ClientQuery ile hem de doğrudan ServerQuery veya SSH tüneli ile bağlanabilir." } },
         { "@type": "Question", "name": "Sunucumda yetkim kısıtlıysa ne olur?", "acceptedAnswer": { "@type": "Answer", "text": "Program yalnızca yetkinin yettiği işlemleri gösterir. Örneğin rol verme gücün 50 ise sadece 50 ve altı güç isteyen roller listelenir." } },
         { "@type": "Question", "name": "API key ve ServerQuery şifrem güvende mi?", "acceptedAnswer": { "@type": "Answer", "text": "Evet. Bu bilgiler yalnızca kendi bilgisayarında Windows şifrelemesiyle saklanır, EasyPanel sunucularına hiç gönderilmez." } },
@@ -841,6 +901,31 @@
   </div>
 </section>
 
+<!-- GEO Quick Summary Block -->
+<section id="ozet" class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Hızlı Bakış · Teknik Özet</span>
+        <h2>EasyPanel nedir? Kısaca tüm temel bilgiler.</h2>
+      </div>
+    </div>
+    <div class="geo-summary reveal">
+      <p>
+        <b>EasyPanel</b>, TeamSpeak 3 (TS3) sunucuları için geliştirilmiş, kurulumsuz tek <code>.exe</code> dosyasında çalışan tamamen Türkçe bir Windows yönetim paneli ve Android/iOS mobil uygulamasıdır. 18 yönetim bölümü, 265+ Türkçe açıklamalı izin, canlı Ban Kalkanı (<code>/24</code> + VPN), otomatik Aynı IP yan hesap tespiti, odadan odaya toplu çekme ve 8 dil otomatik sohbet çevirisini %100 yerel veri gizliliğiyle tek çatı altında sunar.
+      </p>
+      <dl class="geo-facts">
+        <div class="geo-fact"><dt>Platformlar</dt><dd>Windows 10/11 (tek .exe) + Android (APK) &amp; iOS (Sideloadly)</dd></div>
+        <div class="geo-fact"><dt>Bağlantı Yöntemleri</dt><dd>ClientQuery (API Key), ServerQuery (10011) &amp; Yerleşik SSH Tüneli</dd></div>
+        <div class="geo-fact"><dt>Yönetim Kapsamı</dt><dd>18 bölüm, çoklu sunucu sekmeleri ve 265+ Türkçe TS3 izni</dd></div>
+        <div class="geo-fact"><dt>Güvenlik Kalkanı</dt><dd>Canlı /24 ban kaçağı + VPN tespiti, Tam Ban ve kalıcı arşiv</dd></div>
+        <div class="geo-fact"><dt>Veri Gizliliği</dt><dd>Şifreler, IP'ler ve moderasyon kayıtları yalnızca kendi cihazında</dd></div>
+        <div class="geo-fact"><dt>Ücretsiz Deneme</dt><dd>Yeni üyelere ticket üzerinden 48 saat ücretsiz deneme</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
 <!-- FAQ -->
 <section id="sss" class="section">
   <div class="wrap">
@@ -859,6 +944,10 @@
       <details class="faq-item">
         <summary>EasyPanel diğer TS3 admin panellerinden neden daha üstün?</summary>
         <p>EasyPanel tamamen Türkçe, 265+ izin açıklamalı modern bir yönetim panelidir. Client Veritabanı, SSH tüneli, sanal sunucular, medya galerisi ve ham konsola ek olarak ClientQuery, canlı Ban Kalkanı (/24 + VPN), asla silinmeyen ban/kick/rol/eski isim arşivi, aynı IP yan hesap tespiti ve 8 dil sohbet çevirisi sunar.</p>
+      </details>
+      <details class="faq-item">
+        <summary>EasyPanel'in Android ve iOS mobil uygulaması var mı?</summary>
+        <p>Evet. <a href="mobil/">EasyPanel Mobil App</a> henüz mağaza geliştirici abonelikleri alınmadığı için şimdilik Android'de doğrudan <code>.apk</code>, iPhone'da ise <code>.ipa</code> ve Sideloadly ile kurulabilir; kullanıcılarımızın destekleriyle ileride Google Play Store ve Apple App Store'a yüklenecektir.</p>
       </details>
       <details class="faq-item">
         <summary>ServerQuery şifrem yok, yine de kullanabilir miyim?</summary>

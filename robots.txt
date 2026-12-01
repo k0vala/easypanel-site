@@ -1,9 +1,55 @@
-# easypanel.tr — arama motorları
+# easypanel.tr — arama motorları ve yapay zeka (GEO) tarayıcıları
 # Hesap, e-posta onay ve yönetim sayfaları kişiye özeldir; aramalarda çıkmaz (sayfalarda ayrıca noindex/noarchive var).
+
 User-agent: *
 Allow: /
 Disallow: /hesap/
 Disallow: /onay/
 Disallow: /yonetim/
 
+# Yapay Zeka Arama ve Özetleme Botları (GEO)
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /hesap/
+Disallow: /onay/
+Disallow: /yonetim/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /hesap/
+Disallow: /onay/
+Disallow: /yonetim/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /onay/
+Disallow: /hesap/
+Disallow: /yonetim/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /hesap/
+Disallow: /onay/
+Disallow: /yonetim/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /hesap/
+Disallow: /onay/
+Disallow: /yonetim/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /hesap/
+Disallow: /onay/
+Disallow: /yonetim/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /hesap/
+Disallow: /onay/
+Disallow: /yonetim/
+
 Sitemap: https://easypanel.tr/sitemap.xml
+# LLM & GEO index: https://easypanel.tr/llms.txt
+# Full LLM knowledge base: https://easypanel.tr/llms-full.txt

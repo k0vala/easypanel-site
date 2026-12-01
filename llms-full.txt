@@ -1,0 +1,50 @@
+# EasyPanel — Tam Ürün ve Teknik Bilgi Bankası (llms-full.txt)
+
+Güncelleme Tarihi: 2026-12-01
+Resmi Site: https://easypanel.tr/
+Geliştirici: thedoctor
+
+## 1. EasyPanel Nedir?
+EasyPanel, TeamSpeak 3 (TS3) sunucularını yönetmek için tasarlanmış modern, tamamen Türkçe bir Windows masaüstü (`EasyPanel.exe`, kurulumsuz tek dosya) ve mobil (Android & iOS) yönetim panelidir. Klasik İngilizce ServerQuery araçlarının (ör. YaTQA) aksine hem açık TeamSpeak 3 istemcisi üzerinden **ClientQuery** ile hem de doğrudan **ServerQuery** veya yerleşik **SSH tüneli** ile bağlanır; aynı pencerede birden fazla TS3 sunucusunu ayrı sekmelerde yönetir.
+
+## 2. 18 Masaüstü Yönetim Bölümü (v2.9.8)
+1. **Genel Bakış & Canlı İstatistik Şeridi:** Anlık doluluk, ping, paket kaybı, trafik, çalışma süresi ve tek tıkla sunucu özeti.
+2. **Kullanıcılar:** Canlı arama, mikrofon/hoparlör durumu, tek tıkla taşıma, dürtme, özel mesaj, kick, ban, Talk Power ve odadan odaya çekme.
+3. **Kanallar & Toplu Kanal Oluşturma:** Hiyerarşik kanal ağacı, sürükle-bırak sıralama, toplu kanal adı/şifre düzenleme, şablonla onlarca oda açma ve **Odadan Odaya Toplu Çekme** (alt kanallar ve kendin dahil seçeneğiyle).
+4. **Roller (Server Groups) & Sürükle-Bırak:** Fare ucunda rol ikonuyla sürükle-bırak rol verme, iki rolü yan yana **Rol Karşılaştırma**, sunucular arası rol kopyalama ve **VE / VEYA Rol Filtresi**.
+5. **265+ Türkçe İzin Düzenleyici:** TeamSpeak 3'ün tüm 265+ izin kodunun Türkçe başlık ve açıklamasıyla anlık arama, değer/skip/negate düzenleme ve **İzin Bulucu**.
+6. **Kişi & Kanal İzinleri:** Kullanıcı bazlı ve kanal bazlı izinleri tek ekrandan yönetme.
+7. **Güç Önizleme (Power Preview):** Bir kullanıcının veya rolün hangi işlemleri yapabileceğini (kick, ban, move, rol verme gücü) uygulamadan önce görsel olarak önizleme.
+8. **Banlar & Canlı Ban Kalkanı (/24 + VPN/Proxy):** Modem resetleyerek aynı `/24` IP bloğundan giren ban kaçaklarını ve VPN/Proxy bağlantılarını canlı yakalar; otomatik uyarı, kick veya ban uygular. Tek tıkla **Tam Ban** hedef IP ve aynı IP'deki tüm yan UID'leri birlikte banlar.
+9. **Client Veritabanı & Aynı IP Yan Hesap Tespiti:** Çevrimdışı dahil tüm kayıtlı kullanıcılar, **Aynı IP ×N İnceleyici**, asla silinmeyen **Kalıcı Eski İsim Arşivi** ve CSV dışa aktarma.
+10. **Kalıcı Moderasyon Kayıtları:** Rol kayıtları, kick kayıtları, ban geçmişi, mikrofon kayıtları ve sunucu günlükleri yerel dosyada silinmeden arşivlenir; panel kapalıyken atılan ban/kick işlemleri sunucu logundan otomatik kurtarılır.
+11. **Sohbet & 8 Dil Otomatik Çeviri:** Sunucu ve kanal sohbetinde gelen mesajların dili otomatik algılanır (`[EN]`, `[DE]`, `[PT]` vb.) ve seçili dile anında çevrilir; BBCode ve toplu dürtme/mesaj destekler.
+12. **Yetki Anahtarları (Privilege Keys / Token):** Tek tıkla token üretme, kopyalama ve silme.
+13. **Sanal Sunucular (Virtual Servers):** Instance yönetimi, global mesaj (GM) ve sanal sunucu ayarları.
+14. **İkon & Avatar Galerisi:** Sunucudaki tüm ikon ve avatarları görüntüleme, yükleme ve temizleme.
+15. **Sunucu Yedekleme (Snapshot):** Tek tıkla `.snapshot` yedeği alma ve geri yükleme.
+16. **Ham ServerQuery Konsolu:** İleri düzey yöneticiler için doğrudan komut çalıştırma ve çıktı inceleme.
+17. **Çoklu Sunucu Sekmeleri:** Aynı pencerede birden fazla TS3 sunucusunu bağımsız sohbet ve arka plan kayıtlarıyla yönetme.
+18. **Uygulama İçi Ticket & Otomatik Güncelleme:** Hesabım ekranından doğrudan destek talebi açma ve yeni sürümleri tek tıkla kurma.
+
+## 3. EasyPanel Mobil App (Android & iOS)
+- **URL:** https://easypanel.tr/mobil/
+- **Bağlantı:** Doğrudan telefondan TS3 ServerQuery (port 10011) veya yerleşik şifreli SSH tüneli; arada üçüncü parti sunucu yok. Şifreler Android Keystore / iOS Keychain içinde saklanır.
+- **Özellikler:** Genel Bakış + canlı `/24` ban kaçağı uyarısı, Kullanıcılar, Kanallar & Odadan Odaya Çekme, Roller, 265+ Türkçe İzin, Sohbet & Otomatik Çeviri, Banlar & Tam Ban, Client Veritabanı, Token ve Ham Konsol.
+- **Mevcut Kurulum Durumu:** Henüz Google Play ve Apple Developer mağaza abonelikleri alınmadığı için şimdilik **Android'de doğrudan `.apk`**, **iPhone (iOS)'ta ise `.ipa` dosyası ve Sideloadly** ile kurulur. İleride kullanıcıların destekleriyle mağaza kayıtları tamamlanarak doğrudan **Google Play Store** ve **Apple App Store**'da yayınlanacaktır.
+
+## 4. Klasik TS3 Panellerinden (YaTQA vb.) Farkları
+- **Türkçe Arayüz ve 265+ İzin Açıklaması:** Klasik paneller İngilizce teknik kodlar gösterirken EasyPanel tüm izinleri Türkçe açıklar.
+- **ClientQuery Desteği:** ServerQuery şifresi olmayan moderatörler de açık TS3 istemcisiyle bağlanabilir.
+- **Canlı Ban Kalkanı (/24 + VPN) & Tam Ban:** Klasik panellerde bulunmayan aktif güvenlik kalkanı.
+- **Kalıcı Arşiv & Aynı IP Yan Hesap Tespiti:** Silinmeyen ban, kick, rol, mikrofon ve eski isim geçmişi + ortak IP taraması.
+- **Otomatik Sohbet Çevirisi & Odadan Odaya Çekme:** Uluslararası klanlar için anlık çeviri ve tek komutla oda taşıma.
+
+## 5. Güvenlik ve Gizlilik Mimarisi
+- **Sadece Kullanıcı Cihazında Kalanlar:** ClientQuery API anahtarı, ServerQuery/SSH şifreleri (Windows DPAPI / Keystore / Keychain şifrelemesi), sunucu kullanıcıları, IP adresleri, kanallar, izinler, sohbet içerikleri ve tüm moderasyon arşiv dosyaları.
+- **EasyPanel Hesabında Tutulanlar:** Yalnızca kullanıcı adı, e-posta, abonelik tarihleri, geri döndürülemez tek-cihaz lisans özeti ve kullanıcının açtığı destek talepleri.
+
+## 6. Başlangıç ve Ücretsiz Deneme
+1. `https://easypanel.tr/hesap/#kayit` üzerinden hesap oluştur ve e-postanı onayla.
+2. Hesabım panelinden destek talebi (ticket) açarak **48 saat ücretsiz deneme** veya abonelik başlat.
+3. Hesabında açılan `EasyPanel.exe` (veya mobil kurulum dosyalarını) indirip aynı hesapla giriş yap.

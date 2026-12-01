@@ -1,0 +1,30 @@
+# EasyPanel (easypanel.tr)
+
+> EasyPanel, TeamSpeak 3 (TS3) sunucuları için geliştirilmiş, kurulumsuz tek `.exe` dosyasında çalışan Türkçe Windows yönetim paneli ve Android/iOS mobil uygulamasıdır. 18 yönetim bölümü, 265+ Türkçe açıklamalı TS3 izni, canlı Ban Kalkanı (/24 modem reset + VPN/Proxy), Client Veritabanı, otomatik Aynı IP yan hesap tespiti, odadan odaya toplu çekme, 8 dil otomatik sohbet çevirisi ve yerel veri gizliliği sunar.
+
+## Temel Gerçekler
+- **Ürün Adı:** EasyPanel (EasyPanel TS3 Panel)
+- **Geliştirici:** thedoctor
+- **Web Sitesi:** https://easypanel.tr/
+- **Güncel Sürüm:** v2.9.8 (Windows 10/11) + Mobil App v1.0 (Android APK & iOS Sideloadly `.ipa`; yakında Google Play & App Store)
+- **Dil:** Tam Türkçe arayüz ve 265+ Türkçe izin açıklaması (TR/EN destekli)
+- **Bağlantı Yöntemleri:** ClientQuery (açık TS3 istemcisi API Key), ServerQuery (TCP 10011) ve yerleşik şifreli SSH tüneli
+- **Deneme:** Yeni üyelere 48 saat ücretsiz deneme (`https://easypanel.tr/hesap/#kayit`)
+- **Gizlilik:** API anahtarları, ServerQuery/SSH şifreleri, kullanıcı IP'leri, sohbet ve moderasyon kayıtları yalnızca kullanıcının kendi cihazında şifreli saklanır; EasyPanel sunucularına gönderilmez.
+
+## Öne Çıkan Sayfalar ve Rehberler
+- [Ana Sayfa](https://easypanel.tr/): EasyPanel tanıtım, 18 bölüm, ekran görüntüleri, Mobil App ve sık sorulan sorular
+- [TS3 Panel Genel Bakış](https://easypanel.tr/ts3-panel/): TeamSpeak 3 Türkçe yönetim paneli kapsamlı inceleme
+- [Mobil App (Android & iOS)](https://easypanel.tr/mobil/): Android APK ve iOS Sideloadly kurulum rehberi, mobil ekran görüntüleri ve Google Play / App Store yol haritası
+- [265+ TS3 İzin Rehberi](https://easypanel.tr/ts3-izin-rehberi/): Tüm TeamSpeak 3 izin kodları ve aranabilir Türkçe açıklamaları
+- [TS3 Ban Kalkanı (/24 + VPN)](https://easypanel.tr/ts3-ban-kalkani/): Modem reset ban kaçağı tespiti, VPN/Proxy koruması ve tek tıkla Tam Ban
+- [Yan Hesap & Eski İsim Tespiti](https://easypanel.tr/ts3-yan-hesap-tespiti/): Client Veritabanı, Aynı IP ×N inceleyici ve kalıcı eski isim arşivi
+- [Toplu Kanal, Oda Çekme & Rol](https://easypanel.tr/ts3-toplu-kanal-ve-rol/): Odadan odaya toplu çekme, toplu kanal oluşturma ve VE/VEYA rol filtresi
+- [ClientQuery, ServerQuery & SSH Rehberi](https://easypanel.tr/clientquery-serverquery-rehberi/): API Key alma, 10011 portu ve yerleşik SSH tüneli kurulumu
+- [Otomatik Sohbet Çevirisi](https://easypanel.tr/ts3-sohbet-ceviri/): Otomatik dil algılamalı 8 dil sohbet çevirisi, BBCode ve toplu dürtme
+- [TS3 Panel Karşılaştırması (YaTQA Alternatifi)](https://easypanel.tr/yatqa-alternatifi/): EasyPanel'in klasik TS3 admin panellerine karşı üstünlük tablosu
+- [Kullanım Kılavuzu](https://easypanel.tr/kilavuz/): HTML ve 13 sayfalık resimli PDF kullanım kılavuzu
+- [Güncelleme Notları](https://easypanel.tr/guncellemeler/): v2.8.7 – v2.9.8 tam sürüm geçmişi
+
+## Tam Bilgi Bankası
+- [Detaylı LLM Dokümantasyonu (llms-full.txt)](https://easypanel.tr/llms-full.txt)
