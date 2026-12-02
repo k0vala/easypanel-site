@@ -152,6 +152,7 @@ input[type=range].seek::-webkit-slider-thumb{
   <div class="pills">
     <span class="pill hidden" id="botPill"><span class="dot"></span><span id="botPillTxt">Bağlanıyor...</span></span>
     <span class="pill hidden" id="sqPill"><span class="dot"></span><span id="sqPillTxt">Sohbet Botu</span></span>
+    <button class="btn sm hidden" id="btnConnToggle" onclick="toggleBotConnection()">🔴 Sunucudan Çıkar</button>
     <button class="btn sm hidden" id="btnReconn" onclick="botApi('/api/bot/reconnect')">🔄 Yeniden Bağlan</button>
     <button class="btn sm hidden" id="btnSett" onclick="openSettings()">⚙️ Ayarlar</button>
     <a class="btn sm" href="../hesap/">Hesabım</a>
@@ -429,7 +430,7 @@ function toast(msg){ const el=document.getElementById("toast"); el.textContent=m
 function showView(v){
   for(const id of ["vLogin","vForbidden","vPanel"]) document.getElementById(id).classList.toggle("hidden", id !== v);
   const on = v === "vPanel";
-  for(const id of ["botPill","sqPill","btnReconn","btnSett"]) document.getElementById(id).classList.toggle("hidden", !on);
+  for(const id of ["botPill","sqPill","btnConnToggle","btnReconn","btnSett"]) document.getElementById(id).classList.toggle("hidden", !on);
   document.getElementById("btnLogout").classList.toggle("hidden", v === "vLogin");
 }
 
@@ -708,12 +709,38 @@ function renderTtsPresets(){
   document.getElementById("ttsStatusBadge").style.display = S.speaking ? "inline" : "none";
 }
 
+async function toggleBotConnection(){
+  if(!S) return;
+  const connected = S.botStatus === 2;
+  const btn = document.getElementById("btnConnToggle");
+  btn.disabled = true;
+  try{
+    if(connected){
+      const r = await botApi("/api/bot/disconnect");
+      if(r && r.ok) toast("🔴 Bot sunucudan çıkarıldı");
+    } else {
+      const r = await botApi("/api/bot/reconnect");
+      if(r && r.ok) toast("🟢 Bot sunucuya bağlanıyor...");
+    }
+  }finally{
+    btn.disabled = false;
+  }
+}
+
 function render(){
   if(!S) return;
   const bp = document.getElementById("botPill"), bpt = document.getElementById("botPillTxt");
-  if(S.botStatus === 2){ bp.className="pill ok"; bpt.textContent = `Bağlı · ${S.botNickname} (${S.serverAddress})`; }
-  else if(S.engineRunning){ bp.className="pill warn"; bpt.textContent="Bağlanıyor..."; }
-  else { bp.className="pill"; bpt.textContent="Çevrimdışı"; }
+  const ct = document.getElementById("btnConnToggle");
+  if(S.botStatus === 2){
+    bp.className="pill ok"; bpt.textContent = `Bağlı · ${S.botNickname} (${S.serverAddress})`;
+    ct.className="btn sm danger"; ct.textContent="🔴 Sunucudan Çıkar";
+  } else if(S.engineRunning){
+    bp.className="pill warn"; bpt.textContent="Bağlı Değil";
+    ct.className="btn sm primary"; ct.textContent="🟢 Sunucuya Sok";
+  } else {
+    bp.className="pill"; bpt.textContent="Çevrimdışı";
+    ct.className="btn sm primary"; ct.textContent="🟢 Sunucuya Sok";
+  }
   const sp = document.getElementById("sqPill"), spt = document.getElementById("sqPillTxt");
   sp.className = S.sqConnected ? "pill ok" : "pill";
   spt.textContent = S.sqConnected ? "Sohbet Komutları Aktif" : "Sohbet Dinleyici Kapalı";
