@@ -69,6 +69,7 @@
   <div class="row">
     <a class="brand" href="../"><img src="../assets/logo.png" alt=""><span>EasyPanel</span><span class="beta">BETA</span></a>
     <nav class="links"><a href="../#ozellikler">Özellikler</a><a href="../#sss">SSS</a></nav>
+    <a class="btn small hidden" id="muzikTop" href="../muzik/">🎵 Müzik Botu</a>
     <a class="btn small hidden" id="adminTop" href="../yonetim/">Yönetim</a>
     <button class="btn small hidden" id="logoutTop">Çıkış</button>
   </div>
@@ -217,7 +218,7 @@ const ss = { get(k){ try { return sessionStorage.getItem(k); } catch(e){ return 
 const CONFIRM_REDIRECT = "https://easypanel.tr/onay/";
 let session = null, me = null, tickets = [], openTicket = null, loginFails = 0, loginLockUntil = 0, serverOffsetMs = 0, pendingEmail = "";
 
-function show(v){ for (const id of ["vLogin","vConfirm","vReset","vAccount"]) $(id).classList.toggle("hidden", id !== v); $("logoutTop").classList.toggle("hidden", v !== "vAccount"); if (v !== "vAccount") $("adminTop").classList.add("hidden"); }
+function show(v){ for (const id of ["vLogin","vConfirm","vReset","vAccount"]) $(id).classList.toggle("hidden", id !== v); $("logoutTop").classList.toggle("hidden", v !== "vAccount"); if (v !== "vAccount") { $("adminTop").classList.add("hidden"); $("muzikTop").classList.add("hidden"); } }
 function setAuthTab(mode){
   const isSignup = mode === "signup";
   $("tabLogin").classList.toggle("active", !isSignup);
@@ -328,7 +329,7 @@ function logout(){
     try { fetch(SB + "/auth/v1/logout", { method: "POST", headers: { apikey: KEY, Authorization: "Bearer " + session.access }, referrerPolicy: "no-referrer" }); } catch(e){}
   }
   session = null; me = null; tickets = []; openTicket = null;
-  ss.del("ep_s"); ss.del("sb_session"); $("adminTop").classList.add("hidden"); show("vLogin"); setAuthTab("login");
+  ss.del("ep_s"); ss.del("sb_session"); $("adminTop").classList.add("hidden"); $("muzikTop").classList.add("hidden"); show("vLogin"); setAuthTab("login");
 }
 
 // ---------------------------------------------------------------- başlangıç: e-posta bağlantıları (onay / şifre sıfırlama)
@@ -484,7 +485,11 @@ async function enter(){
   renderAccount();
   loadRelease();
   loadTickets();
-  api("POST","/rest/v1/rpc/is_admin",{}).then(ok => { $("adminTop").classList.toggle("hidden", ok !== true); }).catch(() => { $("adminTop").classList.add("hidden"); });
+  api("POST","/rest/v1/rpc/is_admin",{}).then(ok => {
+    $("adminTop").classList.toggle("hidden", ok !== true);
+    const isOwner = ok === true && String((session && session.email) || "").toLowerCase() === "burakalp61@gmail.com";
+    $("muzikTop").classList.toggle("hidden", !isOwner);
+  }).catch(() => { $("adminTop").classList.add("hidden"); $("muzikTop").classList.add("hidden"); });
 }
 
 function subState(){

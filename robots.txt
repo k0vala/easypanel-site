@@ -6,6 +6,7 @@ Allow: /
 Disallow: /hesap/
 Disallow: /onay/
 Disallow: /yonetim/
+Disallow: /muzik/
 
 # Yapay Zeka Arama ve Özetleme Botları (GEO)
 User-agent: OAI-SearchBot
@@ -13,42 +14,49 @@ Allow: /
 Disallow: /hesap/
 Disallow: /onay/
 Disallow: /yonetim/
+Disallow: /muzik/
 
 User-agent: GPTBot
 Allow: /
 Disallow: /hesap/
 Disallow: /onay/
 Disallow: /yonetim/
+Disallow: /muzik/
 
 User-agent: ChatGPT-User
 Allow: /
 Disallow: /onay/
 Disallow: /hesap/
 Disallow: /yonetim/
+Disallow: /muzik/
 
 User-agent: PerplexityBot
 Allow: /
 Disallow: /hesap/
 Disallow: /onay/
 Disallow: /yonetim/
+Disallow: /muzik/
 
 User-agent: ClaudeBot
 Allow: /
 Disallow: /hesap/
 Disallow: /onay/
 Disallow: /yonetim/
+Disallow: /muzik/
 
 User-agent: Google-Extended
 Allow: /
 Disallow: /hesap/
 Disallow: /onay/
 Disallow: /yonetim/
+Disallow: /muzik/
 
 User-agent: Applebot-Extended
 Allow: /
 Disallow: /hesap/
 Disallow: /onay/
 Disallow: /yonetim/
+Disallow: /muzik/
 
 Sitemap: https://easypanel.tr/sitemap.xml
 # LLM & GEO index: https://easypanel.tr/llms.txt

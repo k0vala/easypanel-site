@@ -1,0 +1,783 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Müzik Botu Paneli — EasyPanel</title>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com https://*.ytimg.com https://*.googleusercontent.com; connect-src https://kmqnpuzssotlywzsjsif.supabase.co https://2-58-153-102.sslip.io; object-src 'none'; base-uri 'self'; form-action 'self';">
+<script>if(window.top!==window.self){try{window.top.location=window.location.href;}catch(e){document.documentElement.textContent="";}}</script>
+<link rel="icon" href="../assets/logo.png">
+<style>
+:root{
+  --bg:#090e1a; --surface:#111827; --surface2:#172033; --surface3:#1e293b;
+  --ink:#f1f5f9; --muted:#94a3b8; --line:#1f2c42; --line2:#2d3d59;
+  --brand:#3b82f6; --brand2:#2563eb; --ok:#22c55e; --warn:#f59e0b; --danger:#ef4444;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 "Segoe UI",Inter,system-ui,sans-serif;min-height:100vh}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+.topbar{
+  position:sticky;top:0;z-index:30;background:rgba(11,17,32,.92);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);padding:12px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:space-between;
+}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;letter-spacing:-.01em;text-decoration:none;color:var(--ink)}
+.brand img{width:32px;height:32px;border-radius:8px}
+.pills{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;font-size:12.5px;font-weight:600;background:var(--surface2);border:1px solid var(--line2);color:var(--muted)}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:var(--danger)}
+.pill.ok{color:#bbf7d0;border-color:rgba(34,197,94,.35);background:rgba(34,197,94,.12)}
+.pill.ok .dot{background:var(--ok);box-shadow:0 0 8px var(--ok)}
+.pill.warn{color:#fde68a;border-color:rgba(245,158,11,.35);background:rgba(245,158,11,.12)}
+.pill.warn .dot{background:var(--warn)}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;
+  padding:8px 13px;border-radius:10px;border:1px solid var(--line2);background:var(--surface2);
+  color:var(--ink);font-weight:600;font-size:13px;transition:.15s;
+}
+.btn:hover{border-color:var(--brand);background:var(--surface3)}
+.btn.primary{background:linear-gradient(135deg,var(--brand),var(--brand2));border-color:transparent;color:#fff}
+.btn.primary:hover{filter:brightness(1.1)}
+.btn.danger{border-color:rgba(239,68,68,.4);color:#fca5a5;background:rgba(239,68,68,.1)}
+.btn.danger:hover{background:rgba(239,68,68,.22)}
+.btn.active{background:rgba(59,130,246,.22);border-color:var(--brand);color:#93c5fd}
+.btn.sm{padding:5px 10px;font-size:12px;border-radius:8px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+
+.auth-wrap{max-width:420px;margin:70px auto;padding:0 16px}
+.auth-card{background:var(--surface);border:1px solid var(--line2);border-radius:18px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.auth-head{background:linear-gradient(135deg,#2563eb,#7c3aed);padding:22px 24px}
+.auth-head h1{margin:0;font-size:20px;color:#fff}
+.auth-head p{margin:5px 0 0;font-size:13.5px;color:rgba(255,255,255,.86)}
+.auth-body{padding:22px 24px}
+.auth-err{margin-top:10px;color:#fca5a5;font-size:13px;font-weight:600;min-height:18px}
+
+.layout{max-width:1360px;margin:0 auto;padding:18px 20px 40px;display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:18px}
+@media(max-width:980px){.layout{grid-template-columns:1fr}}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.card-head h2{margin:0;font-size:15.5px;font-weight:700}
+
+.add-bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:0}
+.input{
+  flex:1;min-width:200px;padding:10px 13px;border-radius:11px;border:1px solid var(--line2);
+  background:var(--surface2);color:var(--ink);outline:none;font-size:14px;width:100%;
+}
+.input:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(59,130,246,.2)}
+
+.np-card{
+  background:linear-gradient(145deg,#131e36,#0f172a 60%,#111c33);
+  border:1px solid var(--line2);border-radius:16px;padding:18px;margin-bottom:16px;
+}
+.np-top{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.np-thumb{width:136px;height:78px;border-radius:10px;object-fit:cover;background:var(--surface2);border:1px solid var(--line2);flex-shrink:0}
+.np-meta{flex:1;min-width:200px}
+.np-status{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--brand);margin-bottom:4px}
+.np-title{font-size:18px;font-weight:800;line-height:1.25;margin:0 0 4px}
+.np-sub{color:var(--muted);font-size:13px}
+
+.seek-wrap{margin-top:16px}
+.seek-times{display:flex;justify-content:space-between;font-family:Consolas,monospace;font-size:12.5px;color:var(--muted);margin-bottom:5px}
+input[type=range].seek{
+  width:100%;height:7px;-webkit-appearance:none;appearance:none;border-radius:999px;
+  background:var(--surface3);outline:none;cursor:pointer;
+}
+input[type=range].seek::-webkit-slider-thumb{
+  -webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:#60a5fa;
+  border:2px solid #fff;box-shadow:0 0 10px rgba(59,130,246,.7);cursor:pointer;
+}
+
+.controls{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:14px}
+.ctrl-group{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.play-main{padding:10px 18px;font-size:14px;border-radius:11px;min-width:118px}
+.vol-wrap{display:flex;align-items:center;gap:8px;min-width:155px}
+.vol-wrap input{width:95px}
+
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:14px;flex-wrap:wrap}
+.tab-btn{padding:7px 14px;border-radius:9px;border:1px solid transparent;background:transparent;color:var(--muted);font-weight:700;font-size:13.5px}
+.tab-btn.active{background:var(--surface2);border-color:var(--line2);color:var(--ink)}
+
+.track-list{display:flex;flex-direction:column;gap:8px;max-height:460px;overflow-y:auto;padding-right:4px}
+.track{display:flex;align-items:center;gap:11px;padding:9px 11px;border-radius:11px;background:var(--surface2);border:1px solid var(--line);transition:.15s}
+.track:hover{border-color:var(--line2)}
+.track img{width:58px;height:36px;border-radius:6px;object-fit:cover;background:#0b1120;flex-shrink:0}
+.track-info{flex:1;min-width:0}
+.track-title{font-weight:600;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.track-sub{font-size:12px;color:var(--muted)}
+.track-acts{display:flex;gap:5px;flex-shrink:0}
+
+.pl-grid{display:grid;grid-template-columns:220px minmax(0,1fr);gap:14px}
+@media(max-width:680px){.pl-grid{grid-template-columns:1fr}}
+.pl-sidebar{display:flex;flex-direction:column;gap:7px}
+.pl-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:var(--surface2);text-align:left;font-weight:600;font-size:13px}
+.pl-item.active{border-color:var(--brand);background:rgba(59,130,246,.14);color:#bfdbfe}
+
+.room-list{display:flex;flex-direction:column;gap:5px;max-height:360px;overflow-y:auto;margin-top:8px}
+.room-btn{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:8px 10px;border-radius:9px;border:1px solid var(--line);background:var(--surface2);text-align:left;font-size:13px;transition:.15s}
+.room-btn:hover{border-color:var(--brand)}
+.room-btn.here{border-color:var(--ok);background:rgba(34,197,94,.12);color:#bbf7d0;font-weight:700}
+
+.cmd-list{display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:var(--muted)}
+.cmd-list code{color:#93c5fd;background:var(--surface2);padding:2px 6px;border-radius:5px;border:1px solid var(--line);font-family:Consolas,monospace}
+.logs{font-family:Consolas,monospace;font-size:12px;display:flex;flex-direction:column;gap:4px;max-height:220px;overflow-y:auto}
+.log-ok{color:#86efac}.log-warn{color:#fde68a}.log-error{color:#fca5a5}.log-info{color:#cbd5e1}
+
+.modal-bg{position:fixed;inset:0;background:rgba(2,6,23,.76);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:80;padding:16px}
+.modal-bg.open{display:flex}
+.modal{background:var(--surface);border:1px solid var(--line2);border-radius:16px;width:100%;max-width:520px;padding:20px;max-height:90vh;overflow-y:auto}
+.field{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+.field label{font-size:12.5px;font-weight:600;color:var(--muted)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.toast{position:fixed;right:18px;bottom:18px;background:#1e293b;color:#fff;border:1px solid var(--brand);padding:10px 15px;border-radius:10px;font-weight:600;font-size:13px;opacity:0;transform:translateY(10px);transition:.2s;pointer-events:none;z-index:100}
+.toast.show{opacity:1;transform:translateY(0)}
+.empty{text-align:center;padding:26px 12px;color:var(--muted);font-size:13.5px}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="../">
+    <img src="../assets/logo.png" alt="EasyPanel">
+    <div>
+      <div>EasyPanel · 7/24 Müzik Botu</div>
+      <div style="font-size:11.5px;font-weight:500;color:var(--muted)">Özel Yönetici Paneli (HTTPS Korumalı)</div>
+    </div>
+  </a>
+  <div class="pills">
+    <span class="pill hidden" id="botPill"><span class="dot"></span><span id="botPillTxt">Bağlanıyor...</span></span>
+    <span class="pill hidden" id="sqPill"><span class="dot"></span><span id="sqPillTxt">Sohbet Botu</span></span>
+    <button class="btn sm hidden" id="btnReconn" onclick="botApi('/api/bot/reconnect')">🔄 Yeniden Bağlan</button>
+    <button class="btn sm hidden" id="btnSett" onclick="openSettings()">⚙️ Ayarlar</button>
+    <a class="btn sm" href="../hesap/">Hesabım</a>
+    <a class="btn sm" href="../yonetim/">Yönetim</a>
+    <button class="btn sm danger hidden" id="btnLogout" onclick="doLogout()">Çıkış</button>
+  </div>
+</header>
+
+<!-- Login View -->
+<div id="vLogin" class="auth-wrap hidden">
+  <div class="auth-card">
+    <div class="auth-head">
+      <h1>🔒 Müzik Botu Girişi</h1>
+      <p>Bu panel yalnızca yetkili EasyPanel yönetici hesabıyla açılır.</p>
+    </div>
+    <div class="auth-body">
+      <div class="field"><label>EasyPanel E-posta</label><input id="lEmail" class="input" type="email" autocomplete="username"></div>
+      <div class="field"><label>Şifre</label><input id="lPass" class="input" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter') doLogin()"></div>
+      <button class="btn primary" style="width:100%;padding:11px" id="lBtn" onclick="doLogin()">Giriş Yap</button>
+      <div class="auth-err" id="lErr"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Forbidden View -->
+<div id="vForbidden" class="auth-wrap hidden">
+  <div class="auth-card">
+    <div class="auth-head" style="background:linear-gradient(135deg,#dc2626,#991b1b)">
+      <h1>🚫 Yetkisiz Erişim</h1>
+      <p>Bu müzik botu kontrol paneli yalnızca sunucu sahibinin EasyPanel hesabına özeldir.</p>
+    </div>
+    <div class="auth-body">
+      <p style="margin:0 0 16px;color:var(--muted)" id="forbEmail"></p>
+      <div style="display:flex;gap:8px">
+        <a class="btn primary" style="flex:1" href="../hesap/">Hesabıma Dön</a>
+        <button class="btn danger" onclick="doLogout()">Farklı Hesapla Gir</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Main Bot Control Panel -->
+<main id="vPanel" class="layout hidden">
+  <div>
+    <div class="card" style="margin-bottom:16px">
+      <div class="add-bar">
+        <input id="ytInput" class="input" placeholder="YouTube video / playlist linki yapıştır veya şarkı adı yaz..." onkeydown="if(event.key==='Enter') playInput(false)">
+        <button class="btn primary" id="btnPlayNow" onclick="playInput(true)">▶ Hemen Çal</button>
+        <button class="btn" id="btnEnqueue" onclick="playInput(false)">＋ Sıraya Ekle</button>
+      </div>
+      <div id="loadingBanner" style="display:none;margin-top:10px;font-size:13px;color:#93c5fd;font-weight:600">⏳ YouTube'dan hazırlanıyor...</div>
+    </div>
+
+    <section class="np-card">
+      <div class="np-top">
+        <img id="npThumb" class="np-thumb" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='136' height='78'%3E%3Crect fill='%23172033' width='136' height='78'/%3E%3Ctext x='50%25' y='54%25' fill='%2364748b' font-size='26' text-anchor='middle'%3E🎵%3C/text%3E%3C/svg%3E" alt="">
+        <div class="np-meta">
+          <div class="np-status" id="npStatus">HAZIR — ŞARKI BEKLENİYOR</div>
+          <h1 class="np-title" id="npTitle">Şu an çalan şarkı yok</h1>
+          <div class="np-sub" id="npSub">YouTube linki yapıştır veya TS3 sohbetine link atarak anında çal.</div>
+        </div>
+      </div>
+
+      <div class="seek-wrap">
+        <div class="seek-times"><span id="timePos">0:00</span><span id="timeDur">0:00</span></div>
+        <input type="range" id="seekBar" class="seek" min="0" max="100" value="0" oninput="onSeekInput(this.value)" onchange="onSeekCommit(this.value)">
+      </div>
+
+      <div class="controls">
+        <div class="ctrl-group">
+          <button class="btn" onclick="botApi('/api/prev')" title="Önceki">⏮</button>
+          <button class="btn" onclick="seekDelta(-30)">-30s</button>
+          <button class="btn" onclick="seekDelta(-10)">-10s</button>
+          <button class="btn primary play-main" id="btnPause" onclick="botApi('/api/pause')">⏸ Duraklat</button>
+          <button class="btn" onclick="seekDelta(10)">+10s</button>
+          <button class="btn" onclick="seekDelta(30)">+30s</button>
+          <button class="btn" onclick="botApi('/api/next')">⏭ Atla</button>
+          <button class="btn danger" onclick="botApi('/api/stop')">⏹</button>
+        </div>
+        <div class="ctrl-group">
+          <button class="btn sm" id="btnRepeat" onclick="cycleRepeat()">🔁 Kapalı</button>
+          <button class="btn sm" id="btnShuffle" onclick="toggleShuffle()">🔀 Karıştır</button>
+          <div class="vol-wrap">
+            <span>🔊</span>
+            <input type="range" id="volBar" class="seek" min="0" max="100" value="50" oninput="document.getElementById('volVal').textContent=this.value+'%'" onchange="botApi('/api/volume',{volume:+this.value})">
+            <span id="volVal" style="font-size:12px;color:var(--muted);width:34px">50%</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Panel-Only AI TTS -->
+    <section class="card" style="margin-bottom:16px;border-color:rgba(124,58,237,.38);background:linear-gradient(155deg,#131830,#111827 65%)">
+      <div class="card-head" style="margin-bottom:10px">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <h2>🎙️ AI Seslendirme</h2>
+          <span class="pill" style="font-size:11px;padding:3px 9px;color:#c4b5fd;border-color:rgba(139,92,246,.4);background:rgba(139,92,246,.14)">🔒 Sadece Panelden</span>
+          <span id="ttsStatusBadge" style="display:none;font-size:12px;color:#86efac;font-weight:700">🔊 Şu an odada konuşuyor...</span>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+        <select id="ttsVoice" class="input" style="flex:1.4;min-width:210px;padding:9px 12px;font-size:13px">
+          <option value="sakura_anime">🌸 Sakura — Anime Tatlı Kadın (Çok Dilli TR+EN)</option>
+          <option value="emel_tatli">👩 Emel — Tatlı Kadın (Türkçe AI)</option>
+          <option value="emel_dogal">👩 Emel — Doğal Kadın (Türkçe AI)</option>
+          <option value="ahmet_erkek">👨 Ahmet — Erkek (Türkçe AI)</option>
+          <option value="ahmet_tok">👨 Ahmet — Tok Erkek (Türkçe AI)</option>
+          <option value="es_female">🇪🇸 Sofía — İspanyolca Kadın (Akıcı AI)</option>
+          <option value="es_latino">🇲🇽 Dalia — Latin İspanyolca Kadın (Akıcı AI)</option>
+          <option value="es_male">🇪🇸 Álvaro — İspanyolca Erkek (Akıcı AI)</option>
+          <option value="en_female">🌐 Jenny — İngilizce Kadın (AI)</option>
+          <option value="en_male">🌐 Guy — İngilizce Erkek (AI)</option>
+        </select>
+        <select id="ttsRate" class="input" style="flex:.6;min-width:120px;padding:9px 12px;font-size:13px">
+          <option value="-15%">🐢 Yavaş</option>
+          <option value="+0%" selected>⚡ Normal Hız</option>
+          <option value="+15%">🚀 Hızlı</option>
+        </select>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:stretch">
+        <textarea id="ttsText" class="input" rows="2" style="resize:vertical;min-height:54px" placeholder="Botun odada seslendirmesini istediğin cümleyi yaz... (Ctrl+Enter ile hemen okut)" onkeydown="if(event.ctrlKey && event.key==='Enter') speakTts()"></textarea>
+        <div style="display:flex;flex-direction:column;gap:6px;min-width:155px">
+          <button class="btn primary" id="btnSpeak" style="flex:1;background:linear-gradient(135deg,#7c3aed,#2563eb)" onclick="speakTts()">🗣️ Odada Seslendir</button>
+          <button class="btn sm" onclick="saveTtsPreset()">💾 Hızlı Anons Kaydet</button>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px">
+        <label style="display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:var(--muted);cursor:pointer">
+          <input type="checkbox" id="ttsResume" checked style="width:15px;height:15px">
+          Konuşma bitince çalan şarkıya kaldığı yerden devam et
+        </label>
+        <div id="ttsPresetBar" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="queue" onclick="switchTab('queue')">📋 Çalma Sırası (<span id="qCount">0</span>)</button>
+        <button class="tab-btn" data-tab="playlists" onclick="switchTab('playlists')">📂 Çalma Listelerim (<span id="plCount">0</span>)</button>
+        <button class="tab-btn" data-tab="history" onclick="switchTab('history')">🕒 Geçmiş &amp; Kayıtlar</button>
+      </div>
+
+      <div id="tab-queue">
+        <div class="card-head">
+          <h2>Sıradaki Şarkılar</h2>
+          <div style="display:flex;gap:7px">
+            <button class="btn sm" onclick="saveQueuePrompt()">💾 Sırayı Listeye Kaydet</button>
+            <button class="btn sm danger" onclick="botApi('/api/queue/clear')">🧹 Sırayı Temizle</button>
+          </div>
+        </div>
+        <div class="track-list" id="queueList"></div>
+      </div>
+
+      <div id="tab-playlists" style="display:none">
+        <div class="pl-grid">
+          <div class="pl-sidebar">
+            <div style="display:flex;gap:6px;margin-bottom:4px">
+              <input id="newPlName" class="input" style="min-width:0;padding:7px 10px;font-size:13px" placeholder="Yeni liste adı..." onkeydown="if(event.key==='Enter') createPlaylist()">
+              <button class="btn primary sm" onclick="createPlaylist()">＋</button>
+            </div>
+            <div id="plSidebarList" style="display:flex;flex-direction:column;gap:6px"></div>
+          </div>
+          <div>
+            <div class="card-head">
+              <h2 id="plTitle">Liste Seç</h2>
+              <div style="display:flex;gap:6px;flex-wrap:wrap" id="plHeaderActs"></div>
+            </div>
+            <div style="display:flex;gap:8px;margin-bottom:12px">
+              <input id="plTrackInput" class="input" style="padding:8px 12px;font-size:13px" placeholder="Bu listeye YouTube video veya playlist linki ekle..." onkeydown="if(event.key==='Enter') addTrackToSelectedPl()">
+              <button class="btn primary sm" onclick="addTrackToSelectedPl()">＋ Listeye Ekle</button>
+            </div>
+            <div class="track-list" id="plTrackList"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-history" style="display:none">
+        <div class="card-head"><h2>Son Çalınanlar</h2></div>
+        <div class="track-list" id="historyList" style="max-height:220px;margin-bottom:16px"></div>
+        <div class="card-head"><h2>Canlı Bot Kayıtları</h2></div>
+        <div class="logs" id="logList"></div>
+      </div>
+    </section>
+  </div>
+
+  <aside style="display:flex;flex-direction:column;gap:16px">
+    <div class="card">
+      <div class="card-head" style="margin-bottom:8px"><h2>🏠 TS3 Odaları (Botu Taşı)</h2></div>
+      <input id="roomSearch" class="input" style="padding:7px 10px;font-size:13px" placeholder="Oda ara..." oninput="renderRooms()">
+      <div class="room-list" id="roomList"></div>
+      <div style="display:flex;gap:6px;margin-top:10px">
+        <input id="manualCid" class="input" style="min-width:0;padding:6px 10px;font-size:12.5px" placeholder="Manuel Oda ID...">
+        <button class="btn sm" onclick="moveManualCid()">Taşı</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head" style="margin-bottom:8px"><h2>💬 TS3 Sohbet Komutları</h2></div>
+      <div class="cmd-list">
+        <div><b>Direkt YouTube linki at</b> → otomatik çalar / sıraya ekler</div>
+        <div><code>!yardim</code> veya <code>.yardım</code> — Komut rehberini yazar</div>
+        <div><code>!cal &lt;link veya ad&gt;</code> — Çal / sıraya ekle</div>
+        <div><code>!hemen &lt;link&gt;</code> — Sırayı beklemeden çal</div>
+        <div><code>!dur</code> / <code>!devam</code> — Duraklat / devam</div>
+        <div><code>!ileri 30</code> / <code>!geri 15</code> — İleri / geri sar</div>
+        <div><code>!sar 1:30</code> — İstenen dakikaya sar</div>
+        <div><code>!atla</code> / <code>!onceki</code> — Sonraki / önceki</div>
+        <div><code>!ses 60</code> — Ses seviyesi (%0–100)</div>
+        <div><code>!sira</code> / <code>!temizle</code> — Sırayı gör / temizle</div>
+        <div><code>!listeler</code> / <code>!liste cal &lt;ad&gt;</code> — Liste çal</div>
+        <div><code>!gel</code> — Botu bulunduğun odaya çağır</div>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<!-- Settings Modal -->
+<div class="modal-bg" id="settingsModal" onclick="if(event.target===this) closeSettings()">
+  <div class="modal">
+    <div class="card-head">
+      <h2>⚙️ Bot &amp; Sunucu Ayarları</h2>
+      <button class="btn sm" onclick="closeSettings()">✕</button>
+    </div>
+    <div class="row2">
+      <div class="field"><label>TS3 Sunucu Adresi</label><input id="cfgServer" class="input"></div>
+      <div class="field"><label>Bot Takma Adı</label><input id="cfgBotName" class="input"></div>
+    </div>
+    <div class="field"><label>Başlangıç Kanalı (ör. /13 veya boş)</label><input id="cfgChannel" class="input"></div>
+    <div class="field" style="flex-direction:row;align-items:center;gap:8px">
+      <input type="checkbox" id="cfgAutoYt" style="width:16px;height:16px">
+      <label for="cfgAutoYt" style="margin:0;color:var(--ink)">TS3 sohbetine atılan YouTube linklerini komutsız otomatik çal</label>
+    </div>
+    <hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
+    <div class="row2">
+      <div class="field"><label>Query Host</label><input id="cfgSqHost" class="input"></div>
+      <div class="field"><label>Query Port</label><input id="cfgSqPort" class="input" type="number"></div>
+    </div>
+    <div class="row2">
+      <div class="field"><label>Query Kullanıcı Adı</label><input id="cfgSqUser" class="input"></div>
+      <div class="field"><label>Query Şifresi (değiştirmek için yaz)</label><input id="cfgSqPass" class="input" type="password" placeholder="Mevcut şifre korunur"></div>
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px">
+      <button class="btn" onclick="closeSettings()">Vazgeç</button>
+      <button class="btn primary" onclick="saveSettings()">💾 Kaydet &amp; Uygula</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+const SB = "https://kmqnpuzssotlywzsjsif.supabase.co";
+const SB_KEY = "sb_publishable_EjtHW7oEzlKbCmHWnmUjOw_iyiPqiZ6";
+const BOT_API = "https://2-58-153-102.sslip.io";
+const OWNER_EMAIL = "burakalp61@gmail.com";
+
+const ss = {
+  get(k){ try{ return sessionStorage.getItem(k); }catch{ return null; } },
+  set(k,v){ try{ sessionStorage.setItem(k,v); }catch{} },
+  del(k){ try{ sessionStorage.removeItem(k); }catch{} }
+};
+
+let session = null;
+let S = null;
+let selectedPlId = null;
+let seeking = false;
+let pollTimer = null;
+
+function fmt(s){ s = Math.max(0, Math.floor(Number(s)||0)); return Math.floor(s/60) + ":" + String(s%60).padStart(2,"0"); }
+function esc(s){ return String(s||"").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+let toastTimer;
+function toast(msg){ const el=document.getElementById("toast"); el.textContent=msg; el.classList.add("show"); clearTimeout(toastTimer); toastTimer=setTimeout(()=>el.classList.remove("show"),2800); }
+
+function showView(v){
+  for(const id of ["vLogin","vForbidden","vPanel"]) document.getElementById(id).classList.toggle("hidden", id !== v);
+  const on = v === "vPanel";
+  for(const id of ["botPill","sqPill","btnReconn","btnSett"]) document.getElementById(id).classList.toggle("hidden", !on);
+  document.getElementById("btnLogout").classList.toggle("hidden", v === "vLogin");
+}
+
+async function sbReq(method, path, body, useAuth){
+  const headers = { apikey: SB_KEY, "Content-Type": "application/json" };
+  if(useAuth && session && session.access) headers.Authorization = "Bearer " + session.access;
+  const res = await fetch(SB + path, { method, headers, body: body ? JSON.stringify(body) : undefined, referrerPolicy: "no-referrer" });
+  const data = await res.json().catch(() => ({}));
+  if(!res.ok) throw new Error(data.error_description || data.msg || data.message || ("HTTP " + res.status));
+  return data;
+}
+
+async function refreshToken(){
+  if(!session || !session.refresh) return false;
+  try{
+    const d = await sbReq("POST", "/auth/v1/token?grant_type=refresh_token", { refresh_token: session.refresh }, false);
+    session = { access: d.access_token, refresh: d.refresh_token, uid: d.user ? d.user.id : session.uid, email: d.user ? d.user.email : session.email };
+    ss.set("ep_s", JSON.stringify(session));
+    return true;
+  }catch{ return false; }
+}
+
+async function doLogin(){
+  const email = document.getElementById("lEmail").value.trim();
+  const password = document.getElementById("lPass").value;
+  const errEl = document.getElementById("lErr");
+  const btn = document.getElementById("lBtn");
+  errEl.textContent = "";
+  if(!email || !password){ errEl.textContent = "E-posta ve şifre gerekli."; return; }
+  btn.disabled = true; btn.textContent = "Giriş yapılıyor...";
+  try{
+    const d = await sbReq("POST", "/auth/v1/token?grant_type=password", { email, password }, false);
+    session = { access: d.access_token, refresh: d.refresh_token, uid: d.user && d.user.id, email: d.user && d.user.email };
+    ss.set("ep_s", JSON.stringify(session));
+    await enterPanel();
+  }catch(e){
+    errEl.textContent = /invalid login/i.test(e.message) ? "E-posta veya şifre hatalı." : e.message;
+  }finally{
+    btn.disabled = false; btn.textContent = "Giriş Yap";
+  }
+}
+
+function doLogout(){
+  clearInterval(pollTimer); pollTimer = null;
+  session = null; S = null;
+  ss.del("ep_s");
+  showView("vLogin");
+}
+
+async function botApi(path, body, method, retried){
+  if(!session || !session.access){ showView("vLogin"); return null; }
+  try{
+    const res = await fetch(BOT_API + path, {
+      method: method || (body !== undefined ? "POST" : (path === "/api/state" ? "GET" : "POST")),
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + session.access
+      },
+      body: body !== undefined ? JSON.stringify(body) : undefined,
+      referrerPolicy: "no-referrer"
+    });
+    if(res.status === 401 && !retried){
+      const ok = await refreshToken();
+      if(ok) return botApi(path, body, method, true);
+      doLogout();
+      return null;
+    }
+    if(res.status === 403){
+      clearInterval(pollTimer);
+      document.getElementById("forbEmail").textContent = "Giriş yapılan hesap: " + (session.email || "bilinmiyor");
+      showView("vForbidden");
+      return null;
+    }
+    const data = await res.json().catch(() => ({}));
+    if(!res.ok){ toast("❌ " + (data.error || "İşlem başarısız")); return null; }
+    if(path !== "/api/state") await fetchState();
+    return data;
+  }catch(e){
+    if(path !== "/api/state") toast("❌ Bot sunucusuna bağlanılamadı");
+    return null;
+  }
+}
+
+async function enterPanel(){
+  try{
+    let u;
+    try{ u = await sbReq("GET", "/auth/v1/user", null, true); }
+    catch{
+      if(await refreshToken()) u = await sbReq("GET", "/auth/v1/user", null, true);
+      else { showView("vLogin"); return; }
+    }
+    session.email = u.email;
+    session.uid = u.id;
+    ss.set("ep_s", JSON.stringify(session));
+    if(String(u.email || "").toLowerCase() !== OWNER_EMAIL){
+      document.getElementById("forbEmail").textContent = "Giriş yapılan hesap: " + u.email;
+      showView("vForbidden");
+      return;
+    }
+    showView("vPanel");
+    await fetchState();
+    clearInterval(pollTimer);
+    pollTimer = setInterval(fetchState, 1500);
+  }catch{
+    showView("vLogin");
+  }
+}
+
+async function fetchState(){
+  const d = await botApi("/api/state", undefined, "GET");
+  if(d){ S = d; render(); }
+}
+
+async function playInput(playNow){
+  const inp = document.getElementById("ytInput");
+  const q = inp.value.trim();
+  if(!q) return toast("YouTube linki veya şarkı adı gir");
+  document.getElementById("loadingBanner").style.display = "block";
+  document.getElementById("btnPlayNow").disabled = true;
+  document.getElementById("btnEnqueue").disabled = true;
+  try{
+    const r = await botApi("/api/play", { query: q, playNow });
+    if(r && r.ok){ inp.value = ""; toast(r.started ? "🎵 Çalınıyor: " + r.started.title : "➕ Sıraya eklendi (" + r.addedCount + ")"); }
+  }finally{
+    document.getElementById("loadingBanner").style.display = "none";
+    document.getElementById("btnPlayNow").disabled = false;
+    document.getElementById("btnEnqueue").disabled = false;
+  }
+}
+
+function onSeekInput(v){ seeking = true; document.getElementById("timePos").textContent = fmt(v); }
+async function onSeekCommit(v){ seeking = false; await botApi("/api/seek", { seconds: +v }); }
+async function seekDelta(d){ await botApi("/api/seek", { delta: d }); }
+function cycleRepeat(){ if(!S) return; botApi("/api/mode", { repeat: S.repeat === "off" ? "all" : (S.repeat === "all" ? "one" : "off") }); }
+function toggleShuffle(){ if(!S) return; botApi("/api/mode", { shuffle: !S.shuffle }); }
+function switchTab(t){
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === t));
+  ["queue","playlists","history"].forEach(k => document.getElementById("tab-"+k).style.display = k === t ? "" : "none");
+}
+
+async function speakTts(override){
+  const text = (override ? override.text : document.getElementById("ttsText").value).trim();
+  const voiceId = override ? (override.voiceId || document.getElementById("ttsVoice").value) : document.getElementById("ttsVoice").value;
+  const rate = document.getElementById("ttsRate").value;
+  const resumeMusic = document.getElementById("ttsResume").checked;
+  if(!text) return toast("Seslendirilecek metni yaz");
+  const btn = document.getElementById("btnSpeak");
+  btn.disabled = true; btn.textContent = "⏳ Hazırlanıyor...";
+  try{
+    const r = await botApi("/api/tts", { text, voiceId, rate, resumeMusic });
+    if(r && r.ok) toast("🗣️ Seslendiriliyor (" + r.voice + ")");
+  }finally{
+    btn.disabled = false; btn.textContent = "🗣️ Odada Seslendir";
+  }
+}
+
+async function saveTtsPreset(){
+  const text = document.getElementById("ttsText").value.trim();
+  if(!text) return toast("Önce metin kutusuna anons yaz");
+  const title = prompt("Hızlı anons başlığı:", text.slice(0, 22));
+  if(!title) return;
+  const r = await botApi("/api/tts/presets", { title, text, voiceId: document.getElementById("ttsVoice").value });
+  if(r && r.ok) toast("💾 Hızlı anons kaydedildi");
+}
+
+async function createPlaylist(){
+  const inp = document.getElementById("newPlName");
+  const name = inp.value.trim();
+  if(!name) return;
+  const r = await botApi("/api/playlists", { name });
+  if(r && r.playlist){ inp.value = ""; selectedPlId = r.playlist.id; toast("📂 Liste oluşturuldu: " + name); }
+}
+
+async function addTrackToSelectedPl(){
+  if(!selectedPlId) return toast("Önce bir liste seç");
+  const inp = document.getElementById("plTrackInput");
+  const q = inp.value.trim();
+  if(!q) return;
+  toast("⏳ YouTube'dan listeye ekleniyor...");
+  const r = await botApi("/api/playlists/" + encodeURIComponent(selectedPlId) + "/add", { query: q });
+  if(r && r.ok){ inp.value = ""; toast("✅ Listeye " + r.added + " şarkı eklendi"); }
+}
+
+async function saveQueuePrompt(){
+  if(!S || (!S.nowPlaying && !S.queue.length)) return toast("Kaydedilecek şarkı yok");
+  const pl = S.playlists.find(x => x.id === selectedPlId) || S.playlists[0];
+  if(!pl) return toast("Önce bir liste oluştur");
+  const r = await botApi("/api/playlists/" + encodeURIComponent(pl.id) + "/save-queue", {});
+  if(r && r.ok) toast('💾 ' + r.added + ' şarkı "' + pl.name + '" listesine kaydedildi');
+}
+
+function moveManualCid(){ const cid = parseInt(document.getElementById("manualCid").value, 10); if(cid > 0) botApi("/api/bot/move", { cid }); }
+
+function openSettings(){
+  if(!S || !S.config) return;
+  const c = S.config;
+  document.getElementById("cfgServer").value = c.tsServer || "";
+  document.getElementById("cfgBotName").value = c.botName || "";
+  document.getElementById("cfgChannel").value = c.defaultChannel || "";
+  document.getElementById("cfgAutoYt").checked = !!c.autoPlayLinksInChat;
+  document.getElementById("cfgSqHost").value = c.sqHost || "";
+  document.getElementById("cfgSqPort").value = c.sqPort || 10011;
+  document.getElementById("cfgSqUser").value = c.sqUser || "";
+  document.getElementById("cfgSqPass").value = "";
+  document.getElementById("settingsModal").classList.add("open");
+}
+function closeSettings(){ document.getElementById("settingsModal").classList.remove("open"); }
+async function saveSettings(){
+  const payload = {
+    tsServer: document.getElementById("cfgServer").value,
+    botName: document.getElementById("cfgBotName").value,
+    defaultChannel: document.getElementById("cfgChannel").value,
+    autoPlayLinksInChat: document.getElementById("cfgAutoYt").checked,
+    sqHost: document.getElementById("cfgSqHost").value,
+    sqPort: +document.getElementById("cfgSqPort").value,
+    sqUser: document.getElementById("cfgSqUser").value
+  };
+  const sqp = document.getElementById("cfgSqPass").value;
+  if(sqp) payload.sqPassword = sqp;
+  const r = await botApi("/api/settings", payload);
+  if(r && r.ok){ closeSettings(); toast("✅ Ayarlar kaydedildi"); }
+}
+
+function renderRooms(){
+  if(!S) return;
+  const q = (document.getElementById("roomSearch").value || "").toLowerCase();
+  const list = (S.channels || []).filter(c => !q || c.name.toLowerCase().includes(q));
+  document.getElementById("roomList").innerHTML = list.length ? list.map(c => {
+    const here = c.cid === S.botChannelId;
+    return `<button class="room-btn ${here?'here':''}" onclick="botApi('/api/bot/move',{cid:${c.cid}})">
+      <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${here?'🎵 ':'# '}${esc(c.name)}</span>
+      <span style="font-size:11.5px;opacity:.75;flex-shrink:0">${here?'Burada':(c.clients>0?c.clients+' kişi':'#'+c.cid)}</span>
+    </button>`;
+  }).join("") : '<div class="empty">Oda listesi yükleniyor...</div>';
+}
+
+function renderPlaylists(){
+  if(!S) return;
+  const pls = S.playlists || [];
+  document.getElementById("plCount").textContent = pls.length;
+  if(!selectedPlId && pls.length) selectedPlId = pls[0].id;
+  if(selectedPlId && !pls.find(x => x.id === selectedPlId)) selectedPlId = pls[0] ? pls[0].id : null;
+  document.getElementById("plSidebarList").innerHTML = pls.map(p =>
+    `<button class="pl-item ${p.id===selectedPlId?'active':''}" onclick="selectedPlId='${esc(p.id)}';renderPlaylists()">
+      <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">📂 ${esc(p.name)}</span>
+      <span style="font-size:11.5px;opacity:.7">${p.tracks.length}</span>
+    </button>`
+  ).join("") || '<div class="empty">Liste yok</div>';
+  const cur = pls.find(x => x.id === selectedPlId);
+  if(!cur){ document.getElementById("plTitle").textContent="Liste Oluştur"; document.getElementById("plHeaderActs").innerHTML=""; document.getElementById("plTrackList").innerHTML=""; return; }
+  document.getElementById("plTitle").textContent = cur.name + " (" + cur.tracks.length + " şarkı)";
+  document.getElementById("plHeaderActs").innerHTML = `
+    <button class="btn primary sm" onclick="botApi('/api/playlists/${encodeURIComponent(cur.id)}/play',{append:false})">▶ Listeyi Çal</button>
+    <button class="btn sm" onclick="botApi('/api/playlists/${encodeURIComponent(cur.id)}/play',{append:true})">＋ Sıraya Ekle</button>
+    <button class="btn sm danger" onclick="if(confirm('Liste silinsin mi?')) botApi('/api/playlists/${encodeURIComponent(cur.id)}',undefined,'DELETE')">🗑 Sil</button>
+  `;
+  document.getElementById("plTrackList").innerHTML = cur.tracks.length ? cur.tracks.map((t, i) => `
+    <div class="track">
+      <img src="${esc(t.thumbnail)}" alt="">
+      <div class="track-info"><div class="track-title">${i+1}. ${esc(t.title)}</div><div class="track-sub">${esc(t.channel)} · ${fmt(t.duration)}</div></div>
+      <div class="track-acts">
+        <button class="btn sm primary" onclick="botApi('/api/play',{query:'${esc(t.url)}',playNow:true})">▶</button>
+        <button class="btn sm" onclick="botApi('/api/play',{query:'${esc(t.url)}',playNow:false})">＋</button>
+        <button class="btn sm danger" onclick="botApi('/api/playlists/${encodeURIComponent(cur.id)}/remove-track',{index:${i}})">✕</button>
+      </div>
+    </div>`).join("") : '<div class="empty">Bu liste henüz boş.</div>';
+}
+
+function renderTtsPresets(){
+  if(!S) return;
+  document.getElementById("ttsPresetBar").innerHTML = (S.ttsPresets || []).map(p => `
+    <span style="display:inline-flex;align-items:center;gap:2px">
+      <button class="btn sm" onclick='speakTts(${JSON.stringify({text:p.text,voiceId:p.voiceId}).replace(/'/g,"&#39;")})' title="${esc(p.text)}">🎙️ ${esc(p.title)}</button>
+      <button class="btn sm danger" style="padding:5px 6px" onclick="botApi('/api/tts/presets/${encodeURIComponent(p.id)}',undefined,'DELETE')">✕</button>
+    </span>`).join("");
+  document.getElementById("ttsStatusBadge").style.display = S.speaking ? "inline" : "none";
+}
+
+function render(){
+  if(!S) return;
+  const bp = document.getElementById("botPill"), bpt = document.getElementById("botPillTxt");
+  if(S.botStatus === 2){ bp.className="pill ok"; bpt.textContent = `Bağlı · ${S.botNickname} (${S.serverAddress})`; }
+  else if(S.engineRunning){ bp.className="pill warn"; bpt.textContent="Bağlanıyor..."; }
+  else { bp.className="pill"; bpt.textContent="Çevrimdışı"; }
+  const sp = document.getElementById("sqPill"), spt = document.getElementById("sqPillTxt");
+  sp.className = S.sqConnected ? "pill ok" : "pill";
+  spt.textContent = S.sqConnected ? "Sohbet Komutları Aktif" : "Sohbet Dinleyici Kapalı";
+
+  const np = S.nowPlaying;
+  if(np){
+    document.getElementById("npThumb").src = np.thumbnail;
+    document.getElementById("npStatus").textContent = S.loadingTrack ? "⏳ YÜKLENİYOR..." : (S.paused ? "⏸ DURAKLATILDI" : "🎵 ŞU AN ÇALIYOR");
+    document.getElementById("npTitle").textContent = np.title;
+    document.getElementById("npSub").textContent = `${np.channel || "YouTube"} · İsteyen: ${np.requestedBy || "Panel"}`;
+    document.getElementById("btnPause").textContent = S.paused ? "▶ Devam Et" : "⏸ Duraklat";
+  } else {
+    document.getElementById("npStatus").textContent = S.loadingTrack ? "⏳ HAZIRLANIYOR: " + S.loadingTrack : "HAZIR — ŞARKI BEKLENİYOR";
+    document.getElementById("npTitle").textContent = "Şu an çalan şarkı yok";
+    document.getElementById("npSub").textContent = "YouTube linki yapıştır veya TS3 sohbetine link atarak anında çal.";
+    document.getElementById("btnPause").textContent = "▶ Oynat";
+  }
+
+  const dur = S.duration || (np ? np.duration : 0) || 0;
+  const pos = Math.min(dur || 99999, S.position || 0);
+  const sb = document.getElementById("seekBar");
+  sb.max = Math.max(1, dur);
+  if(!seeking){ sb.value = pos; document.getElementById("timePos").textContent = fmt(pos); }
+  document.getElementById("timeDur").textContent = fmt(dur);
+
+  const vb = document.getElementById("volBar");
+  if(document.activeElement !== vb){ vb.value = S.volume; document.getElementById("volVal").textContent = S.volume + "%"; }
+  const rLabels = { off:"🔁 Kapalı", all:"🔁 Tüm Sıra", one:"🔂 Tek Şarkı" };
+  const rb = document.getElementById("btnRepeat");
+  rb.textContent = rLabels[S.repeat] || "🔁 Kapalı";
+  rb.classList.toggle("active", S.repeat !== "off");
+  document.getElementById("btnShuffle").classList.toggle("active", !!S.shuffle);
+
+  document.getElementById("qCount").textContent = S.queue.length;
+  document.getElementById("queueList").innerHTML = S.queue.length ? S.queue.map((t, i) => `
+    <div class="track">
+      <img src="${esc(t.thumbnail)}" alt="">
+      <div class="track-info"><div class="track-title">${i+1}. ${esc(t.title)}</div><div class="track-sub">${esc(t.channel)} · ${fmt(t.duration)} · ${esc(t.requestedBy||"Panel")}</div></div>
+      <div class="track-acts">
+        <button class="btn sm primary" onclick="botApi('/api/queue/play',{index:${i}})">▶</button>
+        ${i>0?`<button class="btn sm" onclick="botApi('/api/queue/move',{from:${i},to:${i-1}})">↑</button>`:""}
+        <button class="btn sm danger" onclick="botApi('/api/queue/remove',{index:${i}})">✕</button>
+      </div>
+    </div>`).join("") : '<div class="empty">Sırada bekleyen şarkı yok.</div>';
+
+  document.getElementById("historyList").innerHTML = (S.history||[]).length ? S.history.map(t => `
+    <div class="track">
+      <img src="${esc(t.thumbnail)}" alt="">
+      <div class="track-info"><div class="track-title">${esc(t.title)}</div><div class="track-sub">${esc(t.channel)} · ${fmt(t.duration)}</div></div>
+      <div class="track-acts"><button class="btn sm primary" onclick="botApi('/api/play',{query:'${esc(t.url)}',playNow:true})">▶ Tekrar Çal</button></div>
+    </div>`).join("") : '<div class="empty">Henüz geçmiş yok</div>';
+
+  document.getElementById("logList").innerHTML = (S.logs||[]).map(l => `<div class="log-${l.level||'info'}">[${esc(l.ts)}] ${esc(l.msg)}</div>`).join("");
+  renderPlaylists(); renderRooms(); renderTtsPresets();
+}
+
+// Auto-boot using existing EasyPanel session if logged in!
+(function init(){
+  const raw = ss.get("ep_s");
+  if(raw){
+    try{ session = JSON.parse(raw); if(session && session.access) return enterPanel(); }catch{}
+  }
+  showView("vLogin");
+})();
+</script>
+</body>
+</html>
