@@ -11,6 +11,21 @@ create table if not exists public.fleet_members (
   created_at timestamptz not null default now()
 );
 
+-- Türkiye cep telefonu: 05 ile başlayan, boşluksuz tam 11 rakam.
+-- NOT VALID eski kayıtları engellemez; yeni kayıtlar bu kurala uymalıdır.
+do $$
+begin
+  if not exists (
+    select 1 from pg_constraint
+    where conname = 'fleet_members_phone_tr_mobile'
+      and conrelid = 'public.fleet_members'::regclass
+  ) then
+    alter table public.fleet_members
+      add constraint fleet_members_phone_tr_mobile
+      check (phone ~ '^05[0-9]{9}$') not valid;
+  end if;
+end $$;
+
 alter table public.fleet_members enable row level security;
 
 revoke all on table public.fleet_members from anon, authenticated;
