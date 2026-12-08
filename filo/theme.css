@@ -2,6 +2,7 @@
 body{color:var(--text);font-family:Georgia,"Times New Roman",serif;background:linear-gradient(180deg,#120b07 0,#301b10 18%,#1b110b 56%,#090908 100%)}
 body:before{opacity:.34;background:repeating-linear-gradient(0deg,transparent 0 53px,#0b0705 54px,#4b2d17 57px,#1a1009 61px),repeating-linear-gradient(90deg,transparent 0 170px,#100906 171px,#523317 173px,#170e08 177px);mix-blend-mode:screen;mask-image:linear-gradient(#000,transparent 78%)}
 .top{padding:18px 22px;border:1px solid #774a1c;border-top:0;background:linear-gradient(180deg,#301b0d,#160d08 74%,#0d0805);box-shadow:0 8px 24px #0009}
+.alliance-banner{margin:22px auto 0;border:4px ridge #b88334;background:#100905;padding:4px;line-height:0;box-shadow:0 8px 24px #000b,inset 0 0 18px #000}.alliance-banner img{display:block;width:100%;height:auto;max-height:680px;object-fit:contain}.copyright{display:inline-block;margin-top:7px;color:#c8a566;font-size:11px;letter-spacing:.6px}
 .crest{border:2px ridge #d6a247;color:#f3ca68;background:radial-gradient(#4c160e,#160807 70%);box-shadow:0 0 12px #000}
 .brand b{color:#e5bd69;text-shadow:0 2px 4px #000}.brand span{color:#b99a5e}.top a.back{color:#c6ad7a}.top a.back:hover{color:#fff0bd}
 .hero{text-align:center;margin:auto}.kicker{color:#e4ba62;text-shadow:0 2px 4px #000}.hero h1{font:bold clamp(40px,7vw,70px)/.98 Georgia,"Times New Roman",serif;letter-spacing:2px;text-transform:uppercase;color:#e4d2a4;text-shadow:0 4px 7px #000,1px 1px #a36b2c}.hero h1 span{color:#d5a23e}.hero p{color:#c1ad82;text-shadow:0 2px 4px #000}
