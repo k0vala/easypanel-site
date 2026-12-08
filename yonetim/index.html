@@ -363,6 +363,7 @@
     <nav class="sb-nav" id="views">
       <button class="nav-item on" data-v="overview"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg><span>Genel Bakış</span></button>
       <button class="nav-item" data-v="users"><svg class="ic" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Kullanıcılar</span><span class="cnt" id="navUserCnt">0</span></button>
+      <button class="nav-item" data-v="fleet"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/><path d="M19 4v4m-2-2h4"/></svg><span>Filo Üyeleri</span><span class="cnt" id="fleetCnt">0</span></button>
       <button class="nav-item" data-v="support"><svg class="ic" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Destek</span><span class="cnt" id="tkCnt">0</span></button>
       <button class="nav-item" data-v="reports"><svg class="ic" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span>Hata Raporları</span><span class="cnt" id="repCnt">0</span></button>
       <button class="nav-item" data-v="logs"><svg class="ic" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>Güvenlik &amp; Loglar</span><span class="cnt" id="logCnt">0</span></button>
@@ -460,6 +461,19 @@
             </table>
             <div class="empty hidden" id="empty">Filtreye uyan kullanıcı bulunamadı.</div>
           </div>
+        </div>
+      </section>
+
+      <!-- FİLO ÜYELERİ -->
+      <section id="vFleet" class="hidden">
+        <div class="panel">
+          <div class="tools-bar">
+            <div><b>The Last Alliance [TLA]</b><div class="dim">Oyuncu kayıtları — telefon bilgileri yalnızca bu yönetim panelinde görünür.</div></div>
+            <span class="sp"></span><span class="dim" id="fleetCount">0 kayıt</span>
+            <div class="search-wrap"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="search" id="fleetSearch" placeholder="Nick, oyuncu ID veya telefon ara"></div>
+            <button class="ghost sm" id="fleetRefresh">Yenile</button>
+          </div>
+          <div class="tbl"><table style="min-width:740px"><thead><tr><th>Kayıt</th><th>Oyuncu nicki</th><th>Oyuncu ID</th><th>Telefon</th><th style="text-align:right">İşlem</th></tr></thead><tbody id="fleetRows"></tbody></table><div class="empty hidden" id="fleetEmpty">Kayıt bulunamadı.</div><div class="dim" id="fleetMsg" style="padding:12px"></div></div>
         </div>
       </section>
 
@@ -696,7 +710,7 @@ if (!IS_LOCAL) {
 
 let session = null, people = [], tks = [], reports = [], releases = [], userLogs = [];
 let filter = "all", sortBy = "newest", verFilter = "", knownIds = null, knownTk = null;
-let view = "overview", tkFilter = "open", tkOpen = null, repFilter = "new", repVer = "", logFilter = "all";
+let view = "overview", tkFilter = "open", tkOpen = null, repFilter = "new", repVer = "", logFilter = "all", fleetMembers = [];
 let selectedIds = new Set(), drawerUserId = null;
 let lastSeen = store.get("last_seen") || new Date(0).toISOString();
 let refreshSec = parseInt(store.get("ep_admin_refresh") || "30", 10);
@@ -705,7 +719,7 @@ const DAY = 864e5;
 const IDLE_MS = 20 * 60 * 1000;
 let idleTimer = null, loginFails = 0, loginLockUntil = 0;
 
-const VIEW_TITLES = { overview:"Genel Bakış", users:"Kullanıcılar", support:"Destek Talepleri", reports:"Hata Raporları", logs:"Güvenlik & Loglar", releases:"Yayınlanan Sürümler", tools:"Araçlar ve Yedek" };
+const VIEW_TITLES = { overview:"Genel Bakış", users:"Kullanıcılar", fleet:"Filo Üyeleri", support:"Destek Talepleri", reports:"Hata Raporları", logs:"Güvenlik & Loglar", releases:"Yayınlanan Sürümler", tools:"Araçlar ve Yedek" };
 const ST_MAP = { none:["none","Abonelik yok"], active:["ok","Aktif"], soon:["warn","Bitmek üzere"], ended:["bad","Bitti"], later:["info","Başlamadı"] };
 const TK_MAP = { open:["warn","Yanıt bekliyor"], answered:["ok","Yanıtlandı"], closed:["none","Kapandı"] };
 const LOG_MAP = {
@@ -895,7 +909,7 @@ function enter(){
   loadAll(false);
 }
 async function loadAll(manual){
-  await Promise.all([loadPeople(manual), loadTickets(), loadReports(), loadLogs(), loadReleases()]);
+  await Promise.all([loadPeople(manual), loadTickets(), loadReports(), loadLogs(), loadReleases(), view==="fleet"?loadFleet():Promise.resolve()]);
   const t = new Date().toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
   $("syncText").textContent = "Güncellendi " + t;
   renderOverview();
@@ -919,10 +933,11 @@ function setView(v){
   view = v; setMobileMenu(false);
   $("pageTitle").textContent = VIEW_TITLES[v] || "Yönetim";
   document.querySelectorAll("#views button").forEach(b=>b.classList.toggle("on", b.dataset.v===v));
-  for (const id of ["Overview","Users","Support","Reports","Logs","Releases","Tools"])
+  for (const id of ["Overview","Users","Fleet","Support","Reports","Logs","Releases","Tools"])
     $("v"+id).classList.toggle("hidden", id.toLowerCase() !== v);
   if (v==="overview") renderOverview();
   if (v==="users") renderUsers();
+  if (v==="fleet") loadFleet();
   if (v==="support") renderTickets();
   if (v==="reports") renderReports();
   if (v==="logs") renderLogs();
@@ -942,7 +957,7 @@ document.addEventListener("keydown", e => {
   if (/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) || document.querySelector("dialog[open]") || $("app").classList.contains("hidden")) return;
   if (e.key === "/"){ e.preventDefault(); if (view==="support") $("tkQ").focus(); else if (view==="reports") $("repQ").focus(); else if (view==="logs") $("logQ").focus(); else { setView("users"); $("q").focus(); } }
   else if (e.key === "r" || e.key === "R"){ loadAll(true); }
-  else if ("1234567".includes(e.key)){ setView(["overview","users","support","reports","logs","releases","tools"][Number(e.key)-1]); }
+  else if ("12345678".includes(e.key)){ setView(["overview","users","fleet","support","reports","logs","releases","tools"][Number(e.key)-1]); }
 });
 
 // ---------------------------------------------------------------- veri yükleme
@@ -973,6 +988,42 @@ async function loadPeople(manual){
     if (manual) toast("Veriler güncellendi");
   } catch(e){ toast(e.message); }
 }
+
+async function loadFleet(){
+  const msg=$("fleetMsg"); msg.textContent="Filo kayıtları yükleniyor…";
+  try {
+    fleetMembers = await api("GET","/rest/v1/fleet_members?select=id,nickname,game_id,phone,created_at&order=created_at.desc") || [];
+    $("fleetCnt").textContent=String(fleetMembers.length);
+    renderFleet();
+    msg.textContent="";
+  } catch(e) {
+    fleetMembers=[]; $("fleetCnt").textContent="!"; $("fleetCount").textContent="Kayıtlar alınamadı";
+    $("fleetRows").textContent=""; $("fleetEmpty").classList.remove("hidden");
+    $("fleetMsg").textContent="Filo tablosu okunamadı: "+e.message+" · Supabase SQL Editor'de supabase/filo_members.sql dosyasını çalıştır.";
+  }
+}
+function renderFleet(){
+  const q=$("fleetSearch").value.trim().toLocaleLowerCase("tr-TR");
+  const list=fleetMembers.filter(m=>[m.nickname,m.game_id,m.phone].some(v=>String(v||"").toLocaleLowerCase("tr-TR").includes(q)));
+  const body=$("fleetRows"); body.textContent="";
+  $("fleetCount").textContent=`${fleetMembers.length} kayıt`;
+  $("fleetEmpty").classList.toggle("hidden",list.length>0);
+  $("fleetEmpty").textContent=fleetMembers.length?"Aramana uygun filo kaydı yok.":"Henüz filo kaydı yok.";
+  for(const m of list){
+    const tr=el("tr");
+    tr.append(el("td","dim",fmt(m.created_at)),el("td","",m.nickname),el("td","mono",m.game_id),el("td","",m.phone));
+    const td=el("td");td.style.textAlign="right";
+    const del=el("button","danger sm","Sil");
+    del.onclick=async()=>{
+      if(!await ask("Filo kaydını sil",m.nickname+" kaydı ve telefon numarası kalıcı olarak silinecek.",null,"Sil",true))return;
+      try{await api("DELETE","/rest/v1/fleet_members?id=eq."+encodeURIComponent(m.id));fleetMembers=fleetMembers.filter(x=>x.id!==m.id);renderFleet();$("fleetMsg").textContent="Kayıt silindi.";toast("Filo kaydı silindi");}
+      catch(e){toast("Kayıt silinemedi: "+e.message);}
+    };
+    td.append(del);tr.append(td);body.append(tr);
+  }
+}
+$("fleetSearch").oninput=renderFleet;
+$("fleetRefresh").onclick=loadFleet;
 
 function fillVersionFilters(){
   const vers = [...new Set(people.map(p=>p.app_version).filter(Boolean))].sort((a,b)=>b.localeCompare(a,undefined,{numeric:true}));
