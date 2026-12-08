@@ -12,7 +12,8 @@
   </defs>
   <circle cx="64" cy="64" r="60" fill="url(#field)" stroke="url(#gold)" stroke-width="3"/>
   <circle cx="64" cy="64" r="52" fill="none" stroke="#705735" stroke-width="1.5"/>
-  <path d="m64 16 3.8 8.2 8.2 3.8-8.2 3.8L64 40l-3.8-8.2L52 28l8.2-3.8z" fill="url(#gold)"/>
-  <text x="64" y="72" text-anchor="middle" fill="#ead8ad" font-family="Georgia,serif" font-size="31" font-weight="700" letter-spacing="1">TLA</text>
-  <path d="M43 82h42M64 79v24m-11-7a11 11 0 0 0 22 0m-22 0 5-5m-5 5 6 1m16-1-5-5m5 5-6 1" fill="none" stroke="url(#gold)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="m64 19 4.5 9.5 9.5 4.5-9.5 4.5L64 47l-4.5-9.5L50 33l9.5-4.5z" fill="url(#gold)"/>
+  <path d="M29 56h70" stroke="#80633c" stroke-width="1.5"/>
+  <text x="64" y="82" text-anchor="middle" fill="#ead8ad" font-family="Georgia,serif" font-size="39" font-weight="700" letter-spacing="1">TLA</text>
+  <path d="M38 94h52" stroke="#80633c" stroke-width="1.5"/>
 </svg>
