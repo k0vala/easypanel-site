@@ -468,12 +468,12 @@
       <section id="vFleet" class="hidden">
         <div class="panel">
           <div class="tools-bar">
-            <div><b>The Last Alliance [TLA]</b><div class="dim">Oyuncu kayıtları — telefon bilgileri yalnızca bu yönetim panelinde görünür.</div></div>
+            <div><b>The Last Alliance [TLA]</b><div class="dim">Oyuncu kayıtları — ikinci gemi adı ve telefon yalnızca bu yönetim panelinde görünür.</div></div>
             <span class="sp"></span><span class="dim" id="fleetCount">0 kayıt</span>
-            <div class="search-wrap"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="search" id="fleetSearch" placeholder="Nick, oyuncu ID veya telefon ara"></div>
+            <div class="search-wrap"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="search" id="fleetSearch" placeholder="Nick, oyuncu ID, gemi adı veya telefon ara"></div>
             <button class="ghost sm" id="fleetRefresh">Yenile</button>
           </div>
-          <div class="tbl"><table style="min-width:740px"><thead><tr><th>Kayıt</th><th>Oyuncu nicki</th><th>Oyuncu ID</th><th>Telefon</th><th style="text-align:right">İşlem</th></tr></thead><tbody id="fleetRows"></tbody></table><div class="empty hidden" id="fleetEmpty">Kayıt bulunamadı.</div><div class="dim" id="fleetMsg" style="padding:12px"></div></div>
+          <div class="tbl"><table style="min-width:860px"><thead><tr><th>Kayıt</th><th>Oyuncu nicki</th><th>Oyuncu ID</th><th>İkinci gemi</th><th>Telefon</th><th style="text-align:right">İşlem</th></tr></thead><tbody id="fleetRows"></tbody></table><div class="empty hidden" id="fleetEmpty">Kayıt bulunamadı.</div><div class="dim" id="fleetMsg" style="padding:12px"></div></div>
         </div>
       </section>
 
@@ -992,7 +992,7 @@ async function loadPeople(manual){
 async function loadFleet(){
   const msg=$("fleetMsg"); msg.textContent="Filo kayıtları yükleniyor…";
   try {
-    fleetMembers = await api("GET","/rest/v1/fleet_members?select=id,nickname,game_id,phone,created_at&order=created_at.desc") || [];
+    fleetMembers = await api("GET","/rest/v1/fleet_members?select=id,nickname,game_id,second_ship,phone,created_at&order=created_at.desc") || [];
     $("fleetCnt").textContent=String(fleetMembers.length);
     renderFleet();
     msg.textContent="";
@@ -1004,14 +1004,14 @@ async function loadFleet(){
 }
 function renderFleet(){
   const q=$("fleetSearch").value.trim().toLocaleLowerCase("tr-TR");
-  const list=fleetMembers.filter(m=>[m.nickname,m.game_id,m.phone].some(v=>String(v||"").toLocaleLowerCase("tr-TR").includes(q)));
+  const list=fleetMembers.filter(m=>[m.nickname,m.game_id,m.second_ship,m.phone].some(v=>String(v||"").toLocaleLowerCase("tr-TR").includes(q)));
   const body=$("fleetRows"); body.textContent="";
   $("fleetCount").textContent=`${fleetMembers.length} kayıt`;
   $("fleetEmpty").classList.toggle("hidden",list.length>0);
   $("fleetEmpty").textContent=fleetMembers.length?"Aramana uygun filo kaydı yok.":"Henüz filo kaydı yok.";
   for(const m of list){
     const tr=el("tr");
-    tr.append(el("td","dim",fmt(m.created_at)),el("td","",m.nickname),el("td","mono",m.game_id),el("td","",m.phone));
+    tr.append(el("td","dim",fmt(m.created_at)),el("td","",m.nickname),el("td","mono",m.game_id),el("td","",m.second_ship||"—"),el("td","",m.phone));
     const td=el("td");td.style.textAlign="right";
     const del=el("button","danger sm","Sil");
     del.onclick=async()=>{
