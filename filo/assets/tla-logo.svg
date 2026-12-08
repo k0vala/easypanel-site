@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">The Last Alliance — TLA</title>
+  <defs>
+    <radialGradient id="field" cx="38%" cy="28%" r="78%">
+      <stop offset="0" stop-color="#49301f"/>
+      <stop offset="1" stop-color="#17100c"/>
+    </radialGradient>
+    <linearGradient id="gold" x2="0" y2="1">
+      <stop stop-color="#f0d78e"/>
+      <stop offset="1" stop-color="#a78345"/>
+    </linearGradient>
+  </defs>
+  <circle cx="64" cy="64" r="60" fill="url(#field)" stroke="url(#gold)" stroke-width="3"/>
+  <circle cx="64" cy="64" r="52" fill="none" stroke="#705735" stroke-width="1.5"/>
+  <path d="m64 16 3.8 8.2 8.2 3.8-8.2 3.8L64 40l-3.8-8.2L52 28l8.2-3.8z" fill="url(#gold)"/>
+  <text x="64" y="72" text-anchor="middle" fill="#ead8ad" font-family="Georgia,serif" font-size="31" font-weight="700" letter-spacing="1">TLA</text>
+  <path d="M43 82h42M64 79v24m-11-7a11 11 0 0 0 22 0m-22 0 5-5m-5 5 6 1m16-1-5-5m5 5-6 1" fill="none" stroke="url(#gold)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
