@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme.css?v=2026-seabattles-v8">
+<link rel="stylesheet" href="theme.css?v=2026-seabattles-v9">
 </head>
 <body>
 
@@ -32,6 +32,10 @@
     <div class="nav-actions">
       <button type="button" class="nav-jump active" data-jump="register">Üye Kaydı</button>
       <button type="button" class="nav-jump" data-jump="members">Filo Üyelerimiz</button>
+      <button type="button" class="music-toggle" id="musicToggle" aria-pressed="true" title="Viking müziğini aç/kapat">
+        <span id="musicIcon" aria-hidden="true">🔊</span>
+        <span id="musicLabel">Müzik</span>
+      </button>
       <span class="fleet-live-pill" aria-live="polite">
         <span class="live-dot" aria-hidden="true"></span>
         <span id="navMemberBadge">TLA [1-C] Aktif</span>
@@ -308,6 +312,8 @@
   </div>
 </dialog>
 
+<audio id="vikingAudio" src="assets/viking-theme.mp3?v=1" loop preload="auto"></audio>
+
 <script>
 "use strict";
 const SB = "https://kmqnpuzssotlywzsjsif.supabase.co",
@@ -325,6 +331,69 @@ if (battleVideo) {
   const tryPlay = () => { battleVideo.play().catch(() => {}); };
   if (battleVideo.readyState >= 2) tryPlay();
   else battleVideo.addEventListener("canplay", tryPlay, { once: true });
+}
+
+// Kısık sesli Viking arka plan müziği (girişte otomatik veya ilk tıklamada yumuşak başlar)
+const vikingAudio = $("#vikingAudio"),
+      musicToggle = $("#musicToggle"),
+      musicIcon = $("#musicIcon"),
+      musicLabel = $("#musicLabel");
+const TARGET_VOL = 0.14;
+let userMutedMusic = false;
+
+function syncMusicUi() {
+  const playing = vikingAudio && !vikingAudio.paused && !vikingAudio.muted;
+  musicToggle.classList.toggle("is-muted", !playing);
+  musicToggle.setAttribute("aria-pressed", String(playing));
+  musicIcon.textContent = playing ? "🔊" : "🔇";
+  musicLabel.textContent = playing ? "Müzik" : "Sessiz";
+}
+
+function fadeInAudio() {
+  if (!vikingAudio || userMutedMusic) return;
+  vikingAudio.muted = false;
+  vikingAudio.volume = 0.01;
+  const p = vikingAudio.play();
+  if (p && typeof p.then === "function") {
+    p.then(() => {
+      let v = 0.01;
+      const step = setInterval(() => {
+        if (userMutedMusic || vikingAudio.paused) { clearInterval(step); return; }
+        v = Math.min(TARGET_VOL, v + 0.015);
+        vikingAudio.volume = v;
+        if (v >= TARGET_VOL) clearInterval(step);
+      }, 90);
+      syncMusicUi();
+    }).catch(() => syncMusicUi());
+  }
+}
+
+if (vikingAudio && musicToggle) {
+  vikingAudio.volume = TARGET_VOL;
+  // Önce doğrudan çalmayı dene; tarayıcı engellerse ilk kullanıcı etkileşiminde (pop-up butonu / tık) başlat
+  fadeInAudio();
+  const unlock = () => {
+    if (!userMutedMusic && vikingAudio.paused) fadeInAudio();
+    if (!vikingAudio.paused) {
+      document.removeEventListener("pointerdown", unlock);
+      document.removeEventListener("keydown", unlock);
+    }
+  };
+  document.addEventListener("pointerdown", unlock, { passive: true });
+  document.addEventListener("keydown", unlock, { passive: true });
+
+  musicToggle.onclick = () => {
+    if (vikingAudio.paused || vikingAudio.muted) {
+      userMutedMusic = false;
+      fadeInAudio();
+    } else {
+      userMutedMusic = true;
+      vikingAudio.pause();
+      syncMusicUi();
+    }
+  };
+  vikingAudio.addEventListener("play", syncMusicUi);
+  vikingAudio.addEventListener("pause", syncMusicUi);
 }
 
 async function api(path, { method = "GET", body, prefer = null } = {}) {
