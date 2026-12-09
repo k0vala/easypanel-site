@@ -1751,6 +1751,88 @@ input {
   min-width: 140px;
 }
 
+/* First-Visit Announcement Popup */
+.notice-dialog {
+  width: min(540px, calc(100% - 1.8rem));
+}
+
+.notice-content {
+  padding: 2rem 1.85rem 1.85rem;
+}
+
+.notice-close-x {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(201, 168, 106, 0.45);
+  background: rgba(10, 6, 4, 0.72);
+  color: var(--sb-gold-bright);
+  font-size: 1rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.notice-close-x:hover {
+  background: rgba(92, 58, 42, 0.7);
+  border-color: var(--sb-gold-bright);
+}
+
+.notice-crest {
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 0.8rem;
+  filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.7));
+}
+
+.notice-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  margin-bottom: 0.55rem;
+  padding: 0.28rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(220, 38, 38, 0.18);
+  border: 1px solid rgba(248, 113, 113, 0.55);
+  color: #ff9c9c;
+  font-size: 0.71rem;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.notice-body {
+  margin: 0.95rem 0 1.35rem;
+  padding: 1.05rem 1.15rem;
+  border-radius: 11px;
+  border: 1px solid rgba(168, 129, 63, 0.4);
+  background: rgba(10, 6, 4, 0.72);
+  color: var(--sb-cream);
+  font-size: 0.92rem;
+  line-height: 1.72;
+  text-align: left;
+}
+
+.notice-body p {
+  color: var(--sb-cream);
+  font-size: 0.92rem;
+  line-height: 1.72;
+  margin-bottom: 0.75rem;
+}
+
+.notice-body p:last-child {
+  margin-bottom: 0;
+  color: var(--sb-gold-bright);
+  font-weight: 700;
+  text-align: center;
+}
+
 /* ==========================================================================
    ANIMATIONS
    ========================================================================== */

@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme.css?v=2026-seabattles-v5">
+<link rel="stylesheet" href="theme.css?v=2026-seabattles-v6">
 </head>
 <body>
 
@@ -272,6 +272,22 @@
     <span class="copyright">© 2026 <span class="doctor-name">thedoctor</span>. Tüm hakları saklıdır.</span>
   </div>
 </footer>
+
+<dialog class="success-dialog notice-dialog" id="noticeDialog" aria-labelledby="noticeTitle">
+  <div class="success-content notice-content">
+    <button class="notice-close-x" id="closeNoticeX" type="button" aria-label="Duyuruyu kapat">✕</button>
+    <img class="notice-crest" src="assets/tla-logo.svg?v=5" alt="TLA [1-C] Arması">
+    <div class="notice-kicker"><span>📢</span><span>ÖNEMLİ FİLO DUYURUSU · [ 1-C ]</span></div>
+    <h2 id="noticeTitle">Zorunlu Kayıt Bilgilendirmesi</h2>
+    <div class="notice-body">
+      <p>Filomuzda bulunan tüm üyelerimiz WhatsApp grubu temizliği ve iletişimin kolaylaştırılması amacıyla kim olursa olsun sitemiz üzerinden Nick / ID / Telefon Numarası göndermelidir.</p>
+      <p>Kayıt yapan kişiler WhatsApp grubuna alınacak, kayıt olmayan kişiler WhatsApp grubundan çıkarılacaktır.</p>
+      <p>Kaydınızı yan geminiz için de yapmanız gerekmektedir; hem ana geminizi hem yan geminizi doğru ID ve Telefon Numarası ile kaydedin.</p>
+      <p>Herkese iyi oyunlar!</p>
+    </div>
+    <button class="btn btn-full" id="closeNoticeBtn" type="button">ANLADIM, DEVAM ET →</button>
+  </div>
+</dialog>
 
 <dialog class="success-dialog" id="successDialog" aria-labelledby="successTitle">
   <div class="success-content">
@@ -619,6 +635,16 @@ $("#memberSearch").addEventListener("input", () => { memberPage = 0; renderMembe
 $("#prevPage").onclick = () => { memberPage--; renderMembers(); };
 $("#nextPage").onclick = () => { memberPage++; renderMembers(); };
 $("#closeSuccess").onclick = () => $("#successDialog").close();
+
+// İlk giriş duyuru pop-up'ı
+const noticeDialog = $("#noticeDialog");
+if (noticeDialog && typeof noticeDialog.showModal === "function") {
+  const closeNotice = () => { if (noticeDialog.open) noticeDialog.close(); };
+  $("#closeNoticeBtn").onclick = closeNotice;
+  $("#closeNoticeX").onclick = closeNotice;
+  noticeDialog.addEventListener("click", e => { if (e.target === noticeDialog) closeNotice(); });
+  requestAnimationFrame(() => { if (!noticeDialog.open) noticeDialog.showModal(); });
+}
 
 $("#joinForm").onsubmit = async e => {
   e.preventDefault();
