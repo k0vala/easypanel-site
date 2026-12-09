@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme.css?v=2026-seabattles-v10">
+<link rel="stylesheet" href="theme.css?v=2026-seabattles-v11">
 </head>
 <body>
 
@@ -32,10 +32,13 @@
     <div class="nav-actions">
       <button type="button" class="nav-jump active" data-jump="register">Üye Kaydı</button>
       <button type="button" class="nav-jump" data-jump="members">Filo Üyelerimiz</button>
-      <button type="button" class="music-toggle" id="musicToggle" aria-pressed="true" title="Viking müziğini aç/kapat">
-        <span id="musicIcon" aria-hidden="true">🔊</span>
-        <span id="musicLabel">Müzik</span>
-      </button>
+      <div class="music-box" role="group" aria-label="Viking arka plan müziği kontrolleri">
+        <button type="button" class="music-toggle" id="musicToggle" aria-pressed="true" title="Müziği aç/kapat">
+          <span id="musicIcon" aria-hidden="true">🔊</span>
+        </button>
+        <input type="range" class="music-vol" id="musicVol" min="0" max="100" step="1" value="18" aria-label="Müzik ses seviyesi" title="Ses seviyesi">
+        <button type="button" class="music-next" id="musicNext" title="Sonraki Viking müziği" aria-label="Sonraki müzik">⏭</button>
+      </div>
       <span class="fleet-live-pill" aria-live="polite">
         <span class="live-dot" aria-hidden="true"></span>
         <span id="navMemberBadge">TLA [1-C] Aktif</span>
@@ -321,7 +324,7 @@
   </div>
 </dialog>
 
-<audio id="vikingAudio" src="assets/viking-theme.mp3?v=1" loop preload="auto"></audio>
+<audio id="vikingAudio" preload="auto"></audio>
 
 <script>
 "use strict";
@@ -342,47 +345,100 @@ if (battleVideo) {
   else battleVideo.addEventListener("canplay", tryPlay, { once: true });
 }
 
-// Kısık sesli Viking arka plan müziği (girişte otomatik veya ilk tıklamada yumuşak başlar)
+// 5 parçalık Viking arka plan müziği: her girişte farklı parça, ses ayarı ve otomatik sonraki şarkı
+const VIKING_TRACKS = [
+  "assets/viking-1.mp3?v=1",
+  "assets/viking-2.mp3?v=1",
+  "assets/viking-3.mp3?v=1",
+  "assets/viking-4.mp3?v=1",
+  "assets/viking-5.mp3?v=1"
+];
+
 const vikingAudio = $("#vikingAudio"),
       musicToggle = $("#musicToggle"),
       musicIcon = $("#musicIcon"),
-      musicLabel = $("#musicLabel");
-const TARGET_VOL = 0.14;
-let userMutedMusic = false;
+      musicVol = $("#musicVol"),
+      musicNext = $("#musicNext");
 
-function syncMusicUi() {
-  const playing = vikingAudio && !vikingAudio.paused && !vikingAudio.muted;
-  musicToggle.classList.toggle("is-muted", !playing);
-  musicToggle.setAttribute("aria-pressed", String(playing));
-  musicIcon.textContent = playing ? "🔊" : "🔇";
-  musicLabel.textContent = playing ? "Müzik" : "Sessiz";
+const DEFAULT_VOL = 0.18;
+let targetVol = DEFAULT_VOL,
+    userMutedMusic = false,
+    playlist = [],
+    trackIndex = 0,
+    fadeTimer = null;
+
+function buildShuffledPlaylist(avoidSrc = null) {
+  const arr = [...VIKING_TRACKS];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  if (avoidSrc && arr[0] === avoidSrc && arr.length > 1) {
+    const swapIdx = 1 + Math.floor(Math.random() * (arr.length - 1));
+    [arr[0], arr[swapIdx]] = [arr[swapIdx], arr[0]];
+  }
+  return arr;
 }
 
-function fadeInAudio() {
-  if (!vikingAudio || userMutedMusic) return;
+function loadTrack(idx) {
+  trackIndex = idx;
+  const src = playlist[trackIndex];
+  vikingAudio.src = src;
+  try { localStorage.setItem("tla_last_viking_track", src); } catch {}
+}
+
+function syncMusicUi() {
+  const playing = vikingAudio && !vikingAudio.paused && !vikingAudio.muted && targetVol > 0;
+  musicToggle.classList.toggle("is-muted", !playing);
+  musicToggle.setAttribute("aria-pressed", String(playing));
+  musicIcon.textContent = !playing ? "🔇" : targetVol < 0.35 ? "🔉" : "🔊";
+}
+
+function startWithFade(isFirstEntry = false) {
+  if (!vikingAudio || userMutedMusic || targetVol <= 0) return;
+  clearInterval(fadeTimer);
   vikingAudio.muted = false;
-  vikingAudio.volume = 0.01;
+  const startV = isFirstEntry ? 0.01 : Math.min(0.04, targetVol);
+  vikingAudio.volume = startV;
   const p = vikingAudio.play();
   if (p && typeof p.then === "function") {
     p.then(() => {
-      let v = 0.01;
-      const step = setInterval(() => {
-        if (userMutedMusic || vikingAudio.paused) { clearInterval(step); return; }
-        v = Math.min(TARGET_VOL, v + 0.015);
+      let v = startV;
+      const stepMs = isFirstEntry ? 110 : 70;
+      const inc = Math.max(0.01, (targetVol - startV) / 14);
+      fadeTimer = setInterval(() => {
+        if (userMutedMusic || vikingAudio.paused) { clearInterval(fadeTimer); return; }
+        v = Math.min(targetVol, v + inc);
         vikingAudio.volume = v;
-        if (v >= TARGET_VOL) clearInterval(step);
-      }, 90);
+        if (v >= targetVol) clearInterval(fadeTimer);
+      }, stepMs);
       syncMusicUi();
     }).catch(() => syncMusicUi());
   }
 }
 
-if (vikingAudio && musicToggle) {
-  vikingAudio.volume = TARGET_VOL;
-  // Önce doğrudan çalmayı dene; tarayıcı engellerse ilk kullanıcı etkileşiminde (pop-up butonu / tık) başlat
-  fadeInAudio();
+function playNextTrack() {
+  if (trackIndex + 1 < playlist.length) {
+    loadTrack(trackIndex + 1);
+  } else {
+    playlist = buildShuffledPlaylist(playlist[trackIndex]);
+    loadTrack(0);
+  }
+  if (!userMutedMusic && targetVol > 0) startWithFade(false);
+}
+
+if (vikingAudio && musicToggle && musicVol && musicNext) {
+  let lastSrc = null;
+  try { lastSrc = localStorage.getItem("tla_last_viking_track"); } catch {}
+  playlist = buildShuffledPlaylist(lastSrc);
+  loadTrack(0);
+  musicVol.value = String(Math.round(targetVol * 100));
+  vikingAudio.volume = targetVol;
+
+  // Girişte otomatik başlatmayı dene; tarayıcı engellerse ilk etkileşimde başlat
+  startWithFade(true);
   const unlock = () => {
-    if (!userMutedMusic && vikingAudio.paused) fadeInAudio();
+    if (!userMutedMusic && vikingAudio.paused && targetVol > 0) startWithFade(true);
     if (!vikingAudio.paused) {
       document.removeEventListener("pointerdown", unlock);
       document.removeEventListener("keydown", unlock);
@@ -391,18 +447,49 @@ if (vikingAudio && musicToggle) {
   document.addEventListener("pointerdown", unlock, { passive: true });
   document.addEventListener("keydown", unlock, { passive: true });
 
+  vikingAudio.addEventListener("ended", playNextTrack);
+  vikingAudio.addEventListener("play", syncMusicUi);
+  vikingAudio.addEventListener("pause", syncMusicUi);
+
   musicToggle.onclick = () => {
-    if (vikingAudio.paused || vikingAudio.muted) {
+    if (vikingAudio.paused || vikingAudio.muted || targetVol === 0) {
       userMutedMusic = false;
-      fadeInAudio();
+      if (targetVol === 0) {
+        targetVol = DEFAULT_VOL;
+        musicVol.value = String(Math.round(targetVol * 100));
+      }
+      startWithFade(false);
     } else {
+      clearInterval(fadeTimer);
       userMutedMusic = true;
       vikingAudio.pause();
       syncMusicUi();
     }
   };
-  vikingAudio.addEventListener("play", syncMusicUi);
-  vikingAudio.addEventListener("pause", syncMusicUi);
+
+  musicVol.oninput = () => {
+    clearInterval(fadeTimer);
+    targetVol = Number(musicVol.value) / 100;
+    vikingAudio.volume = targetVol;
+    if (targetVol === 0) {
+      userMutedMusic = true;
+      vikingAudio.pause();
+    } else {
+      userMutedMusic = false;
+      vikingAudio.muted = false;
+      if (vikingAudio.paused) vikingAudio.play().catch(() => {});
+    }
+    syncMusicUi();
+  };
+
+  musicNext.onclick = () => {
+    userMutedMusic = false;
+    if (targetVol === 0) {
+      targetVol = DEFAULT_VOL;
+      musicVol.value = String(Math.round(targetVol * 100));
+    }
+    playNextTrack();
+  };
 }
 
 async function api(path, { method = "GET", body, prefer = null } = {}) {
