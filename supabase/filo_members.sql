@@ -15,18 +15,20 @@ create table if not exists public.fleet_members (
 alter table public.fleet_members
   drop constraint if exists fleet_members_second_ship_required;
 
--- Türkiye cep telefonu: 05 ile başlayan, boşluksuz tam 11 rakam.
--- NOT VALID eski kayıtları engellemez; yeni kayıtlar bu kurala uymalıdır.
+-- Numara uluslararası biçimde saklanır (+ ülke kodu + ulusal numara).
+alter table public.fleet_members
+  drop constraint if exists fleet_members_phone_tr_mobile;
+
 do $$
 begin
   if not exists (
     select 1 from pg_constraint
-    where conname = 'fleet_members_phone_tr_mobile'
+    where conname = 'fleet_members_phone_e164'
       and conrelid = 'public.fleet_members'::regclass
   ) then
     alter table public.fleet_members
-      add constraint fleet_members_phone_tr_mobile
-      check (phone ~ '^05[0-9]{9}$') not valid;
+      add constraint fleet_members_phone_e164
+      check (phone ~ '^[+][1-9][0-9]{6,14}$') not valid;
   end if;
 end $$;
 
