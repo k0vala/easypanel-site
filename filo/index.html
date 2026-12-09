@@ -3,69 +3,549 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#2b160b">
+<meta name="theme-color" content="#0a0604">
 <meta name="description" content="The Last Alliance (TLA) SeaBattles filo kayıt ve üye listesi">
-<link rel="icon" type="image/svg+xml" href="assets/tla-logo.svg?v=3">
-<link rel="apple-touch-icon" href="assets/tla-logo.svg?v=3">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://flagcdn.com; connect-src 'self' https://kmqnpuzssotlywzsjsif.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self';">
-<title>The Last Alliance [TLA] — Filo Üyelerimiz</title>
-<style>
-:root{color-scheme:dark;--bg:#071522;--panel:#0d2232;--panel2:#102a3c;--line:#29475a;--text:#eff6f8;--muted:#91a8b6;--gold:#e9b957;--teal:#58c8be;--red:#ff8f82;--blue:#9ab8ff}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 80% 2%,#12384c 0,transparent 35%),linear-gradient(160deg,#091a28,#06111b 72%);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.08;background-image:linear-gradient(transparent 96%,#8ab5c0 100%),linear-gradient(90deg,transparent 96%,#8ab5c0 100%);background-size:48px 48px;mask-image:linear-gradient(#000,transparent 65%)}a{color:inherit}.wrap{position:relative;width:min(1080px,calc(100% - 32px));margin:auto}.top{display:flex;align-items:center;justify-content:space-between;padding:21px 0;border-bottom:1px solid #294354}.brand{display:flex;align-items:center;gap:11px;text-decoration:none}.crest{width:42px;height:42px;border:1px solid #a87936;border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:21px;background:#102536}.brand b{font-size:13px;letter-spacing:2px;color:var(--gold)}.brand span{display:block;font-size:11px;letter-spacing:1.3px;color:#d7e2e6}.top a.back{font-size:12px;color:var(--muted);text-decoration:none}.hero{padding:54px 0 29px;max-width:700px}.kicker{font-size:11px;letter-spacing:2px;color:var(--teal);font-weight:750}.hero h1{font:800 clamp(38px,7vw,64px)/.98 system-ui,sans-serif;letter-spacing:-2px;margin:13px 0}.hero h1 span{color:var(--gold)}.hero p{max-width:570px;color:var(--muted);font-size:14px;line-height:1.75;margin:0}.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-top:18px;overflow:auto}.tab{white-space:nowrap;border:0;background:transparent;color:var(--muted);padding:13px 17px;font:700 12px system-ui;cursor:pointer;border-bottom:2px solid transparent}.tab:hover{color:white}.tab.active{color:var(--gold);border-color:var(--gold)}.view{padding:25px 0 55px}.hidden{display:none!important}.grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(255px,.7fr);gap:16px}.card{background:linear-gradient(145deg,rgba(15,39,56,.97),rgba(9,27,40,.97));border:1px solid var(--line);border-radius:13px;padding:25px;box-shadow:0 18px 44px #02090f36}.card h2{font-size:21px;margin:0 0 5px;letter-spacing:.2px}.sub{font-size:12px;line-height:1.65;color:var(--muted);margin:0 0 21px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field.full{grid-column:1/-1}label{display:block;font-size:10px;letter-spacing:.8px;color:#c1d1d8;font-weight:750;margin-bottom:7px}input{width:100%;border:1px solid #29475a;border-radius:7px;background:#081a28;color:var(--text);padding:12px 13px;font:14px system-ui;outline:none}input:focus{border-color:var(--teal);box-shadow:0 0 0 3px #58c8be1b}input::placeholder{color:#607989}.hint{font-size:10px;color:#8299a5;margin-top:5px}.consent{display:flex;align-items:flex-start;gap:9px;margin:17px 0;color:var(--muted);font-size:11px;line-height:1.6}.consent input{width:15px;height:15px;margin:2px 0 0;accent-color:var(--teal)}.btn{border:0;border-radius:7px;padding:12px 16px;background:linear-gradient(135deg,#f2ca76,#dca84c);color:#17202a;font:750 11px system-ui;letter-spacing:.35px;cursor:pointer}.btn:hover{filter:brightness(1.07)}.btn:disabled{opacity:.55;cursor:wait}.btn.secondary{background:#173247;color:#d8e6ea;border:1px solid #355369}.status{min-height:20px;margin-top:11px;font-size:12px;color:var(--teal)}.status.error{color:var(--red)}.seal{width:74px;height:74px;margin:6px auto 18px;border:1px solid #936b33;border-radius:50%;display:grid;place-items:center;font-size:31px;color:var(--gold);box-shadow:inset 0 0 0 6px #0c2030,inset 0 0 0 7px #604b2d}.aside p{text-align:center;color:var(--muted);font-size:12px;line-height:1.7}.aside h2{text-align:center}.note{border-top:1px solid var(--line);padding-top:14px;margin-top:17px;color:#8299a5;font-size:10px;line-height:1.65}.listhead{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:17px}.count{color:var(--teal);font-size:11px;font-weight:750;letter-spacing:1px;white-space:nowrap}.tablewrap{overflow:auto}.table{width:100%;border-collapse:collapse;min-width:480px}.table th{text-align:left;color:#819aa8;font-size:9px;letter-spacing:1px;padding:12px;border-bottom:1px solid var(--line)}.table td{padding:13px 12px;border-bottom:1px solid #1a3445;font-size:13px}.table tr:last-child td{border:0}.nick{font-weight:700}.id{font-size:12px;font-variant-numeric:tabular-nums;color:#b3c5ce}.empty{text-align:center;padding:35px!important;color:var(--muted)}.delete{border:1px solid #54383a;background:transparent;color:#f49b8d;border-radius:5px;padding:6px 9px;font-size:10px;cursor:pointer}.adminnote{padding:12px 14px;border:1px solid #355369;border-radius:8px;color:#b7cbd4;background:#102637;font-size:11px;line-height:1.6}.foot{border-top:1px solid #223b4b;padding:18px 0 28px;color:#708995;font-size:10px;text-align:center}@media(max-width:720px){.wrap{width:calc(100% - 24px)}.hero{padding-top:39px}.grid{grid-template-columns:1fr}.card{padding:19px}.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.top{padding:15px 0}.listhead{flex-direction:column}.tabs{margin-top:8px}}
-</style>
-<link rel="stylesheet" href="theme.css?v=838d95a-intl">
-<style>
-/* Kritik başlık stilleri sayfa içinde de kalsın; eski CDN/CSS önbelleği düzeni bozamaz. */
-.alliance-masthead{width:100%;max-width:900px;min-height:132px;margin:24px auto 22px;padding:20px 30px;display:flex;align-items:center;justify-content:center;gap:24px;background:linear-gradient(110deg,#211610,#33231a 48%,#211610);border:1px solid #745b37;border-radius:12px;box-shadow:inset 0 0 28px #0004,0 8px 20px #0005;position:relative;overflow:hidden}
-.alliance-masthead:before,.alliance-masthead:after{content:"";position:absolute;left:20px;right:20px;height:1px;background:linear-gradient(90deg,transparent,#927547,transparent)}.alliance-masthead:before{top:8px}.alliance-masthead:after{bottom:8px}
-.masthead-seal{flex:none;width:70px;height:70px;display:grid;place-items:center;border:1px solid #a38652;border-radius:50%;background:radial-gradient(#44251e,#1a120d 72%);box-shadow:inset 0 0 0 5px #211610,inset 0 0 0 6px #725b38;color:#d1b273;font-size:29px}.masthead-copy{text-align:center}.masthead-kicker{color:#b39a69;font:bold 9px/1.2 system-ui,sans-serif;letter-spacing:3px}.masthead-copy h2{margin:5px 0;color:#e2d2b2;text-shadow:0 2px 4px #000;font:bold clamp(25px,4vw,39px)/1 Georgia,"Times New Roman",serif;letter-spacing:2px}.masthead-rule{display:flex;align-items:center;justify-content:center;gap:12px;color:#c3a66b;font:bold 11px Georgia,serif;letter-spacing:3px}.masthead-rule i{width:56px;height:1px;background:#80633c}.masthead-copy p{margin:5px 0 0;color:#a89165;font:bold 8px system-ui,sans-serif;letter-spacing:2px}
-@media(max-width:560px){.alliance-masthead{min-height:108px;padding:17px 12px;gap:12px}.masthead-seal{width:48px;height:48px;font-size:21px}.masthead-copy h2{font-size:clamp(18px,5vw,27px);letter-spacing:1px}.masthead-kicker{font-size:8px;letter-spacing:1.5px}.masthead-copy p{font-size:7px;letter-spacing:1px}.masthead-rule i{width:28px}}
-.hero p,.sub,.aside p,.consent{color:#c8b995}.hint,.note,.members-heading p{color:#b8a783}.kicker,.masthead-kicker{color:#c5a86c}.masthead-copy p{color:#b9a071}.hero h1,.card h2,.members-heading h2{color:#e5d8bc}.tab{color:#c0b18e}.tab.active,.count{color:#d0b475}.foot{color:#b4a27d}.copyright{color:#c0a976}.member-card h3{color:#e2d5b9}.member-id-label{color:#b3a27e}.member-id{color:#d0bd91}
-.field input{font:400 14px/1.4 "Segoe UI",Arial,sans-serif;letter-spacing:.15px;color:#e4d9c4}.field input::placeholder{font:400 14px/1.4 "Segoe UI",Arial,sans-serif;letter-spacing:.1px;color:#b0a287;opacity:1}.hint{font:12px/1.5 "Segoe UI",Arial,sans-serif;color:#b8aa8e}label{font-size:11px;letter-spacing:.5px}.foot{padding:20px 0 30px;font:12px/1.8 "Segoe UI",Arial,sans-serif;letter-spacing:.25px}.foot strong{font-size:13px;font-weight:600}.copyright{font-size:12px;letter-spacing:.2px}
-.registration-note{margin:0 0 18px;padding:12px 14px;border:1px solid #746040;border-radius:8px;background:#211910;color:#dac89f;font:13px/1.6 "Segoe UI",Arial,sans-serif}
-.phone-entry{display:grid;grid-template-columns:minmax(160px,.8fr) minmax(0,1.2fr);gap:9px}.phone-entry input{min-width:0}.country-picker{position:relative;min-width:0}.country-toggle{width:100%;min-height:42px;display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid #66533a;border-radius:7px;background:#17120d;color:#e1d2b2;padding:10px;font:500 14px "Segoe UI",Arial,sans-serif;cursor:pointer}.country-toggle:focus-visible{outline:2px solid #a48b5e;outline-offset:1px}.country-toggle .chevron{color:#b99d68;font-size:12px}.selected-country{display:flex;align-items:center;gap:9px}.country-flag{display:block;width:26px;height:18px;flex:none;object-fit:cover;border:1px solid #766345;border-radius:2px;background:#292117}.country-menu{position:absolute;z-index:20;top:calc(100% + 6px);left:0;width:min(330px,calc(100vw - 48px));padding:9px;border:1px solid #746044;border-radius:10px;background:#211910;box-shadow:0 14px 32px #000a}.country-menu[hidden]{display:none!important}.country-menu input{padding:9px 10px;font:13px "Segoe UI",Arial,sans-serif}.country-options{max-height:240px;overflow:auto;margin-top:7px}.country-option{width:100%;display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border:0;border-radius:6px;background:transparent;color:#e1d2b2;font:14px "Segoe UI",Arial,sans-serif;text-align:left;cursor:pointer}.country-option:hover,.country-option[aria-selected="true"]{background:#3b2d1c;color:#f0d38e}.country-option .code{color:#d1b574;font-weight:650}.country-no-results{padding:12px;color:#b8aa8e;font:13px "Segoe UI",Arial,sans-serif}
-.success-dialog{width:min(440px,calc(100% - 32px));padding:0;border:1px solid #8c7046;border-radius:14px;background:linear-gradient(145deg,#30231a,#1d1510);color:#e5d8bc;box-shadow:0 22px 80px #000b}.success-dialog[open]{animation:success-enter .38s cubic-bezier(.2,.8,.25,1) both}.success-dialog::backdrop{background:#090705c9;backdrop-filter:blur(3px);animation:backdrop-enter .28s ease-out both}.success-content{padding:30px;text-align:center}.success-mark{width:76px;height:76px;margin:0 auto 13px;display:grid;place-items:center}.success-mark img{display:block;width:100%;height:100%;object-fit:contain}.success-content h2{margin:0 0 8px;color:#e4d5b5;font:600 23px Georgia,serif}.success-content p{margin:0;color:#c8b995;font:14px/1.65 system-ui,sans-serif}.ts-address{display:block;margin:17px 0 19px;padding:13px;border:1px solid #66553b;border-radius:9px;background:#18130e;color:#dfc586;font:600 15px system-ui,sans-serif}.success-close{min-width:110px}@keyframes success-enter{from{opacity:0;transform:translateY(14px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}@keyframes backdrop-enter{from{opacity:0}to{opacity:1}}@media(prefers-reduced-motion:reduce){.success-dialog[open],.success-dialog::backdrop{animation:none}}
-@media(max-width:560px){.success-content{padding:24px 19px}}
-@media(max-width:480px){.phone-entry{grid-template-columns:1fr}.country-menu{width:100%}}
-/* Tüm sayfada daha yumuşak, tutarlı yazı ve hizalama */
-body,body *:not(svg):not(path){font-family:"Segoe UI",Tahoma,Arial,sans-serif!important;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-.hero{display:flex;flex-direction:column;align-items:center;width:100%;max-width:780px;margin:0 auto;padding:38px 0 24px;text-align:center}.hero h1{width:100%;margin:10px 0 14px;font-size:clamp(36px,6vw,62px);font-weight:650;line-height:1.08;letter-spacing:.015em}.hero p{max-width:670px;margin:0 auto;line-height:1.8;text-wrap:pretty}
-.masthead-seal{border:0;background:none;box-shadow:none;padding:0}.masthead-seal img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 4px 6px #0006)}.alliance-masthead .masthead-copy h2{font-size:clamp(32px,5vw,48px);font-weight:650;letter-spacing:.1em;line-height:1.1}.masthead-kicker,.masthead-copy p{font-weight:600;letter-spacing:.13em}.doctor-name{color:#efc86f;font-weight:750;text-shadow:0 0 10px #efc86f33}
-.member-card{position:relative;overflow:hidden;min-height:142px;padding:15px 10px 13px;border-color:#746044;border-radius:12px;background:radial-gradient(ellipse at 50% -20%,#4a3824 0,transparent 66%),linear-gradient(145deg,#2b2117,#1c1611);box-shadow:inset 0 1px #d9ba7030,0 6px 15px #0004;gap:0}.member-card:before{content:"";position:absolute;top:0;left:24%;right:24%;height:2px;background:linear-gradient(90deg,transparent,#c4a369,transparent);opacity:.85}.member-card:after{content:"✦";position:absolute;top:8px;right:10px;color:#b89b66;font-size:10px;opacity:.6}.member-card:hover{transform:translateY(-2px);border-color:#a58a59;background:radial-gradient(ellipse at 50% -20%,#59432a 0,transparent 68%),linear-gradient(145deg,#33271a,#211910);box-shadow:inset 0 1px #ead09a55,0 9px 18px #0005}.member-icon{width:42px;height:42px;margin-bottom:8px;border-color:#927849;background:radial-gradient(circle at 35% 30%,#40301e,#211910);color:#d0b578;box-shadow:inset 0 0 0 3px #2a2016,0 3px 8px #0004}.member-icon svg{width:21px;height:21px}.member-card h3{margin:0 0 8px;font-size:14px;font-weight:600;line-height:1.3}.member-id-label{font-size:9px;letter-spacing:.1em;font-weight:600}.member-id{margin-top:5px;padding:4px 10px;border-color:#625036;background:#19140f;color:#d3c09a;font-size:11px;font-weight:600}
-@media(max-width:760px){.member-card{min-height:132px;padding:13px 8px}.member-icon{width:38px;height:38px}.hero{padding-top:28px}.hero h1{font-size:clamp(34px,8vw,52px)}}
-</style>
+<link rel="icon" type="image/svg+xml" href="assets/tla-logo.svg?v=5">
+<link rel="apple-touch-icon" href="assets/tla-logo.svg?v=5">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://flagcdn.com; media-src 'self'; connect-src 'self' https://kmqnpuzssotlywzsjsif.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self';">
+<title>The Last Alliance [TLA] — Filo Merkezi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css?v=2026-seabattles-v2">
 </head>
 <body>
-<main class="wrap">
-  <section class="alliance-masthead" aria-label="TLA alyansı, 1-C filosu"><div class="masthead-seal"><img src="assets/tla-logo.svg?v=3" alt="TLA logosu"></div><div class="masthead-copy"><div class="masthead-kicker">THE LAST ALLIANCE</div><h2>TLA</h2><div class="masthead-rule"><i></i><span>[ 1-C ]</span><i></i></div><p>FİLO MERKEZİ · SEA BATTLES</p></div></section>
-  <section class="hero"><div class="kicker">THE LAST ALLIANCE · TLA</div><h1>FİLOYA <span>KATIL.</span></h1><p>The Last Alliance (TLA) mürettebatına katıl. Oyundaki nickini, ID’ni ve telefon numaranı kaptana gönder. Filo listesinde nickin ve oyuncu ID’n görünür; telefon numaran yalnızca yetkili yönetici hesabına açıktır.</p></section>
-  <nav class="tabs" aria-label="Filo sayfası"><button class="tab active" data-view="register">ÜYE KAYDI</button><button class="tab" data-view="members">FİLO ÜYELERİMİZ</button></nav>
-  <section id="register" class="view"><div class="grid"><div class="card"><h2>Mürettebat kaydı</h2><p class="sub">Bilgilerini eksiksiz gir. Telefon numaran sadece ittifak yöneticisinin erişebildiği özel yönetim alanında görünür.</p><div class="registration-note">İki geminiz için formu ayrı ayrı gönderin. Her gönderimde ilgili geminin nickini ve ID’sini yazıp telefon numaranızı da doldurun.</div><form id="joinForm"><div class="fields"><div class="field"><label for="nickname">OYUNDAKİ NİCKİN</label><input id="nickname" maxlength="32" autocomplete="nickname" placeholder="Örn. DenizKur 34" required></div><div class="field"><label for="gameId">OYUNCU ID’N</label><input id="gameId" maxlength="40" placeholder="Oyundaki profil ID’n" required></div><div class="field full"><label for="countryToggle">TELEFON ÜLKESİ / ALAN KODU VE NUMARA</label><div class="phone-entry"><div class="country-picker" id="countryPicker"><button class="country-toggle" id="countryToggle" type="button" aria-haspopup="listbox" aria-expanded="false"><span class="selected-country"><img class="country-flag" id="countrySelectedFlag" src="https://flagcdn.com/w40/tr.png" alt=""><span id="countrySelected">+90</span></span><span class="chevron" aria-hidden="true">▾</span></button><div class="country-menu" id="countryMenu" hidden><input id="countrySearch" type="search" placeholder="Ülke adı veya +90 alan kodu ara" autocomplete="off" aria-label="Ülke adı veya alan kodu ara"><div class="country-options" id="countryOptions" role="listbox" aria-label="Ülkeler ve alan kodları"></div></div></div><input id="phone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel-national" placeholder="Örn. 5414123412" required></div><div class="hint" id="phoneHint">Ülke kodunu seçip telefon numaranı kod olmadan yaz. Türkiye örneği: 5414123412 (+90 otomatik eklenir).</div></div></div><label class="consent"><input type="checkbox" required><span>Bu bilgilerin filo üyeliği için kaydedilmesini ve telefon numaramın yalnızca yetkili filo yöneticisi tarafından görülmesini kabul ediyorum.</span></label><button class="btn" type="submit">KAYDI KAPTANA GÖNDER&nbsp; →</button><div class="status" id="joinStatus" aria-live="polite"></div></form></div><aside class="card aside"><div class="seal">⚓</div><h2>Birlikte daha güçlüyüz</h2><p>Kaydını gönder, mürettebattaki yerini al. Filo üyelerinin nick ve ID bilgileri listede görünür.</p><div class="note">Bilgilerini silmek veya değiştirmek için ittifak yöneticisiyle iletişime geçebilirsin.</div></aside></div></section>
-  <section id="members" class="view hidden"><div class="members-heading"><div><div class="kicker">MÜRETTEBAT</div><h2>Filo üyelerimiz</h2><p>Müttefik kaptanlar ve oyuncu kimlikleri.</p></div><span class="count" id="memberCount">—</span></div><div class="member-tools"><input id="memberSearch" type="search" placeholder="Nick veya oyuncu ID ara…" aria-label="Nick veya oyuncu ID ara"><span id="pageInfo"></span></div><div class="member-grid" id="memberCards" aria-live="polite"></div><div class="member-pagination"><button class="btn secondary" id="prevPage" type="button">← Önceki</button><button class="btn secondary" id="nextPage" type="button">Sonraki →</button></div><div class="status" id="memberStatus" aria-live="polite"></div></section>
-  <footer class="foot"><strong>THE LAST ALLIANCE [TLA]</strong><br>FİLO MERKEZİ &nbsp;•&nbsp; DENİZLERDE GÖRÜŞMEK ÜZERE<br><span class="copyright">© 2026 <span class="doctor-name">thedoctor</span>. Tüm hakları saklıdır.</span></footer>
+
+<header class="site-header">
+  <div class="wrap navbar">
+    <a href="#top" class="brand" aria-label="The Last Alliance [TLA] Ana Sayfa">
+      <span class="brand-crest-wrap" aria-hidden="true">
+        <span class="brand-crest-ring"></span>
+        <img class="brand-crest-img" src="assets/tla-logo.svg?v=5" alt="">
+      </span>
+      <span class="brand-copy">
+        <span class="brand-title">THE LAST ALLIANCE</span>
+        <span class="brand-sub">[ 1-C ] · SEABATTLES FİLO MERKEZİ</span>
+      </span>
+    </a>
+
+    <div class="nav-actions">
+      <button type="button" class="nav-jump active" data-jump="register">Üye Kaydı</button>
+      <button type="button" class="nav-jump" data-jump="members">Filo Üyelerimiz</button>
+      <span class="fleet-live-pill" aria-live="polite">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span id="navMemberBadge">TLA [1-C] Aktif</span>
+      </span>
+    </div>
+  </div>
+</header>
+
+<section class="hero-stage" id="top">
+  <div class="hero-bg" aria-hidden="true">
+    <img src="assets/hero-seascape.jpg" alt="">
+  </div>
+  <div class="hero-embers" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <div class="hero-inner">
+      <div class="hero-crest-badge" aria-hidden="true">
+        <img src="assets/tla-logo.svg?v=5" alt="TLA [1-C] Arması">
+      </div>
+      <div class="hero-eyebrow">
+        <span>⚓</span>
+        <span>THE LAST ALLIANCE · [ 1-C ] FİLOSU</span>
+      </div>
+      <h1>FİLOYA <span>KATIL.</span></h1>
+      <p class="hero-lead">
+        The Last Alliance (TLA) mürettebatına katıl. Oyundaki nickini, ID’ni ve telefon numaranı kaptana gönder. Filo listesinde nickin ve oyuncu ID’n görünür; telefon numaran yalnızca yetkili yönetici hesabına açıktır.
+      </p>
+      <div class="hero-pills">
+        <div class="hero-pill"><span>⚓</span><strong id="heroMemberCount">—</strong><span>Kayıtlı Kaptan</span></div>
+        <div class="hero-pill"><span>🏴‍☠️</span><strong>[ 1-C ]</strong><span>Ana Filo Sancağı</span></div>
+        <div class="hero-pill"><span>🎙️</span><strong>TS3</strong><span>battlessea</span></div>
+      </div>
+    </div>
+
+    <!-- Üst-Orta Panoramik Savaş Barı (Sessiz, GIF Gibi Sürekli Oynar) -->
+    <div class="battle-bar-section" aria-label="The Last Alliance SeaBattles savaş kesitleri">
+      <div class="battle-bar-frame">
+        <video
+          id="battleBarVideo"
+          class="battle-video"
+          autoplay
+          loop
+          muted
+          playsinline
+          disablepictureinpicture
+          disableremoteplayback
+          preload="auto"
+          poster="assets/tla-battle-poster.jpg"
+          aria-hidden="true"
+        >
+          <source src="assets/tla-battle-bar.mp4?v=1" type="video/mp4">
+        </video>
+        <div class="battle-bar-tag">
+          <span>⚔</span>
+          <span>THE LAST ALLIANCE · [ 1-C ] · SEABATTLES</span>
+        </div>
+        <div class="battle-bar-corner">SEABATTLES PVP</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="wrap main-deck" id="deck">
+  <div class="tabs-bar">
+    <nav class="tabs" aria-label="Filo sayfası">
+      <button class="tab active" type="button" data-view="register">
+        <span aria-hidden="true">⚓</span>
+        <span>ÜYE KAYDI</span>
+      </button>
+      <button class="tab" type="button" data-view="members">
+        <span aria-hidden="true">🧭</span>
+        <span>FİLO ÜYELERİMİZ</span>
+        <span class="tab-count" id="tabMemberCount">—</span>
+      </button>
+    </nav>
+  </div>
+
+  <section id="register" class="view">
+    <div class="grid">
+      <div class="parchment-card">
+        <div class="card-header">
+          <h2>Mürettebat Kaydı</h2>
+          <span class="seal-pill">✦ Kaptan Defteri</span>
+        </div>
+        <p class="sub">Bilgilerini eksiksiz gir. Telefon numaran sadece ittifak yöneticisinin erişebildiği özel yönetim alanında görünür.</p>
+
+        <div class="registration-note">
+          İki geminiz için formu ayrı ayrı gönderin. Her gönderimde ilgili geminin nickini ve ID’sini yazıp telefon numaranızı da doldurun.
+        </div>
+
+        <form id="joinForm">
+          <div class="fields">
+            <div class="field">
+              <label for="nickname">OYUNDAKİ NİCKİN</label>
+              <input id="nickname" type="text" maxlength="32" autocomplete="nickname" placeholder="Örn. DenizKur 34" required>
+            </div>
+            <div class="field">
+              <label for="gameId">OYUNCU ID’N</label>
+              <input id="gameId" type="text" maxlength="40" placeholder="Oyundaki profil ID’n" required>
+            </div>
+            <div class="field full">
+              <label for="countryToggle">TELEFON ÜLKESİ / ALAN KODU VE NUMARA</label>
+              <div class="phone-entry">
+                <div class="country-picker" id="countryPicker">
+                  <button class="country-toggle" id="countryToggle" type="button" aria-haspopup="listbox" aria-expanded="false">
+                    <span class="selected-country">
+                      <img class="country-flag" id="countrySelectedFlag" src="https://flagcdn.com/w40/tr.png" alt="">
+                      <span id="countrySelected">+90</span>
+                    </span>
+                    <span class="chevron" aria-hidden="true">▾</span>
+                  </button>
+                  <div class="country-menu" id="countryMenu" hidden>
+                    <input id="countrySearch" type="search" placeholder="Ülke adı veya +90 alan kodu ara" autocomplete="off" aria-label="Ülke adı veya alan kodu ara">
+                    <div class="country-options" id="countryOptions" role="listbox" aria-label="Ülkeler ve alan kodları"></div>
+                  </div>
+                </div>
+                <input id="phone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel-national" placeholder="Örn. 5414123412" required>
+              </div>
+              <div class="hint" id="phoneHint">Ülke kodunu seçip telefon numaranı kod olmadan yaz. Türkiye örneği: 5414123412 (+90 otomatik eklenir).</div>
+            </div>
+          </div>
+
+          <label class="consent">
+            <input type="checkbox" required>
+            <span>Bu bilgilerin filo üyeliği için kaydedilmesini ve telefon numaramın yalnızca yetkili filo yöneticisi tarafından görülmesini kabul ediyorum.</span>
+          </label>
+
+          <button class="btn btn-full" type="submit">
+            <span aria-hidden="true">⛵</span>
+            <span>KAYDI KAPTANA GÖNDER →</span>
+          </button>
+          <div class="status" id="joinStatus" aria-live="polite"></div>
+        </form>
+      </div>
+
+      <aside class="aside-card">
+        <div class="aside-art">
+          <img src="assets/guild-island.jpg" alt="The Last Alliance filo adası ve limanı" loading="lazy">
+          <span class="aside-art-tag">🏰 TLA [1-C] Limanı</span>
+        </div>
+        <div class="aside-body">
+          <div class="aside-seal" aria-hidden="true">⚓</div>
+          <h2>Birlikte Daha Güçlüyüz</h2>
+          <p>Kaydını gönder, mürettebattaki yerini al. Filo üyelerinin nick ve ID bilgileri listede görünür.</p>
+          <ul class="aside-highlights">
+            <li><span aria-hidden="true">⚔</span><span>Koordineli filo ve ada kuşatmaları</span></li>
+            <li><span aria-hidden="true">🛡️</span><span>Telefon numarası sadece yöneticiye görünür</span></li>
+            <li><span aria-hidden="true">🎙️</span><span>TeamSpeak 3 adresi: <strong>battlessea</strong></span></li>
+          </ul>
+          <div class="aside-note">Bilgilerini silmek veya değiştirmek için ittifak yöneticisiyle iletişime geçebilirsin.</div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="members" class="view hidden">
+    <div class="members-panel">
+      <div class="members-heading">
+        <div>
+          <div class="members-kicker"><span>🧭</span><span>MÜRETTEBAT LİSTESİ</span></div>
+          <h2>Filo Üyelerimiz</h2>
+          <p>Müttefik kaptanlar ve oyuncu kimlikleri.</p>
+        </div>
+        <span class="count" id="memberCount">—</span>
+      </div>
+
+      <div class="member-tools">
+        <input id="memberSearch" type="search" placeholder="Nick veya oyuncu ID ara…" aria-label="Nick veya oyuncu ID ara">
+        <span id="pageInfo"></span>
+      </div>
+
+      <div class="member-grid" id="memberCards" aria-live="polite"></div>
+
+      <div class="member-pagination">
+        <button class="btn secondary" id="prevPage" type="button">← Önceki</button>
+        <button class="btn secondary" id="nextPage" type="button">Sonraki →</button>
+      </div>
+      <div class="status" id="memberStatus" aria-live="polite"></div>
+    </div>
+  </section>
 </main>
-<dialog class="success-dialog" id="successDialog" aria-labelledby="successTitle"><div class="success-content"><div class="success-mark"><img src="assets/teamspeak-icon.png" alt="TeamSpeak 3"></div><h2 id="successTitle">Kaydın alındı!</h2><p>The Last Alliance mürettebatına hoş geldin.</p><strong class="ts-address">TS3 adresimiz: battlessea</strong><button class="btn success-close" id="closeSuccess" type="button">TAMAM</button></div></dialog>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-rule" aria-hidden="true"><i></i><span>⚓</span><i></i></div>
+    <strong>THE LAST ALLIANCE [TLA]</strong><br>
+    FİLO MERKEZİ &nbsp;•&nbsp; DENİZLERDE GÖRÜŞMEK ÜZERE<br>
+    <span class="copyright">© 2026 <span class="doctor-name">thedoctor</span>. Tüm hakları saklıdır.</span>
+  </div>
+</footer>
+
+<dialog class="success-dialog" id="successDialog" aria-labelledby="successTitle">
+  <div class="success-content">
+    <div class="success-mark"><img src="assets/teamspeak-icon.png" alt="TeamSpeak 3"></div>
+    <h2 id="successTitle">Kaydın Alındı!</h2>
+    <p>The Last Alliance mürettebatına hoş geldin.</p>
+    <strong class="ts-address">TS3 adresimiz: battlessea</strong>
+    <button class="btn success-close" id="closeSuccess" type="button">TAMAM</button>
+  </div>
+</dialog>
+
 <script>
 "use strict";
-const SB="https://kmqnpuzssotlywzsjsif.supabase.co", KEY="sb_publishable_EjtHW7oEzlKbCmHWnmUjOw_iyiPqiZ6", TABLE="fleet_members";
-const $=s=>document.querySelector(s), status=(el,msg,error=false)=>{el.textContent=msg;el.classList.toggle("error",error)};
-async function api(path,{method="GET",body,prefer=null}={}){const headers={apikey:KEY,Accept:"application/json"};if(body!==undefined)headers["Content-Type"]="application/json";if(prefer)headers.Prefer=prefer;const res=await fetch(SB+path,{method,headers,body:body===undefined?undefined:JSON.stringify(body),referrerPolicy:"no-referrer"});const raw=await res.text();let data=null;try{data=raw?JSON.parse(raw):null}catch{}if(!res.ok)throw Error(data?.message||data?.msg||data?.error_description||data?.error||`HTTP ${res.status}`);return data}
-const countryPicker=$("#countryPicker"),countryToggle=$("#countryToggle"),countrySelected=$("#countrySelected"),countryMenu=$("#countryMenu"),countrySearch=$("#countrySearch"),countryOptions=$("#countryOptions"),phoneField=$("#phone"),phoneHint=$("#phoneHint");let countries=[],selectedCountry={region:"TR",callingCode:"90",name:"Türkiye",flag:"🇹🇷"};
-function flagFor(region){return [...region].map(c=>String.fromCodePoint(127397+c.charCodeAt(0))).join("")}
-function flagAssetRegion(region){return region==="AC"||region==="TA"?"gb":region.toLowerCase()}
-function makeFlagImage(region){const img=document.createElement("img");img.className="country-flag";img.alt="";img.width=26;img.height=18;img.loading="lazy";img.referrerPolicy="no-referrer";img.src=`https://flagcdn.com/w40/${flagAssetRegion(region)}.png`;return img}
-function renderCountryOptions(){const query=countrySearch.value.trim().toLocaleLowerCase("tr-TR"),digits=query.replace(/\D/g,""),isCodeSearch=/^\+?\d+$/.test(query.replace(/\s/g,""));countryOptions.replaceChildren();const filtered=countries.filter(c=>!query||c.name.toLocaleLowerCase("tr-TR").includes(query)||(isCodeSearch&&c.callingCode.startsWith(digits)));if(!filtered.length){const empty=document.createElement("div");empty.className="country-no-results";empty.textContent="Eşleşen ülke bulunamadı.";countryOptions.append(empty);return}for(const c of filtered){const option=document.createElement("button");option.type="button";option.className="country-option";option.setAttribute("role","option");option.setAttribute("aria-selected",String(c.region===selectedCountry.region));option.setAttribute("aria-label",`${c.name}, +${c.callingCode}`);option.append(makeFlagImage(c.region));const code=document.createElement("span");code.className="code";code.textContent=`+${c.callingCode}`;option.append(code);option.onclick=()=>chooseCountry(c);countryOptions.append(option)}}
-function chooseCountry(c){selectedCountry=c;countrySelected.textContent=`+${c.callingCode}`;const selectedFlag=$("#countrySelectedFlag");selectedFlag.src=`https://flagcdn.com/w40/${flagAssetRegion(c.region)}.png`;countryToggle.setAttribute("aria-label",`${c.name}, +${c.callingCode}`);countryMenu.hidden=true;countryToggle.setAttribute("aria-expanded","false");if(c.region==="TR"){phoneField.placeholder="Örn. 5414123412";phoneHint.textContent="Ülke kodunu seçip numaranı kod olmadan yaz. Türkiye örneği: 5414123412 (+90 otomatik eklenir)."}else{phoneField.placeholder="Ülke kodu seçili; numaranı yaz";phoneHint.textContent="Seçtiğin ülkenin telefon numarasını alan kodu olmadan yaz. Ülke kodu otomatik eklenir."}renderCountryOptions()}
-async function loadCountries(){try{const res=await fetch("/filo/country-codes.json");if(!res.ok)throw Error("country list");const data=await res.json(),names=new Intl.DisplayNames(["tr"],{type:"region"});countries=data.map(c=>({...c,name:names.of(c.region),flag:flagFor(c.region)})).sort((a,b)=>a.name.localeCompare(b.name,"tr"));chooseCountry(countries.find(c=>c.region==="TR")||selectedCountry)}catch{phoneHint.textContent="Ülke listesi yüklenemedi. Sayfayı yenileyip tekrar deneyin."}}
-loadCountries();countryToggle.onclick=()=>{const opening=countryMenu.hidden;countryMenu.hidden=!opening;countryToggle.setAttribute("aria-expanded",String(opening));if(opening){countrySearch.value="";renderCountryOptions();countrySearch.focus()}};countrySearch.oninput=renderCountryOptions;countrySearch.onkeydown=e=>{if(e.key==="Escape"){countryMenu.hidden=true;countryToggle.setAttribute("aria-expanded","false");countryToggle.focus()}else if(e.key==="Enter"){e.preventDefault();countryOptions.querySelector(".country-option")?.click()}else if(e.key==="ArrowDown"){e.preventDefault();countryOptions.querySelector(".country-option")?.focus()}};document.addEventListener("click",e=>{if(!countryPicker.contains(e.target)){countryMenu.hidden=true;countryToggle.setAttribute("aria-expanded","false")}});
-function normalizePhone(){const region=selectedCountry.region,code=selectedCountry.callingCode,raw=phoneField.value.trim(),digits=raw.replace(/\D/g,"");let national=digits;if(region==="TR"){if(!/^5\d{9}$/.test(digits))throw Error("Numarayı ülke kodu olmadan 10 rakam gir. Türkiye örneği: 5414123412 (+90 otomatik eklenir).");national=digits}else if(region!=="IT"){national=national.replace(/^0+/,"")}const full=code+national;if(!/^[1-9]\d{6,14}$/.test(full))throw Error("Seçtiğin ülkenin alan koduyla birlikte telefon numarası 7–15 rakam arasında olmalı.");return "+"+full}
-document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".view").forEach(x=>x.classList.toggle("hidden",x.id!==b.dataset.view));if(b.dataset.view==="members")loadMembers()});
-function cell(tr,text,cls){const td=document.createElement("td");td.textContent=text??"";if(cls)td.className=cls;tr.append(td)}
-let members=[],memberPage=0;const PAGE_SIZE=30;
-function renderMembers(){const body=$("#memberCards"),query=$("#memberSearch").value.trim().toLocaleLowerCase("tr-TR"),filtered=members.filter(m=>`${m.nickname} ${m.game_id}`.toLocaleLowerCase("tr-TR").includes(query)),pages=Math.max(1,Math.ceil(filtered.length/PAGE_SIZE));memberPage=Math.min(memberPage,pages-1);body.replaceChildren();$("#pageInfo").textContent=filtered.length?`${memberPage+1} / ${pages} · ${filtered.length} oyuncu`:"0 oyuncu";$("#prevPage").disabled=memberPage===0;$("#nextPage").disabled=memberPage>=pages-1;if(!filtered.length){const empty=document.createElement("div");empty.className="member-empty";empty.textContent=members.length?"Aramanla eşleşen oyuncu bulunamadı.":"Henüz listelenecek üye yok.";body.append(empty);return}filtered.slice(memberPage*PAGE_SIZE,(memberPage+1)*PAGE_SIZE).forEach(m=>{const card=document.createElement("article");card.className="member-card";const icon=document.createElement("div");icon.className="member-icon";icon.setAttribute("aria-hidden","true");icon.innerHTML='<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"></circle><path d="M4.8 20a7.2 7.2 0 0 1 14.4 0"></path></svg>';const name=document.createElement("h3");name.textContent=m.nickname;const label=document.createElement("span");label.className="member-id-label";label.textContent="OYUNCU ID";const id=document.createElement("div");id.className="member-id";id.textContent=m.game_id;card.append(icon,name,label,id);body.append(card)})}
-async function loadMembers(){status($("#memberStatus"),"Üye listesi yükleniyor…");try{members=await api(`/rest/v1/${TABLE}?select=nickname,game_id&order=nickname.asc`);$("#memberCount").textContent=`${members.length} ÜYE`;memberPage=0;renderMembers();status($("#memberStatus"),"")}catch(e){status($("#memberStatus"),"Üye listesi alınamadı: "+e.message,true)}}
-$("#memberSearch").addEventListener("input",()=>{memberPage=0;renderMembers()});$("#prevPage").onclick=()=>{memberPage--;renderMembers()};$("#nextPage").onclick=()=>{memberPage++;renderMembers()};
-$("#closeSuccess").onclick=()=>$("#successDialog").close();
-$("#joinForm").onsubmit=async e=>{e.preventDefault();const form=e.currentTarget,btn=e.submitter;btn.disabled=true;status($("#joinStatus"),"Kayıt gönderiliyor…");try{const phone=normalizePhone();await api(`/rest/v1/${TABLE}`,{method:"POST",body:{nickname:$("#nickname").value.trim(),game_id:$("#gameId").value.trim(),phone},prefer:"return=minimal"});form.reset();chooseCountry(countries.find(c=>c.region==="TR")||selectedCountry);status($("#joinStatus"),"");$("#successDialog").showModal()}catch(err){status($("#joinStatus"),"Kayıt alınamadı: "+err.message,true)}finally{btn.disabled=false}};
+const SB = "https://kmqnpuzssotlywzsjsif.supabase.co",
+      KEY = "sb_publishable_EjtHW7oEzlKbCmHWnmUjOw_iyiPqiZ6",
+      TABLE = "fleet_members";
+
+const $ = s => document.querySelector(s),
+      status = (el, msg, error = false) => { el.textContent = msg; el.classList.toggle("error", error); };
+
+// Sessiz GIF-benzeri video barının her tarayıcıda sorunsuz başlamasını sağla
+const battleVideo = $("#battleBarVideo");
+if (battleVideo) {
+  battleVideo.muted = true;
+  battleVideo.defaultMuted = true;
+  const tryPlay = () => { battleVideo.play().catch(() => {}); };
+  if (battleVideo.readyState >= 2) tryPlay();
+  else battleVideo.addEventListener("canplay", tryPlay, { once: true });
+}
+
+async function api(path, { method = "GET", body, prefer = null } = {}) {
+  const headers = { apikey: KEY, Accept: "application/json" };
+  if (body !== undefined) headers["Content-Type"] = "application/json";
+  if (prefer) headers.Prefer = prefer;
+  const res = await fetch(SB + path, {
+    method,
+    headers,
+    body: body === undefined ? undefined : JSON.stringify(body),
+    referrerPolicy: "no-referrer"
+  });
+  const raw = await res.text();
+  let data = null;
+  try { data = raw ? JSON.parse(raw) : null; } catch {}
+  if (!res.ok) throw Error(data?.message || data?.msg || data?.error_description || data?.error || `HTTP ${res.status}`);
+  return data;
+}
+
+const countryPicker = $("#countryPicker"),
+      countryToggle = $("#countryToggle"),
+      countrySelected = $("#countrySelected"),
+      countryMenu = $("#countryMenu"),
+      countrySearch = $("#countrySearch"),
+      countryOptions = $("#countryOptions"),
+      phoneField = $("#phone"),
+      phoneHint = $("#phoneHint");
+
+let countries = [],
+    selectedCountry = { region: "TR", callingCode: "90", name: "Türkiye", flag: "🇹🇷" };
+
+function flagFor(region) {
+  return [...region].map(c => String.fromCodePoint(127397 + c.charCodeAt(0))).join("");
+}
+
+function flagAssetRegion(region) {
+  return region === "AC" || region === "TA" ? "gb" : region.toLowerCase();
+}
+
+function makeFlagImage(region) {
+  const img = document.createElement("img");
+  img.className = "country-flag";
+  img.alt = "";
+  img.width = 26;
+  img.height = 18;
+  img.loading = "lazy";
+  img.referrerPolicy = "no-referrer";
+  img.src = `https://flagcdn.com/w40/${flagAssetRegion(region)}.png`;
+  return img;
+}
+
+function renderCountryOptions() {
+  const query = countrySearch.value.trim().toLocaleLowerCase("tr-TR"),
+        digits = query.replace(/\D/g, ""),
+        isCodeSearch = /^\+?\d+$/.test(query.replace(/\s/g, ""));
+  countryOptions.replaceChildren();
+  const filtered = countries.filter(c =>
+    !query ||
+    c.name.toLocaleLowerCase("tr-TR").includes(query) ||
+    (isCodeSearch && c.callingCode.startsWith(digits))
+  );
+  if (!filtered.length) {
+    const empty = document.createElement("div");
+    empty.className = "country-no-results";
+    empty.textContent = "Eşleşen ülke bulunamadı.";
+    countryOptions.append(empty);
+    return;
+  }
+  for (const c of filtered) {
+    const option = document.createElement("button");
+    option.type = "button";
+    option.className = "country-option";
+    option.setAttribute("role", "option");
+    option.setAttribute("aria-selected", String(c.region === selectedCountry.region));
+    option.setAttribute("aria-label", `${c.name}, +${c.callingCode}`);
+
+    const left = document.createElement("span");
+    left.className = "country-option-left";
+    const nameEl = document.createElement("span");
+    nameEl.className = "country-option-name";
+    nameEl.textContent = c.name;
+    left.append(makeFlagImage(c.region), nameEl);
+
+    const code = document.createElement("span");
+    code.className = "code";
+    code.textContent = `+${c.callingCode}`;
+
+    option.append(left, code);
+    option.onclick = () => chooseCountry(c);
+    countryOptions.append(option);
+  }
+}
+
+function chooseCountry(c) {
+  selectedCountry = c;
+  countrySelected.textContent = `+${c.callingCode}`;
+  $("#countrySelectedFlag").src = `https://flagcdn.com/w40/${flagAssetRegion(c.region)}.png`;
+  countryToggle.setAttribute("aria-label", `${c.name}, +${c.callingCode}`);
+  countryMenu.hidden = true;
+  countryToggle.setAttribute("aria-expanded", "false");
+  if (c.region === "TR") {
+    phoneField.placeholder = "Örn. 5414123412";
+    phoneHint.textContent = "Ülke kodunu seçip numaranı kod olmadan yaz. Türkiye örneği: 5414123412 (+90 otomatik eklenir).";
+  } else {
+    phoneField.placeholder = "Ülke kodu seçili; numaranı yaz";
+    phoneHint.textContent = "Seçtiğin ülkenin telefon numarasını alan kodu olmadan yaz. Ülke kodu otomatik eklenir.";
+  }
+  renderCountryOptions();
+}
+
+async function loadCountries() {
+  try {
+    let res = await fetch("country-codes.json");
+    if (!res.ok) res = await fetch("/filo/country-codes.json");
+    if (!res.ok) throw Error("country list");
+    const data = await res.json(),
+          names = new Intl.DisplayNames(["tr"], { type: "region" });
+    countries = data
+      .map(c => ({ ...c, name: names.of(c.region), flag: flagFor(c.region) }))
+      .sort((a, b) => a.name.localeCompare(b.name, "tr"));
+    chooseCountry(countries.find(c => c.region === "TR") || selectedCountry);
+  } catch {
+    phoneHint.textContent = "Ülke listesi yüklenemedi. Sayfayı yenileyip tekrar deneyin.";
+  }
+}
+
+loadCountries();
+
+countryToggle.onclick = () => {
+  const opening = countryMenu.hidden;
+  countryMenu.hidden = !opening;
+  countryToggle.setAttribute("aria-expanded", String(opening));
+  if (opening) {
+    countrySearch.value = "";
+    renderCountryOptions();
+    countrySearch.focus();
+  }
+};
+
+countrySearch.oninput = renderCountryOptions;
+countrySearch.onkeydown = e => {
+  if (e.key === "Escape") {
+    countryMenu.hidden = true;
+    countryToggle.setAttribute("aria-expanded", "false");
+    countryToggle.focus();
+  } else if (e.key === "Enter") {
+    e.preventDefault();
+    countryOptions.querySelector(".country-option")?.click();
+  } else if (e.key === "ArrowDown") {
+    e.preventDefault();
+    countryOptions.querySelector(".country-option")?.focus();
+  }
+};
+
+document.addEventListener("click", e => {
+  if (!countryPicker.contains(e.target)) {
+    countryMenu.hidden = true;
+    countryToggle.setAttribute("aria-expanded", "false");
+  }
+});
+
+function normalizePhone() {
+  const region = selectedCountry.region,
+        code = selectedCountry.callingCode,
+        raw = phoneField.value.trim(),
+        digits = raw.replace(/\D/g, "");
+  let national = digits;
+  if (region === "TR") {
+    if (!/^5\d{9}$/.test(digits)) {
+      throw Error("Numarayı ülke kodu olmadan 10 rakam gir. Türkiye örneği: 5414123412 (+90 otomatik eklenir).");
+    }
+    national = digits;
+  } else if (region !== "IT") {
+    national = national.replace(/^0+/, "");
+  }
+  const full = code + national;
+  if (!/^[1-9]\d{6,14}$/.test(full)) {
+    throw Error("Seçtiğin ülkenin alan koduyla birlikte telefon numarası 7–15 rakam arasında olmalı.");
+  }
+  return "+" + full;
+}
+
+function switchView(viewId, scrollToDeck = false) {
+  document.querySelectorAll(".tab").forEach(x => x.classList.toggle("active", x.dataset.view === viewId));
+  document.querySelectorAll(".nav-jump").forEach(x => x.classList.toggle("active", x.dataset.jump === viewId));
+  document.querySelectorAll(".view").forEach(x => x.classList.toggle("hidden", x.id !== viewId));
+  if (viewId === "members") loadMembers();
+  if (scrollToDeck) $("#deck").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+document.querySelectorAll(".tab").forEach(b => {
+  b.onclick = () => switchView(b.dataset.view, false);
+});
+
+document.querySelectorAll(".nav-jump").forEach(b => {
+  b.onclick = () => switchView(b.dataset.jump, true);
+});
+
+let members = [], memberPage = 0, membersLoaded = false;
+const PAGE_SIZE = 30;
+
+function updateMemberBadges(count) {
+  $("#memberCount").textContent = `${count} ÜYE`;
+  $("#tabMemberCount").textContent = String(count);
+  $("#heroMemberCount").textContent = String(count);
+  $("#navMemberBadge").textContent = `${count} Kaptan · [1-C]`;
+}
+
+function renderMembers() {
+  const body = $("#memberCards"),
+        query = $("#memberSearch").value.trim().toLocaleLowerCase("tr-TR"),
+        filtered = members.filter(m => `${m.nickname} ${m.game_id}`.toLocaleLowerCase("tr-TR").includes(query)),
+        pages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  memberPage = Math.min(memberPage, pages - 1);
+  body.replaceChildren();
+  $("#pageInfo").textContent = filtered.length ? `${memberPage + 1} / ${pages} · ${filtered.length} oyuncu` : "0 oyuncu";
+  $("#prevPage").disabled = memberPage === 0;
+  $("#nextPage").disabled = memberPage >= pages - 1;
+
+  if (!filtered.length) {
+    const empty = document.createElement("div");
+    empty.className = "member-empty";
+    empty.textContent = members.length ? "Aramanla eşleşen oyuncu bulunamadı." : "Henüz listelenecek üye yok.";
+    body.append(empty);
+    return;
+  }
+
+  filtered.slice(memberPage * PAGE_SIZE, (memberPage + 1) * PAGE_SIZE).forEach(m => {
+    const card = document.createElement("article");
+    card.className = "member-card";
+    const icon = document.createElement("div");
+    icon.className = "member-icon";
+    icon.setAttribute("aria-hidden", "true");
+    icon.innerHTML = '<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"></circle><path d="M4.8 20a7.2 7.2 0 0 1 14.4 0"></path></svg>';
+    const name = document.createElement("h3");
+    name.textContent = m.nickname;
+    const label = document.createElement("span");
+    label.className = "member-id-label";
+    label.textContent = "OYUNCU ID";
+    const id = document.createElement("div");
+    id.className = "member-id";
+    id.textContent = m.game_id;
+    card.append(icon, name, label, id);
+    body.append(card);
+  });
+}
+
+async function loadMembers(silent = false) {
+  if (!silent) status($("#memberStatus"), "Üye listesi yükleniyor…");
+  try {
+    members = await api(`/rest/v1/${TABLE}?select=nickname,game_id&order=nickname.asc`);
+    membersLoaded = true;
+    updateMemberBadges(members.length);
+    memberPage = 0;
+    renderMembers();
+    if (!silent) status($("#memberStatus"), "");
+  } catch (e) {
+    if (!silent) status($("#memberStatus"), "Üye listesi alınamadı: " + e.message, true);
+  }
+}
+
+// Sayfa açılışında üye sayısını arka planda sessizce getir
+loadMembers(true);
+
+$("#memberSearch").addEventListener("input", () => { memberPage = 0; renderMembers(); });
+$("#prevPage").onclick = () => { memberPage--; renderMembers(); };
+$("#nextPage").onclick = () => { memberPage++; renderMembers(); };
+$("#closeSuccess").onclick = () => $("#successDialog").close();
+
+$("#joinForm").onsubmit = async e => {
+  e.preventDefault();
+  const form = e.currentTarget, btn = e.submitter;
+  btn.disabled = true;
+  status($("#joinStatus"), "Kayıt gönderiliyor…");
+  try {
+    const phone = normalizePhone();
+    await api(`/rest/v1/${TABLE}`, {
+      method: "POST",
+      body: {
+        nickname: $("#nickname").value.trim(),
+        game_id: $("#gameId").value.trim(),
+        phone
+      },
+      prefer: "return=minimal"
+    });
+    form.reset();
+    chooseCountry(countries.find(c => c.region === "TR") || selectedCountry);
+    status($("#joinStatus"), "");
+    $("#successDialog").showModal();
+    loadMembers(true);
+  } catch (err) {
+    status($("#joinStatus"), "Kayıt alınamadı: " + err.message, true);
+  } finally {
+    btn.disabled = false;
+  }
+};
 </script>
 </body>
 </html>
