@@ -468,12 +468,18 @@
       <section id="vFleet" class="hidden">
         <div class="panel">
           <div class="tools-bar">
-            <div><b>The Last Alliance [TLA] · [1-C]</b><div class="dim">Oyuncu kayıtları — telefon bilgileri yalnızca bu yönetim panelinde görünür.</div></div>
-            <span class="sp"></span><span class="dim" id="fleetCount">0 kayıt</span>
+            <div><b>The Last Alliance [TLA] · [1-C]</b><div class="dim">Oyuncu kayıtları — telefon ve WhatsApp durumu yalnızca bu yönetim panelinde görünür.</div></div>
+            <span class="sp"></span>
+            <div class="seg" id="fleetWaFilter">
+              <button type="button" data-wa="all" class="on">Hepsi <span class="cnt" id="fleetWaAllCnt">0</span></button>
+              <button type="button" data-wa="yes">WP Üye <span class="cnt" id="fleetWaYesCnt">0</span></button>
+              <button type="button" data-wa="no">WP Üye Değil <span class="cnt" id="fleetWaNoCnt">0</span></button>
+            </div>
+            <span class="dim" id="fleetCount">0 kayıt</span>
             <div class="search-wrap"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="search" id="fleetSearch" placeholder="Nick, oyuncu ID veya telefon ara"></div>
             <button class="ghost sm" id="fleetRefresh">Yenile</button>
           </div>
-          <div class="tbl"><table style="min-width:740px"><thead><tr><th>Kayıt</th><th>Oyuncu nicki</th><th>Oyuncu ID</th><th>Telefon</th><th style="text-align:right">İşlem</th></tr></thead><tbody id="fleetRows"></tbody></table><div class="empty hidden" id="fleetEmpty">Kayıt bulunamadı.</div><div class="dim" id="fleetMsg" style="padding:12px"></div></div>
+          <div class="tbl"><table style="min-width:860px"><thead><tr><th>Kayıt</th><th>Oyuncu nicki</th><th>Oyuncu ID</th><th>Telefon</th><th>WhatsApp Grubu</th><th style="text-align:right">İşlem</th></tr></thead><tbody id="fleetRows"></tbody></table><div class="empty hidden" id="fleetEmpty">Kayıt bulunamadı.</div><div class="dim" id="fleetMsg" style="padding:12px"></div></div>
         </div>
       </section>
 
@@ -989,13 +995,25 @@ async function loadPeople(manual){
   } catch(e){ toast(e.message); }
 }
 
+let fleetWaFilter = "all", fleetHasWaCol = true;
 async function loadFleet(){
   const msg=$("fleetMsg"); msg.textContent="Filo kayıtları yükleniyor…";
   try {
-    fleetMembers = await api("GET","/rest/v1/fleet_members?select=id,nickname,game_id,phone,created_at&order=created_at.desc") || [];
+    try {
+      fleetMembers = await api("GET","/rest/v1/fleet_members?select=id,nickname,game_id,phone,whatsapp_member,created_at&order=created_at.desc") || [];
+      fleetHasWaCol = true;
+      msg.textContent="";
+    } catch (e) {
+      if (/whatsapp_member/i.test(String(e.message||""))) {
+        fleetMembers = await api("GET","/rest/v1/fleet_members?select=id,nickname,game_id,phone,created_at&order=created_at.desc") || [];
+        fleetHasWaCol = false;
+        msg.textContent="WhatsApp sütunu henüz veritabanında yok · Supabase SQL Editor'de güncel supabase/filo_members.sql dosyasını çalıştır.";
+      } else {
+        throw e;
+      }
+    }
     $("fleetCnt").textContent=String(fleetMembers.length);
     renderFleet();
-    msg.textContent="";
   } catch(e) {
     fleetMembers=[]; $("fleetCnt").textContent="!"; $("fleetCount").textContent="Kayıtlar alınamadı";
     $("fleetRows").textContent=""; $("fleetEmpty").classList.remove("hidden");
@@ -1004,14 +1022,44 @@ async function loadFleet(){
 }
 function renderFleet(){
   const q=$("fleetSearch").value.trim().toLocaleLowerCase("tr-TR");
-  const list=fleetMembers.filter(m=>[m.nickname,m.game_id,m.phone].some(v=>String(v||"").toLocaleLowerCase("tr-TR").includes(q)));
+  const yesCnt=fleetMembers.filter(m=>m.whatsapp_member===true).length;
+  const noCnt=fleetMembers.filter(m=>m.whatsapp_member===false).length;
+  $("fleetWaAllCnt").textContent=String(fleetMembers.length);
+  $("fleetWaYesCnt").textContent=String(yesCnt);
+  $("fleetWaNoCnt").textContent=String(noCnt);
+  const list=fleetMembers.filter(m=>{
+    if(fleetWaFilter==="yes" && m.whatsapp_member!==true) return false;
+    if(fleetWaFilter==="no" && m.whatsapp_member!==false) return false;
+    return [m.nickname,m.game_id,m.phone].some(v=>String(v||"").toLocaleLowerCase("tr-TR").includes(q));
+  });
   const body=$("fleetRows"); body.textContent="";
-  $("fleetCount").textContent=`${fleetMembers.length} kayıt`;
+  $("fleetCount").textContent=`${list.length} / ${fleetMembers.length} kayıt`;
   $("fleetEmpty").classList.toggle("hidden",list.length>0);
-  $("fleetEmpty").textContent=fleetMembers.length?"Aramana uygun filo kaydı yok.":"Henüz filo kaydı yok.";
+  $("fleetEmpty").textContent=fleetMembers.length?"Aramana veya filtreye uygun filo kaydı yok.":"Henüz filo kaydı yok.";
   for(const m of list){
     const tr=el("tr");
     tr.append(el("td","dim",fmt(m.created_at)),el("td","",m.nickname),el("td","mono",m.game_id),el("td","",m.phone));
+    const waTd=el("td");
+    const waBtn=el("button","pill "+(m.whatsapp_member===true?"ok":m.whatsapp_member===false?"warn":"none"),m.whatsapp_member===true?"Üye":m.whatsapp_member===false?"Üye değil":"Belirtilmedi");
+    waBtn.type="button";
+    waBtn.style.border="0";
+    waBtn.style.cursor=fleetHasWaCol?"pointer":"default";
+    waBtn.title=fleetHasWaCol?"Durumu değiştirmek için tıkla":"Önce SQL güncellemesini çalıştır";
+    if(fleetHasWaCol){
+      waBtn.onclick=async()=>{
+        const nextVal=m.whatsapp_member!==true;
+        waBtn.disabled=true;
+        try{
+          await api("PATCH","/rest/v1/fleet_members?id=eq."+encodeURIComponent(m.id),{whatsapp_member:nextVal});
+          m.whatsapp_member=nextVal;
+          renderFleet();
+          toast(m.nickname+": "+(nextVal?"WhatsApp üyesi işaretlendi":"WhatsApp üyesi değil işaretlendi"));
+        }catch(e){toast("Durum güncellenemedi: "+e.message);}
+        finally{waBtn.disabled=false;}
+      };
+    }
+    waTd.append(waBtn);
+    tr.append(waTd);
     const td=el("td");td.style.textAlign="right";
     const del=el("button","danger sm","Sil");
     del.onclick=async()=>{
@@ -1022,6 +1070,13 @@ function renderFleet(){
     td.append(del);tr.append(td);body.append(tr);
   }
 }
+document.querySelectorAll("#fleetWaFilter button").forEach(b=>{
+  b.onclick=()=>{
+    fleetWaFilter=b.dataset.wa;
+    document.querySelectorAll("#fleetWaFilter button").forEach(x=>x.classList.toggle("on",x===b));
+    renderFleet();
+  };
+});
 $("fleetSearch").oninput=renderFleet;
 $("fleetRefresh").onclick=loadFleet;
 

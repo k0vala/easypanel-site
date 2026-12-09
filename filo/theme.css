@@ -858,6 +858,52 @@ input {
   font-size: 0.84rem;
 }
 
+/* WhatsApp Group Radio Choice */
+.wa-group {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+}
+
+.wa-option {
+  position: relative;
+  display: flex !important;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 !important;
+  padding: 0.78rem 0.92rem;
+  border-radius: 9px;
+  border: 1px solid rgba(168, 129, 63, 0.45);
+  background: rgba(10, 6, 4, 0.78);
+  color: var(--sb-cream) !important;
+  font-size: 0.86rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.01em !important;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.wa-option:hover {
+  border-color: var(--sb-gold);
+  background: rgba(44, 26, 18, 0.72);
+}
+
+.wa-option input[type="radio"] {
+  width: 16px !important;
+  height: 16px !important;
+  margin: 0;
+  accent-color: var(--sb-gold-bright);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.wa-option:has(input:checked) {
+  border-color: var(--sb-gold-bright);
+  background: linear-gradient(180deg, rgba(168, 129, 63, 0.24), rgba(44, 26, 18, 0.85));
+  color: var(--sb-gold-bright) !important;
+  box-shadow: 0 0 0 2px rgba(255, 232, 133, 0.14);
+}
+
 /* Consent Checkbox */
 .consent {
   position: relative;
@@ -1610,6 +1656,10 @@ input {
   }
 
   .phone-entry {
+    grid-template-columns: 1fr;
+  }
+
+  .wa-group {
     grid-template-columns: 1fr;
   }
 

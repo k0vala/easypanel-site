@@ -8,8 +8,12 @@ create table if not exists public.fleet_members (
   nickname text not null check (char_length(btrim(nickname)) between 1 and 32),
   game_id text not null check (char_length(btrim(game_id)) between 1 and 40),
   phone text not null check (char_length(btrim(phone)) between 1 and 24),
+  whatsapp_member boolean,
   created_at timestamptz not null default now()
 );
+
+alter table public.fleet_members
+  add column if not exists whatsapp_member boolean;
 
 -- Daha önce ikinci gemi alanı için eklenmiş zorunluluğu kaldır; bu alan kullanılmıyor.
 alter table public.fleet_members
@@ -35,9 +39,10 @@ end $$;
 alter table public.fleet_members enable row level security;
 
 revoke all on table public.fleet_members from anon, authenticated;
-grant insert (nickname, game_id, phone) on table public.fleet_members to anon, authenticated;
+grant insert (nickname, game_id, phone, whatsapp_member) on table public.fleet_members to anon, authenticated;
 grant select (nickname, game_id) on table public.fleet_members to anon;
 grant select, delete on table public.fleet_members to authenticated;
+grant update (whatsapp_member) on table public.fleet_members to authenticated;
 
 drop policy if exists fleet_members_public_insert on public.fleet_members;
 create policy fleet_members_public_insert
@@ -58,5 +63,11 @@ drop policy if exists fleet_members_admin_delete on public.fleet_members;
 create policy fleet_members_admin_delete
   on public.fleet_members for delete to authenticated
   using (public.is_admin());
+
+drop policy if exists fleet_members_admin_update on public.fleet_members;
+create policy fleet_members_admin_update
+  on public.fleet_members for update to authenticated
+  using (public.is_admin())
+  with check (public.is_admin());
 
 notify pgrst, 'reload schema';
