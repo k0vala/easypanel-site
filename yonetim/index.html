@@ -1001,6 +1001,14 @@ async function loadPeople(manual){
 }
 
 let fleetWaFilter = "all", fleetStatusFilter = "all", fleetHasExtraCols = true;
+const FLEET_ROLES = {
+  "17":  { order: 1, label: "Lider",            bg: "rgba(220,38,38,.18)",  fg: "#ef4444" },
+  "706": { order: 2, label: "Sunucu Yetkilisi", bg: "rgba(147,51,234,.22)", fg: "#a855f7" },
+  "25":  { order: 3, label: "Yardımcı",         bg: "rgba(37,99,235,.20)",  fg: "#3b82f6" },
+  "31":  { order: 4, label: "Yardımcı",         bg: "rgba(37,99,235,.20)",  fg: "#3b82f6" },
+  "44":  { order: 5, label: "Yardımcı",         bg: "rgba(37,99,235,.20)",  fg: "#3b82f6" },
+  "597": { order: 6, label: "Yardımcı",         bg: "rgba(37,99,235,.20)",  fg: "#3b82f6" }
+};
 async function loadFleet(){
   const msg=$("fleetMsg"); msg.textContent="Filo kayıtları yükleniyor…";
   try {
@@ -1037,7 +1045,13 @@ function renderFleet(){
     if(fleetWaFilter==="no" && m.whatsapp_member!==false) return false;
     if(fleetStatusFilter==="yes" && m.fleet_member!==true) return false;
     if(fleetStatusFilter==="no" && m.fleet_member!==false) return false;
-    return [m.nickname,m.game_id,m.phone,m.ship_level!=null?`lv ${m.ship_level}`:""].some(v=>String(v||"").toLocaleLowerCase("tr-TR").includes(q));
+    const roleInfo=FLEET_ROLES[String(m.game_id||"").trim()];
+    return [m.nickname,m.game_id,m.phone,m.ship_level!=null?`lv ${m.ship_level}`:"",roleInfo?roleInfo.label:""].some(v=>String(v||"").toLocaleLowerCase("tr-TR").includes(q));
+  }).sort((a,b)=>{
+    const ra=FLEET_ROLES[String(a.game_id||"").trim()]?.order ?? 999;
+    const rb=FLEET_ROLES[String(b.game_id||"").trim()]?.order ?? 999;
+    if(ra!==rb) return ra-rb;
+    return 0;
   });
   const body=$("fleetRows"); body.textContent="";
   $("fleetCount").textContent=`${list.length} / ${fleetMembers.length} kayıt`;
@@ -1045,9 +1059,19 @@ function renderFleet(){
   $("fleetEmpty").textContent=fleetMembers.length?"Aramana veya filtreye uygun filo kaydı yok.":"Henüz filo kaydı yok.";
   for(const m of list){
     const tr=el("tr");
+    const roleInfo=FLEET_ROLES[String(m.game_id||"").trim()];
+    const nickTd=el("td");
+    nickTd.append(el("span","",m.nickname));
+    if(roleInfo){
+      const rb=el("span","pill",roleInfo.label);
+      rb.style.marginLeft="7px";
+      rb.style.background=roleInfo.bg;
+      rb.style.color=roleInfo.fg;
+      nickTd.append(rb);
+    }
     const lvTd=el("td");
     lvTd.append(m.ship_level!=null ? el("span","pill info",`Seviye ${m.ship_level}`) : el("span","pill none","—"));
-    tr.append(el("td","dim",fmt(m.created_at)),el("td","",m.nickname),el("td","mono",m.game_id),lvTd,el("td","",m.phone));
+    tr.append(el("td","dim",fmt(m.created_at)),nickTd,el("td","mono",m.game_id),lvTd,el("td","",m.phone));
 
     const flTd=el("td");
     const flBtn=el("button","pill "+(m.fleet_member===true?"ok":m.fleet_member===false?"warn":"none"),m.fleet_member===true?"Üye":m.fleet_member===false?"Üye değil":"Belirtilmedi");

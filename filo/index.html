@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme.css?v=2026-seabattles-v4">
+<link rel="stylesheet" href="theme.css?v=2026-seabattles-v5">
 </head>
 <body>
 
@@ -246,6 +246,11 @@
       <div class="member-tools">
         <input id="memberSearch" type="search" placeholder="Nick veya oyuncu ID ara…" aria-label="Nick veya oyuncu ID ara">
         <span id="pageInfo"></span>
+      </div>
+
+      <div class="leaders-section" id="leadersSection" hidden>
+        <div class="leaders-label"><span>⚔</span><span>FİLO YÖNETİMİ</span></div>
+        <div class="leaders-grid" id="leaderCards" aria-live="polite"></div>
       </div>
 
       <div class="member-grid" id="memberCards" aria-live="polite"></div>
@@ -496,6 +501,57 @@ document.querySelectorAll(".nav-jump").forEach(b => {
 let members = [], memberPage = 0, membersLoaded = false;
 const PAGE_SIZE = 30;
 
+// Yetkili kadrosu: En üstte Lider -> yanında Sunucu Yetkilisi -> yanında Yardımcılar
+const OFFICIALS = [
+  { game_id: "17",  nickname: "CoachTR",      role: "leader",  label: "Lider",            icon: "👑" },
+  { game_id: "706", nickname: "DOCTOR",       role: "admin",   label: "Sunucu Yetkilisi", icon: "⚡" },
+  { game_id: "25",  nickname: "Charmender",   role: "officer", label: "Yardımcı",         icon: "⚔" },
+  { game_id: "31",  nickname: "SMASH",        role: "officer", label: "Yardımcı",         icon: "⚔" },
+  { game_id: "44",  nickname: "BADPROBLEM37", role: "officer", label: "Yardımcı",         icon: "⚔" },
+  { game_id: "597", nickname: "Levent19",     role: "officer", label: "Yardımcı",         icon: "⚔" }
+];
+const OFFICIAL_IDS = new Set(OFFICIALS.map(o => o.game_id));
+
+function makeMemberCard(m, official = null) {
+  const card = document.createElement("article");
+  card.className = official ? `member-card role-${official.role}` : "member-card";
+  const icon = document.createElement("div");
+  icon.className = "member-icon";
+  icon.setAttribute("aria-hidden", "true");
+  icon.innerHTML = '<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"></circle><path d="M4.8 20a7.2 7.2 0 0 1 14.4 0"></path></svg>';
+  card.append(icon);
+  if (official) {
+    const badge = document.createElement("span");
+    badge.className = "role-badge";
+    badge.textContent = `${official.icon} ${official.label}`;
+    card.append(badge);
+  }
+  const name = document.createElement("h3");
+  name.textContent = m.nickname;
+  const label = document.createElement("span");
+  label.className = "member-id-label";
+  label.textContent = "OYUNCU ID";
+  const id = document.createElement("div");
+  id.className = "member-id";
+  id.textContent = m.game_id;
+  card.append(name, label, id);
+  return card;
+}
+
+function getMergedRoster() {
+  const byId = new Map();
+  for (const m of members) byId.set(String(m.game_id).trim(), m);
+  const leaders = OFFICIALS.map(o => {
+    const dbMatch = byId.get(o.game_id);
+    return {
+      member: dbMatch ? { nickname: dbMatch.nickname, game_id: dbMatch.game_id } : { nickname: o.nickname, game_id: o.game_id },
+      official: o
+    };
+  });
+  const regulars = members.filter(m => !OFFICIAL_IDS.has(String(m.game_id).trim()));
+  return { leaders, regulars, total: leaders.length + regulars.length };
+}
+
 function updateMemberBadges(count) {
   $("#memberCount").textContent = `${count} ÜYE`;
   $("#tabMemberCount").textContent = String(count);
@@ -504,41 +560,41 @@ function updateMemberBadges(count) {
 }
 
 function renderMembers() {
-  const body = $("#memberCards"),
+  const leadersSec = $("#leadersSection"),
+        leadersEl = $("#leaderCards"),
+        body = $("#memberCards"),
         query = $("#memberSearch").value.trim().toLocaleLowerCase("tr-TR"),
-        filtered = members.filter(m => `${m.nickname} ${m.game_id}`.toLocaleLowerCase("tr-TR").includes(query)),
-        pages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+        { leaders, regulars } = getMergedRoster();
+
+  const matchFn = (m, label = "") => `${m.nickname} ${m.game_id} ${label}`.toLocaleLowerCase("tr-TR").includes(query);
+  const matchedLeaders = leaders.filter(item => matchFn(item.member, item.official.label));
+  const matchedRegulars = regulars.filter(m => matchFn(m));
+
+  leadersEl.replaceChildren();
+  leadersSec.hidden = matchedLeaders.length === 0;
+  for (const item of matchedLeaders) {
+    leadersEl.append(makeMemberCard(item.member, item.official));
+  }
+
+  const pages = Math.max(1, Math.ceil(matchedRegulars.length / PAGE_SIZE));
   memberPage = Math.min(memberPage, pages - 1);
   body.replaceChildren();
-  $("#pageInfo").textContent = filtered.length ? `${memberPage + 1} / ${pages} · ${filtered.length} oyuncu` : "0 oyuncu";
+
+  const totalShown = matchedLeaders.length + matchedRegulars.length;
+  $("#pageInfo").textContent = totalShown ? `${memberPage + 1} / ${pages} · ${totalShown} oyuncu` : "0 oyuncu";
   $("#prevPage").disabled = memberPage === 0;
   $("#nextPage").disabled = memberPage >= pages - 1;
 
-  if (!filtered.length) {
+  if (!totalShown) {
     const empty = document.createElement("div");
     empty.className = "member-empty";
-    empty.textContent = members.length ? "Aramanla eşleşen oyuncu bulunamadı." : "Henüz listelenecek üye yok.";
+    empty.textContent = "Aramanla eşleşen oyuncu bulunamadı.";
     body.append(empty);
     return;
   }
 
-  filtered.slice(memberPage * PAGE_SIZE, (memberPage + 1) * PAGE_SIZE).forEach(m => {
-    const card = document.createElement("article");
-    card.className = "member-card";
-    const icon = document.createElement("div");
-    icon.className = "member-icon";
-    icon.setAttribute("aria-hidden", "true");
-    icon.innerHTML = '<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"></circle><path d="M4.8 20a7.2 7.2 0 0 1 14.4 0"></path></svg>';
-    const name = document.createElement("h3");
-    name.textContent = m.nickname;
-    const label = document.createElement("span");
-    label.className = "member-id-label";
-    label.textContent = "OYUNCU ID";
-    const id = document.createElement("div");
-    id.className = "member-id";
-    id.textContent = m.game_id;
-    card.append(icon, name, label, id);
-    body.append(card);
+  matchedRegulars.slice(memberPage * PAGE_SIZE, (memberPage + 1) * PAGE_SIZE).forEach(m => {
+    body.append(makeMemberCard(m, null));
   });
 }
 
@@ -547,7 +603,7 @@ async function loadMembers(silent = false) {
   try {
     members = await api(`/rest/v1/${TABLE}?select=nickname,game_id&order=nickname.asc`);
     membersLoaded = true;
-    updateMemberBadges(members.length);
+    updateMemberBadges(getMergedRoster().total);
     memberPage = 0;
     renderMembers();
     if (!silent) status($("#memberStatus"), "");

@@ -1306,6 +1306,193 @@ input {
   gap: 0.85rem;
 }
 
+/* Pinned Leadership Row (Lider -> Sunucu Yetkilisi -> Yardımcılar) */
+.leaders-section {
+  margin-bottom: 1.45rem;
+  padding-bottom: 1.35rem;
+  border-bottom: 1px solid rgba(168, 129, 63, 0.28);
+}
+
+.leaders-label {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 0.78rem;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sb-gold-bright);
+}
+
+.leaders-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(201, 168, 106, 0.45), transparent);
+}
+
+.leaders-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.role-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.24rem;
+  margin-bottom: 0.52rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+/* 1. LİDER — Kraliyet Kırmızısı */
+.member-card.role-leader {
+  border-color: rgba(239, 68, 68, 0.65);
+  background:
+    radial-gradient(ellipse at 50% -15%, rgba(220, 38, 38, 0.42) 0%, transparent 68%),
+    linear-gradient(155deg, #321114 0%, #150709 100%);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55), 0 0 22px rgba(239, 68, 68, 0.18);
+}
+
+.member-card.role-leader::before {
+  background: linear-gradient(90deg, transparent, #ff6b6b, transparent);
+  opacity: 0.95;
+}
+
+.member-card.role-leader::after {
+  content: '👑';
+  font-size: 11px;
+  opacity: 0.9;
+}
+
+.member-card.role-leader:hover {
+  border-color: #ff6b6b;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.68), 0 0 26px rgba(239, 68, 68, 0.34);
+}
+
+.member-card.role-leader .member-icon {
+  border-color: #ff6b6b;
+  background: radial-gradient(circle at 35% 30%, #7f1d1d, #24080a);
+  color: #ff9a9a;
+}
+
+.member-card.role-leader h3 {
+  color: #ffe4e4;
+}
+
+.member-card.role-leader .role-badge {
+  background: rgba(220, 38, 38, 0.24);
+  border: 1px solid rgba(248, 113, 113, 0.65);
+  color: #ff8a8a;
+}
+
+.member-card.role-leader .member-id {
+  border-color: rgba(248, 113, 113, 0.45);
+  color: #ff9a9a;
+}
+
+/* 2. SUNUCU YETKİLİSİ (DOCTOR) — İmparatorluk Moru / Ametist */
+.member-card.role-admin {
+  border-color: rgba(192, 132, 252, 0.7);
+  background:
+    radial-gradient(ellipse at 50% -15%, rgba(147, 51, 234, 0.45) 0%, transparent 68%),
+    linear-gradient(155deg, #27133a 0%, #11081c 100%);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55), 0 0 24px rgba(168, 85, 247, 0.22);
+}
+
+.member-card.role-admin::before {
+  background: linear-gradient(90deg, transparent, #d8b4fe, transparent);
+  opacity: 0.95;
+}
+
+.member-card.role-admin::after {
+  content: '⚡';
+  font-size: 11px;
+  color: #d8b4fe;
+  opacity: 0.92;
+}
+
+.member-card.role-admin:hover {
+  border-color: #d8b4fe;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.68), 0 0 28px rgba(192, 132, 252, 0.36);
+}
+
+.member-card.role-admin .member-icon {
+  border-color: #c084fc;
+  background: radial-gradient(circle at 35% 30%, #581c87, #190929);
+  color: #e9d5ff;
+}
+
+.member-card.role-admin h3 {
+  color: #f3e8ff;
+}
+
+.member-card.role-admin .role-badge {
+  background: rgba(147, 51, 234, 0.28);
+  border: 1px solid rgba(192, 132, 252, 0.72);
+  color: #e9d5ff;
+}
+
+.member-card.role-admin .member-id {
+  border-color: rgba(192, 132, 252, 0.48);
+  color: #e9d5ff;
+}
+
+/* 3. YARDIMCI — Safir Mavi */
+.member-card.role-officer {
+  border-color: rgba(77, 163, 255, 0.58);
+  background:
+    radial-gradient(ellipse at 50% -15%, rgba(37, 99, 235, 0.36) 0%, transparent 68%),
+    linear-gradient(155deg, #10233a 0%, #07101c 100%);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.52), 0 0 20px rgba(59, 130, 246, 0.16);
+}
+
+.member-card.role-officer::before {
+  background: linear-gradient(90deg, transparent, #60a5fa, transparent);
+  opacity: 0.92;
+}
+
+.member-card.role-officer::after {
+  content: '★';
+  color: #60a5fa;
+  opacity: 0.85;
+}
+
+.member-card.role-officer:hover {
+  border-color: #60a5fa;
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.65), 0 0 24px rgba(96, 165, 250, 0.3);
+}
+
+.member-card.role-officer .member-icon {
+  border-color: #60a5fa;
+  background: radial-gradient(circle at 35% 30%, #1d4ed8, #0c1a33);
+  color: #93c5fd;
+}
+
+.member-card.role-officer h3 {
+  color: #e0f0ff;
+}
+
+.member-card.role-officer .role-badge {
+  background: rgba(37, 99, 235, 0.24);
+  border: 1px solid rgba(96, 165, 250, 0.62);
+  color: #93c5fd;
+}
+
+.member-card.role-officer .member-id {
+  border-color: rgba(96, 165, 250, 0.45);
+  color: #93c5fd;
+}
+
 .member-card {
   position: relative;
   overflow: hidden;
@@ -1616,6 +1803,10 @@ input {
   .member-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
+
+  .leaders-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 720px) {
@@ -1689,6 +1880,11 @@ input {
 
   .member-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  .leaders-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.65rem;
   }
 }
