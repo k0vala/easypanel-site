@@ -626,6 +626,8 @@ $("#joinForm").onsubmit = async e => {
   btn.disabled = true;
   status($("#joinStatus"), "Kayıt gönderiliyor…");
   try {
+    const nickname = $("#nickname").value.trim();
+    const game_id = $("#gameId").value.trim();
     const phone = normalizePhone();
     const waRadio = form.querySelector('input[name="whatsappMember"]:checked');
     if (!waRadio) throw Error("Lütfen WhatsApp grubuna üye olup olmadığını seç.");
@@ -633,12 +635,22 @@ $("#joinForm").onsubmit = async e => {
     if (!fleetRadio) throw Error("Lütfen filoya üye olup olmadığını seç.");
     const levelRadio = form.querySelector('input[name="shipLevel"]:checked');
     if (!levelRadio) throw Error("Lütfen 1 ile 12 arasında gemi seviyeni seç.");
+
+    // Önceden gönderilen nick veya oyuncu ID kontrolü (aynı telefon birden fazla gemide kullanılabilir)
+    const norm = v => String(v || "").trim().toLocaleLowerCase("tr-TR");
+    const existing = await api(`/rest/v1/${TABLE}?select=nickname,game_id`).catch(() => members);
+    const nickExists = existing.some(m => norm(m.nickname) === norm(nickname));
+    const idExists = existing.some(m => norm(m.game_id) === norm(game_id));
+    if (nickExists && idExists) throw Error("Bu nick ve oyuncu ID zaten kayıtlı. Aynı gemiyi tekrar gönderemezsin.");
+    if (nickExists) throw Error("Bu oyuncu nicki zaten kayıtlı. Aynı nick ile tekrar kayıt gönderilemez.");
+    if (idExists) throw Error("Bu oyuncu ID zaten kayıtlı. Aynı ID ile tekrar kayıt gönderilemez.");
+
     const whatsapp_member = waRadio.value === "true";
     const fleet_member = fleetRadio.value === "true";
     const ship_level = Number(levelRadio.value);
     const payload = {
-      nickname: $("#nickname").value.trim(),
-      game_id: $("#gameId").value.trim(),
+      nickname,
+      game_id,
       phone,
       whatsapp_member,
       fleet_member,
@@ -647,7 +659,8 @@ $("#joinForm").onsubmit = async e => {
     try {
       await api(`/rest/v1/${TABLE}`, { method: "POST", body: payload, prefer: "return=minimal" });
     } catch (postErr) {
-      if (/whatsapp_member|fleet_member|ship_level/i.test(String(postErr.message || ""))) {
+      const msg = String(postErr.message || "");
+      if (/whatsapp_member|fleet_member|ship_level/i.test(msg)) {
         const basePayload = {
           nickname: payload.nickname,
           game_id: payload.game_id,
@@ -664,7 +677,16 @@ $("#joinForm").onsubmit = async e => {
     $("#successDialog").showModal();
     loadMembers(true);
   } catch (err) {
-    status($("#joinStatus"), "Kayıt alınamadı: " + err.message, true);
+    const m = String(err.message || "");
+    if (/fleet_members_nickname_unique_idx/i.test(m)) {
+      status($("#joinStatus"), "Bu oyuncu nicki zaten kayıtlı. Aynı nick ile tekrar kayıt gönderilemez.", true);
+    } else if (/fleet_members_game_id_unique_idx/i.test(m)) {
+      status($("#joinStatus"), "Bu oyuncu ID zaten kayıtlı. Aynı ID ile tekrar kayıt gönderilemez.", true);
+    } else if (/duplicate key|23505/i.test(m)) {
+      status($("#joinStatus"), "Bu nick veya oyuncu ID zaten kayıtlı.", true);
+    } else {
+      status($("#joinStatus"), "Kayıt alınamadı: " + m, true);
+    }
   } finally {
     btn.disabled = false;
   }

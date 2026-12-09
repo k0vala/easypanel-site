@@ -57,6 +57,13 @@ begin
   end if;
 end $$;
 
+-- Aynı nick veya oyuncu ID tekrar kaydedilemesin; aynı telefon numarası birden fazla gemide kullanılabilir.
+create unique index if not exists fleet_members_nickname_unique_idx
+  on public.fleet_members (lower(btrim(nickname)));
+
+create unique index if not exists fleet_members_game_id_unique_idx
+  on public.fleet_members (lower(btrim(game_id)));
+
 alter table public.fleet_members enable row level security;
 
 revoke all on table public.fleet_members from anon, authenticated;
