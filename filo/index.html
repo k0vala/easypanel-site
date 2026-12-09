@@ -40,7 +40,7 @@
         <button type="button" class="music-toggle" id="musicToggle" aria-pressed="true" title="Müziği aç/kapat" aria-label="Müziği aç veya kapat">
           <span id="musicIcon" aria-hidden="true"></span>
         </button>
-        <input type="range" class="music-vol" id="musicVol" min="0" max="100" step="1" value="18" aria-label="Müzik ses seviyesi" title="Ses seviyesi">
+        <input type="range" class="music-vol" id="musicVol" min="0" max="100" step="1" value="6" aria-label="Müzik ses seviyesi" title="Ses seviyesi">
         <button type="button" class="music-next" id="musicNext" title="Sonraki Viking müziği" aria-label="Sonraki müzik">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 5.5v13l9.5-6.5L5 5.5zm11 0h2.6v13H16v-13z"/></svg>
         </button>
@@ -498,7 +498,7 @@ const vikingAudio = $("#vikingAudio"),
       musicVol = $("#musicVol"),
       musicNext = $("#musicNext");
 
-const DEFAULT_VOL = 0.18;
+const DEFAULT_VOL = 0.06;
 let targetVol = DEFAULT_VOL,
     userMutedMusic = false,
     playlist = [],
