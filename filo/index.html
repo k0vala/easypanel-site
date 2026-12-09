@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme.css?v=2026-seabattles-v13">
+<link rel="stylesheet" href="theme.css?v=2026-seabattles-v14">
 </head>
 <body>
 
@@ -45,10 +45,6 @@
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 5.5v13l9.5-6.5L5 5.5zm11 0h2.6v13H16v-13z"/></svg>
         </button>
       </div>
-      <span class="fleet-live-pill" aria-live="polite">
-        <span class="live-dot" aria-hidden="true"></span>
-        <span id="navMemberBadge">TLA [1-C] Aktif</span>
-      </span>
     </div>
   </div>
 </header>
@@ -56,7 +52,24 @@
 <section class="hero-stage" id="top">
   <div class="hero-embers" aria-hidden="true"></div>
 
-  <div class="wrap">
+  <div class="wrap hero-wrap">
+    <aside class="hero-telemetry" id="heroTelemetry" aria-live="polite" title="Filo üyelerini görüntüle">
+      <div class="telemetry-row">
+        <span class="telemetry-label"><span class="live-dot" aria-hidden="true"></span><span>EN SON KAYIT OLAN ÜYE</span></span>
+        <div class="telemetry-val">
+          <span class="telemetry-name" id="latestMemberName">—</span>
+          <span class="telemetry-id" id="latestMemberId"></span>
+        </div>
+      </div>
+      <div class="telemetry-row">
+        <span class="telemetry-label"><span>⚓</span><span>TOPLAM ÜYE SAYISI</span></span>
+        <div class="telemetry-val">
+          <span class="telemetry-count" id="telemetryTotalCount">—</span>
+          <span class="telemetry-unit">Kaptan · [1-C]</span>
+        </div>
+      </div>
+    </aside>
+
     <div class="hero-inner">
       <div class="hero-crest-badge" aria-hidden="true">
         <img src="assets/tla-logo.svg?v=5" alt="TLA [1-C] Arması">
@@ -886,12 +899,24 @@ function getMergedRoster() {
   return { leaders, regulars, total: leaders.length + regulars.length };
 }
 
-function updateMemberBadges(count) {
+function updateMemberBadges(count, latest = null) {
   $("#memberCount").textContent = `${count} ÜYE`;
   $("#tabMemberCount").textContent = String(count);
   $("#heroMemberCount").textContent = String(count);
-  $("#navMemberBadge").textContent = `${count} Kaptan · [1-C]`;
+  const telCount = $("#telemetryTotalCount");
+  if (telCount) telCount.textContent = String(count);
+  if (latest) {
+    const nameEl = $("#latestMemberName"), idEl = $("#latestMemberId");
+    if (nameEl) nameEl.textContent = latest.nickname || "—";
+    if (idEl) {
+      idEl.textContent = latest.game_id ? `#${latest.game_id}` : "";
+      idEl.hidden = !latest.game_id;
+    }
+  }
 }
+
+const heroTelemetry = $("#heroTelemetry");
+if (heroTelemetry) heroTelemetry.onclick = () => switchView("members", true);
 
 function renderMembers() {
   const leadersSec = $("#leadersSection"),
@@ -935,9 +960,11 @@ function renderMembers() {
 async function loadMembers(silent = false) {
   if (!silent) status($("#memberStatus"), "Üye listesi yükleniyor…");
   try {
-    members = await api(`/rest/v1/${TABLE}?select=nickname,game_id&order=nickname.asc`);
+    const raw = await api(`/rest/v1/${TABLE}?select=nickname,game_id`);
+    const latest = raw.length ? raw[raw.length - 1] : null;
+    members = [...raw].sort((a, b) => String(a.nickname || "").localeCompare(String(b.nickname || ""), "tr"));
     membersLoaded = true;
-    updateMemberBadges(getMergedRoster().total);
+    updateMemberBadges(getMergedRoster().total, latest);
     memberPage = 0;
     renderMembers();
     if (!silent) status($("#memberStatus"), "");

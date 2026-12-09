@@ -87,6 +87,8 @@ a,
 a *,
 button:not(:disabled),
 button:not(:disabled) *,
+.hero-telemetry,
+.hero-telemetry *,
 label.wa-option,
 label.wa-option *,
 label.level-option,
@@ -374,6 +376,134 @@ input {
     radial-gradient(2px 2px at 24% 80%, rgba(255, 215, 0, 0.45), transparent);
   animation: emberFloat 14s ease-in-out infinite alternate;
   opacity: 0.78;
+}
+
+.hero-wrap {
+  position: relative;
+}
+
+/* Semi-transparent Upper-Right Hero Telemetry Card */
+.hero-telemetry {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 6;
+  width: 228px;
+  padding: 0.85rem 1rem;
+  border-radius: 14px;
+  background: linear-gradient(155deg, rgba(36, 21, 13, 0.56), rgba(12, 7, 4, 0.52));
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(201, 168, 106, 0.44);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(255, 232, 133, 0.16);
+  text-align: left;
+  transition: border-color 0.22s ease, background 0.22s ease, transform 0.2s ease;
+  animation: fadeUp 0.75s 0.08s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-telemetry::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 16%;
+  right: 16%;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, var(--sb-gold-bright), transparent);
+  opacity: 0.8;
+}
+
+.hero-telemetry:hover {
+  border-color: rgba(255, 232, 133, 0.72);
+  background: linear-gradient(155deg, rgba(44, 26, 16, 0.68), rgba(15, 9, 5, 0.62));
+  transform: translateY(-2px);
+}
+
+.telemetry-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.telemetry-row + .telemetry-row {
+  margin-top: 0.68rem;
+  padding-top: 0.68rem;
+  border-top: 1px solid rgba(201, 168, 106, 0.22);
+}
+
+.telemetry-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--sb-muted);
+}
+
+.telemetry-val {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.45rem;
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--sb-gold-bright);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+  overflow: hidden;
+}
+
+.telemetry-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.telemetry-id {
+  flex-shrink: 0;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--sb-cream);
+  padding: 0.08rem 0.44rem;
+  border-radius: 999px;
+  background: rgba(10, 6, 4, 0.55);
+  border: 1px solid rgba(201, 168, 106, 0.34);
+}
+
+.telemetry-count {
+  font-size: 1.25rem;
+  line-height: 1.1;
+}
+
+.telemetry-unit {
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--sb-cream);
+}
+
+@media (max-width: 1120px) {
+  .hero-telemetry {
+    position: relative;
+    top: auto;
+    right: auto;
+    width: min(460px, 100%);
+    margin: 0 auto 1.35rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .telemetry-row + .telemetry-row {
+    margin-top: 0;
+    padding-top: 0;
+    padding-left: 1rem;
+    border-top: 0;
+    border-left: 1px solid rgba(201, 168, 106, 0.24);
+  }
 }
 
 .hero-inner {
