@@ -973,8 +973,14 @@ function renderMembers() {
 async function loadMembers(silent = false) {
   if (!silent) status($("#memberStatus"), "Üye listesi yükleniyor…");
   try {
-    const raw = await api(`/rest/v1/${TABLE}?select=nickname,game_id`);
-    const latest = raw.length ? raw[raw.length - 1] : null;
+    let raw, latest = null;
+    try {
+      raw = await api(`/rest/v1/${TABLE}?select=nickname,game_id,created_at&order=created_at.desc`);
+      latest = raw.length ? raw[0] : null;
+    } catch {
+      raw = await api(`/rest/v1/${TABLE}?select=nickname,game_id`);
+      latest = raw.length ? raw[raw.length - 1] : null;
+    }
     members = [...raw].sort((a, b) => String(a.nickname || "").localeCompare(String(b.nickname || ""), "tr"));
     membersLoaded = true;
     updateMemberBadges(getMergedRoster().total, latest);

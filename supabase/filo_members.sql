@@ -88,7 +88,7 @@ alter table public.fleet_members enable row level security;
 
 revoke all on table public.fleet_members from anon, authenticated;
 grant insert (nickname, game_id, phone, whatsapp_member, fleet_member, ship_level) on table public.fleet_members to anon, authenticated;
-grant select (nickname, game_id) on table public.fleet_members to anon;
+grant select (nickname, game_id, created_at) on table public.fleet_members to anon;
 grant select, delete on table public.fleet_members to authenticated;
 grant update (whatsapp_member, fleet_member, ship_level) on table public.fleet_members to authenticated;
 
