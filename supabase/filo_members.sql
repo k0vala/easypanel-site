@@ -9,11 +9,32 @@ create table if not exists public.fleet_members (
   game_id text not null check (char_length(btrim(game_id)) between 1 and 40),
   phone text not null check (char_length(btrim(phone)) between 1 and 24),
   whatsapp_member boolean,
+  fleet_member boolean,
+  ship_level smallint check (ship_level between 1 and 12),
   created_at timestamptz not null default now()
 );
 
 alter table public.fleet_members
   add column if not exists whatsapp_member boolean;
+
+alter table public.fleet_members
+  add column if not exists fleet_member boolean;
+
+alter table public.fleet_members
+  add column if not exists ship_level smallint;
+
+do $$
+begin
+  if not exists (
+    select 1 from pg_constraint
+    where conname = 'fleet_members_ship_level_range'
+      and conrelid = 'public.fleet_members'::regclass
+  ) then
+    alter table public.fleet_members
+      add constraint fleet_members_ship_level_range
+      check (ship_level is null or ship_level between 1 and 12);
+  end if;
+end $$;
 
 -- Daha önce ikinci gemi alanı için eklenmiş zorunluluğu kaldır; bu alan kullanılmıyor.
 alter table public.fleet_members
@@ -39,10 +60,10 @@ end $$;
 alter table public.fleet_members enable row level security;
 
 revoke all on table public.fleet_members from anon, authenticated;
-grant insert (nickname, game_id, phone, whatsapp_member) on table public.fleet_members to anon, authenticated;
+grant insert (nickname, game_id, phone, whatsapp_member, fleet_member, ship_level) on table public.fleet_members to anon, authenticated;
 grant select (nickname, game_id) on table public.fleet_members to anon;
 grant select, delete on table public.fleet_members to authenticated;
-grant update (whatsapp_member) on table public.fleet_members to authenticated;
+grant update (whatsapp_member, fleet_member, ship_level) on table public.fleet_members to authenticated;
 
 drop policy if exists fleet_members_public_insert on public.fleet_members;
 create policy fleet_members_public_insert

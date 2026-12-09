@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme.css?v=2026-seabattles-v3">
+<link rel="stylesheet" href="theme.css?v=2026-seabattles-v4">
 </head>
 <body>
 
@@ -165,6 +165,37 @@
                 </label>
               </div>
               <div class="hint">Bu bilgi yalnızca filo yöneticisinin görmesi içindir; grupta olmayan kaptanlar eklenir.</div>
+            </div>
+            <div class="field full">
+              <label id="fleetGroupLabel">FİLO ÜYELİK DURUMUN</label>
+              <div class="wa-group" role="radiogroup" aria-labelledby="fleetGroupLabel">
+                <label class="wa-option">
+                  <input type="radio" name="fleetMember" value="true" required>
+                  <span>Filoya zaten üyeyim</span>
+                </label>
+                <label class="wa-option">
+                  <input type="radio" name="fleetMember" value="false" required>
+                  <span>Filoya üye değilim</span>
+                </label>
+              </div>
+            </div>
+            <div class="field full">
+              <label id="shipLevelLabel">GEMİ SEVİYEN (1 – 12)</label>
+              <div class="level-grid" role="radiogroup" aria-labelledby="shipLevelLabel">
+                <label class="level-option"><input type="radio" name="shipLevel" value="1" required><span>1</span></label>
+                <label class="level-option"><input type="radio" name="shipLevel" value="2" required><span>2</span></label>
+                <label class="level-option"><input type="radio" name="shipLevel" value="3" required><span>3</span></label>
+                <label class="level-option"><input type="radio" name="shipLevel" value="4" required><span>4</span></label>
+                <label class="level-option"><input type="radio" name="shipLevel" value="5" required><span>5</span></label>
+                <label class="level-option"><input type="radio" name="shipLevel" value="6" required><span>6</span></label>
+                <label class="level-option"><input type="radio" name="shipLevel" value="7" required><span>7</span></label>
+                <label class="level-option"><input type="radio" name="shipLevel" value="8" required><span>8</span></label>
+                <label class="level-option"><input type="radio" name="shipLevel" value="9" required><span>9</span></label>
+                <label class="level-option"><input type="radio" name="shipLevel" value="10" required><span>10</span></label>
+                <label class="level-option"><input type="radio" name="shipLevel" value="11" required><span>11</span></label>
+                <label class="level-option"><input type="radio" name="shipLevel" value="12" required><span>12</span></label>
+              </div>
+              <div class="hint">Kayıt ettiğin geminin oyundaki mevcut seviyesini 1 ile 12 arasında seç.</div>
             </div>
           </div>
 
@@ -542,19 +573,31 @@ $("#joinForm").onsubmit = async e => {
     const phone = normalizePhone();
     const waRadio = form.querySelector('input[name="whatsappMember"]:checked');
     if (!waRadio) throw Error("Lütfen WhatsApp grubuna üye olup olmadığını seç.");
+    const fleetRadio = form.querySelector('input[name="fleetMember"]:checked');
+    if (!fleetRadio) throw Error("Lütfen filoya üye olup olmadığını seç.");
+    const levelRadio = form.querySelector('input[name="shipLevel"]:checked');
+    if (!levelRadio) throw Error("Lütfen 1 ile 12 arasında gemi seviyeni seç.");
     const whatsapp_member = waRadio.value === "true";
+    const fleet_member = fleetRadio.value === "true";
+    const ship_level = Number(levelRadio.value);
     const payload = {
       nickname: $("#nickname").value.trim(),
       game_id: $("#gameId").value.trim(),
       phone,
-      whatsapp_member
+      whatsapp_member,
+      fleet_member,
+      ship_level
     };
     try {
       await api(`/rest/v1/${TABLE}`, { method: "POST", body: payload, prefer: "return=minimal" });
     } catch (postErr) {
-      if (/whatsapp_member/i.test(String(postErr.message || ""))) {
-        const { whatsapp_member: _drop, ...fallbackPayload } = payload;
-        await api(`/rest/v1/${TABLE}`, { method: "POST", body: fallbackPayload, prefer: "return=minimal" });
+      if (/whatsapp_member|fleet_member|ship_level/i.test(String(postErr.message || ""))) {
+        const basePayload = {
+          nickname: payload.nickname,
+          game_id: payload.game_id,
+          phone: payload.phone
+        };
+        await api(`/rest/v1/${TABLE}`, { method: "POST", body: basePayload, prefer: "return=minimal" });
       } else {
         throw postErr;
       }
