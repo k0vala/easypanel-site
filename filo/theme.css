@@ -441,6 +441,36 @@ input {
   font-weight: 700;
 }
 
+.pill-icon {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.55));
+}
+
+.pill-flag {
+  width: 28px;
+  height: 20px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.65));
+  transform-origin: left center;
+  animation: flagWave 3.6s ease-in-out infinite;
+}
+
+.aside-ts-ic {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+@keyframes flagWave {
+  0%, 100% { transform: rotate(0deg) skewY(0deg); }
+  50% { transform: rotate(-2.5deg) skewY(-2deg); }
+}
+
 /* ==========================================================================
    UPPER-MIDDLE PANORAMIC BATTLE VIDEO BAR (SILENT, GIF-LIKE AUTOPLAY)
    ========================================================================== */
