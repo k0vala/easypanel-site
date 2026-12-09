@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme.css?v=2026-seabattles-v6">
+<link rel="stylesheet" href="theme.css?v=2026-seabattles-v7">
 </head>
 <body>
 
@@ -280,10 +280,19 @@
     <div class="notice-kicker"><span>📢</span><span>ÖNEMLİ FİLO DUYURUSU · [ 1-C ]</span></div>
     <h2 id="noticeTitle">Zorunlu Kayıt Bilgilendirmesi</h2>
     <div class="notice-body">
-      <p>Filomuzda bulunan tüm üyelerimiz WhatsApp grubu temizliği ve iletişimin kolaylaştırılması amacıyla kim olursa olsun sitemiz üzerinden Nick / ID / Telefon Numarası göndermelidir.</p>
-      <p>Kayıt yapan kişiler WhatsApp grubuna alınacak, kayıt olmayan kişiler WhatsApp grubundan çıkarılacaktır.</p>
-      <p>Kaydınızı yan geminiz için de yapmanız gerekmektedir; hem ana geminizi hem yan geminizi doğru ID ve Telefon Numarası ile kaydedin.</p>
-      <p>Herkese iyi oyunlar!</p>
+      <div class="notice-card">
+        <div class="notice-ic" aria-hidden="true">📋</div>
+        <p>Filomuzda bulunan tüm üyelerimiz <strong class="notice-hl">WhatsApp grubu temizliği</strong> ve iletişimin kolaylaştırılması amacıyla <strong class="notice-hl">kim olursa olsun</strong> sitemiz üzerinden <span class="notice-chip">Nick</span> <span class="notice-chip">ID</span> <span class="notice-chip">Telefon Numarası</span> göndermelidir.</p>
+      </div>
+      <div class="notice-card warn-card">
+        <div class="notice-ic" aria-hidden="true">⚠️</div>
+        <p><span class="notice-ok">Kayıt yapan kişiler WhatsApp grubuna alınacak</span>, <span class="notice-bad">kayıt olmayan kişiler WhatsApp grubundan çıkarılacaktır.</span></p>
+      </div>
+      <div class="notice-card ship-card">
+        <div class="notice-ic" aria-hidden="true">⛵</div>
+        <p>Kaydınızı <strong class="notice-hl">yan geminiz için de</strong> yapmanız gerekmektedir; hem <strong class="notice-hl">ana geminizi</strong> hem <strong class="notice-hl">yan geminizi</strong> doğru ID ve Telefon Numarası ile kaydedin.</p>
+      </div>
+      <div class="notice-signoff"><i></i><span>⚓ Herkese iyi oyunlar!</span><i></i></div>
     </div>
     <button class="btn btn-full" id="closeNoticeBtn" type="button">ANLADIM, DEVAM ET →</button>
   </div>
