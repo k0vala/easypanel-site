@@ -1000,7 +1000,7 @@ async function loadPeople(manual){
   } catch(e){ toast(e.message); }
 }
 
-let fleetWaFilter = "all", fleetStatusFilter = "all", fleetHasExtraCols = true;
+let fleetWaFilter = "all", fleetStatusFilter = "all", fleetHasWaCol = true, fleetHasFleetCol = true;
 const FLEET_ROLES = {
   "17":  { order: 1, label: "Lider",            bg: "rgba(220,38,38,.18)",  fg: "#ef4444" },
   "706": { order: 2, label: "Sunucu Yetkilisi", bg: "rgba(147,51,234,.22)", fg: "#a855f7" },
@@ -1014,13 +1014,27 @@ async function loadFleet(){
   try {
     try {
       fleetMembers = await api("GET","/rest/v1/fleet_members?select=id,nickname,game_id,phone,whatsapp_member,fleet_member,ship_level,created_at&order=created_at.desc") || [];
-      fleetHasExtraCols = true;
+      fleetHasWaCol = true;
+      fleetHasFleetCol = true;
       msg.textContent="";
     } catch (e) {
-      if (/whatsapp_member|fleet_member|ship_level/i.test(String(e.message||""))) {
+      if (/fleet_member|ship_level/i.test(String(e.message||""))) {
+        try {
+          fleetMembers = await api("GET","/rest/v1/fleet_members?select=id,nickname,game_id,phone,whatsapp_member,created_at&order=created_at.desc") || [];
+          fleetHasWaCol = true;
+          fleetHasFleetCol = false;
+          msg.textContent="⚠️ fleet_member ve ship_level sütunları henüz veritabanında yok — Supabase SQL Editor'de güncel supabase/filo_members.sql dosyasını çalıştır.";
+        } catch (e2) {
+          fleetMembers = await api("GET","/rest/v1/fleet_members?select=id,nickname,game_id,phone,created_at&order=created_at.desc") || [];
+          fleetHasWaCol = false;
+          fleetHasFleetCol = false;
+          msg.textContent="⚠️ Yeni filo sütunları henüz veritabanında yok — Supabase SQL Editor'de güncel supabase/filo_members.sql dosyasını çalıştır.";
+        }
+      } else if (/whatsapp_member/i.test(String(e.message||""))) {
         fleetMembers = await api("GET","/rest/v1/fleet_members?select=id,nickname,game_id,phone,created_at&order=created_at.desc") || [];
-        fleetHasExtraCols = false;
-        msg.textContent="Yeni filo sütunları henüz veritabanında yok · Supabase SQL Editor'de güncel supabase/filo_members.sql dosyasını çalıştır.";
+        fleetHasWaCol = false;
+        fleetHasFleetCol = false;
+        msg.textContent="⚠️ Yeni filo sütunları henüz veritabanında yok — Supabase SQL Editor'de güncel supabase/filo_members.sql dosyasını çalıştır.";
       } else {
         throw e;
       }
@@ -1075,9 +1089,9 @@ function renderFleet(){
 
     const flTd=el("td");
     const flBtn=el("button","pill "+(m.fleet_member===true?"ok":m.fleet_member===false?"warn":"none"),m.fleet_member===true?"Üye":m.fleet_member===false?"Üye değil":"Belirtilmedi");
-    flBtn.type="button"; flBtn.style.border="0"; flBtn.style.cursor=fleetHasExtraCols?"pointer":"default";
-    flBtn.title=fleetHasExtraCols?"Filo üyelik durumunu değiştirmek için tıkla":"Önce SQL güncellemesini çalıştır";
-    if(fleetHasExtraCols){
+    flBtn.type="button"; flBtn.style.border="0"; flBtn.style.cursor=fleetHasFleetCol?"pointer":"default";
+    flBtn.title=fleetHasFleetCol?"Filo üyelik durumunu değiştirmek için tıkla":"Önce SQL güncellemesini çalıştır";
+    if(fleetHasFleetCol){
       flBtn.onclick=async()=>{
         const nextVal=m.fleet_member!==true;
         flBtn.disabled=true;
@@ -1095,9 +1109,9 @@ function renderFleet(){
 
     const waTd=el("td");
     const waBtn=el("button","pill "+(m.whatsapp_member===true?"ok":m.whatsapp_member===false?"warn":"none"),m.whatsapp_member===true?"Üye":m.whatsapp_member===false?"Üye değil":"Belirtilmedi");
-    waBtn.type="button"; waBtn.style.border="0"; waBtn.style.cursor=fleetHasExtraCols?"pointer":"default";
-    waBtn.title=fleetHasExtraCols?"WhatsApp durumunu değiştirmek için tıkla":"Önce SQL güncellemesini çalıştır";
-    if(fleetHasExtraCols){
+    waBtn.type="button"; waBtn.style.border="0"; waBtn.style.cursor=fleetHasWaCol?"pointer":"default";
+    waBtn.title=fleetHasWaCol?"WhatsApp durumunu değiştirmek için tıkla":"Önce SQL güncellemesini çalıştır";
+    if(fleetHasWaCol){
       waBtn.onclick=async()=>{
         const nextVal=m.whatsapp_member!==true;
         waBtn.disabled=true;

@@ -141,7 +141,7 @@
           İki geminiz için formu ayrı ayrı gönderin. Her gönderimde ilgili geminin nickini ve ID’sini yazıp telefon numaranızı da doldurun.
         </div>
 
-        <form id="joinForm">
+        <form id="joinForm" novalidate>
           <div class="fields">
             <div class="field">
               <label for="nickname">OYUNDAKİ NİCKİN</label>
@@ -172,8 +172,8 @@
               <div class="hint" id="phoneHint">Ülke kodunu seçip telefon numaranı kod olmadan yaz. Türkiye örneği: 5414123412 (+90 otomatik eklenir).</div>
             </div>
             <div class="field full">
-              <label id="waGroupLabel">WHATSAPP GRUBU DURUMUN</label>
-              <div class="wa-group" role="radiogroup" aria-labelledby="waGroupLabel">
+              <label id="waGroupLabel">WHATSAPP GRUBU DURUMUN <span style="color:#f87171">*</span></label>
+              <div class="wa-group" id="waGroupBox" role="radiogroup" aria-labelledby="waGroupLabel">
                 <label class="wa-option">
                   <input type="radio" name="whatsappMember" value="true" required>
                   <span>WhatsApp grubuna üyeyim</span>
@@ -183,11 +183,11 @@
                   <span>WhatsApp grubuna üye değilim</span>
                 </label>
               </div>
-              <div class="hint">Bu bilgi yalnızca filo yöneticisinin görmesi içindir; grupta olmayan kaptanlar eklenir.</div>
+              <div class="hint">Zorunlu alan — yalnızca filo yöneticisinin görmesi içindir; grupta olmayan kaptanlar eklenir.</div>
             </div>
             <div class="field full">
-              <label id="fleetGroupLabel">FİLO ÜYELİK DURUMUN</label>
-              <div class="wa-group" role="radiogroup" aria-labelledby="fleetGroupLabel">
+              <label id="fleetGroupLabel">FİLO ÜYELİK DURUMUN <span style="color:#f87171">*</span></label>
+              <div class="wa-group" id="fleetGroupBox" role="radiogroup" aria-labelledby="fleetGroupLabel">
                 <label class="wa-option">
                   <input type="radio" name="fleetMember" value="true" required>
                   <span>Filoya zaten üyeyim</span>
@@ -197,10 +197,11 @@
                   <span>Filoya üye değilim</span>
                 </label>
               </div>
+              <div class="hint">Zorunlu alan — [1-C] filosuna halihazırda üye olup olmadığını belirt.</div>
             </div>
             <div class="field full">
-              <label id="shipLevelLabel">GEMİ SEVİYEN (1 – 12)</label>
-              <div class="level-grid" role="radiogroup" aria-labelledby="shipLevelLabel">
+              <label id="shipLevelLabel">GEMİ SEVİYEN (1 – 12) <span style="color:#f87171">*</span></label>
+              <div class="level-grid" id="shipLevelBox" role="radiogroup" aria-labelledby="shipLevelLabel">
                 <label class="level-option"><input type="radio" name="shipLevel" value="1" required><span>1</span></label>
                 <label class="level-option"><input type="radio" name="shipLevel" value="2" required><span>2</span></label>
                 <label class="level-option"><input type="radio" name="shipLevel" value="3" required><span>3</span></label>
@@ -970,14 +971,18 @@ $("#joinForm").onsubmit = async e => {
   status($("#joinStatus"), "Kayıt gönderiliyor…");
   try {
     const nickname = $("#nickname").value.trim();
+    if (!nickname) { $("#nickname").focus(); throw Error("Lütfen oyundaki nickini yaz."); }
     const game_id = $("#gameId").value.trim();
+    if (!game_id) { $("#gameId").focus(); throw Error("Lütfen oyuncu ID'ni yaz."); }
     const phone = normalizePhone();
     const waRadio = form.querySelector('input[name="whatsappMember"]:checked');
-    if (!waRadio) throw Error("Lütfen WhatsApp grubuna üye olup olmadığını seç.");
+    if (!waRadio) { $("#waGroupBox").scrollIntoView({ behavior: "smooth", block: "center" }); throw Error("WhatsApp grubuna üye olup olmadığını seçmeden kayıt yapamazsın."); }
     const fleetRadio = form.querySelector('input[name="fleetMember"]:checked');
-    if (!fleetRadio) throw Error("Lütfen filoya üye olup olmadığını seç.");
+    if (!fleetRadio) { $("#fleetGroupBox").scrollIntoView({ behavior: "smooth", block: "center" }); throw Error("Filoya üye olup olmadığını seçmeden kayıt yapamazsın."); }
     const levelRadio = form.querySelector('input[name="shipLevel"]:checked');
-    if (!levelRadio) throw Error("Lütfen 1 ile 12 arasında gemi seviyeni seç.");
+    if (!levelRadio) { $("#shipLevelBox").scrollIntoView({ behavior: "smooth", block: "center" }); throw Error("Lütfen 1 ile 12 arasında gemi seviyeni seç."); }
+    const consentBox = form.querySelector('.consent input[type="checkbox"]');
+    if (!consentBox || !consentBox.checked) { consentBox?.focus(); throw Error("Devam etmek için onay kutusunu işaretlemelisin."); }
 
     // Önceden gönderilen nick veya oyuncu ID kontrolü (aynı telefon birden fazla gemide kullanılabilir)
     const norm = v => String(v || "").trim().toLocaleLowerCase("tr-TR");
@@ -999,21 +1004,7 @@ $("#joinForm").onsubmit = async e => {
       fleet_member,
       ship_level
     };
-    try {
-      await api(`/rest/v1/${TABLE}`, { method: "POST", body: payload, prefer: "return=minimal" });
-    } catch (postErr) {
-      const msg = String(postErr.message || "");
-      if (/whatsapp_member|fleet_member|ship_level/i.test(msg)) {
-        const basePayload = {
-          nickname: payload.nickname,
-          game_id: payload.game_id,
-          phone: payload.phone
-        };
-        await api(`/rest/v1/${TABLE}`, { method: "POST", body: basePayload, prefer: "return=minimal" });
-      } else {
-        throw postErr;
-      }
-    }
+    await api(`/rest/v1/${TABLE}`, { method: "POST", body: payload, prefer: "return=minimal" });
     form.reset();
     chooseCountry(countries.find(c => c.region === "TR") || selectedCountry);
     status($("#joinStatus"), "");

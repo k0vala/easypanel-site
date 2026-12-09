@@ -34,6 +34,26 @@ begin
       add constraint fleet_members_ship_level_range
       check (ship_level is null or ship_level between 1 and 12);
   end if;
+
+  if not exists (
+    select 1 from pg_constraint
+    where conname = 'fleet_members_whatsapp_required'
+      and conrelid = 'public.fleet_members'::regclass
+  ) then
+    alter table public.fleet_members
+      add constraint fleet_members_whatsapp_required
+      check (whatsapp_member is not null) not valid;
+  end if;
+
+  if not exists (
+    select 1 from pg_constraint
+    where conname = 'fleet_members_fleet_required'
+      and conrelid = 'public.fleet_members'::regclass
+  ) then
+    alter table public.fleet_members
+      add constraint fleet_members_fleet_required
+      check (fleet_member is not null) not valid;
+  end if;
 end $$;
 
 -- Daha önce ikinci gemi alanı için eklenmiş zorunluluğu kaldır; bu alan kullanılmıyor.
