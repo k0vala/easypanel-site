@@ -99,8 +99,8 @@
       "operatingSystem": "Windows 10, Windows 11, Android, iOS",
       "softwareRequirements": "Windows 10/11 (.NET Framework 4.x), Android APK veya iOS Sideloadly",
       "inLanguage": ["tr", "en"],
-      "softwareVersion": "2.9.8",
-      "dateModified": "2026-12-01",
+      "softwareVersion": "2.9.11",
+      "dateModified": "2026-12-18",
       "featureList": [
         "18 yönetim bölümü ve çoklu sunucu sekmeleri",
         "265+ TeamSpeak 3 izni için Türkçe açıklama ve Güç Önizleme",
@@ -778,7 +778,7 @@
   <div class="wrap">
     <div class="section-head">
       <div>
-        <span class="eyebrow">Güncelleme Notları · v2.9.8</span>
+        <span class="eyebrow">Güncelleme Notları · v2.9.11</span>
         <h2>Son sürümlerde neler değişti?</h2>
         <p class="section-sub">Yeni araçlar, performans iyileştirmeleri ve güvenlik güncellemeleri uygulama içinden otomatik dağıtılır.</p>
       </div>
@@ -787,19 +787,19 @@
 
     <div class="steps-grid reveal">
       <div class="step-card">
-        <span class="step-num">v2.9.8 · GÜNCEL</span>
-        <h3>Odadan Odaya Toplu Çekme &amp; Otomatik Sohbet Çevirisi</h3>
-        <p>Bir odadaki (isteğe bağlı alt kanallar dahil) herkesi <b>tek komutla başka bir odaya çekme</b> eklendi. Gelen sohbet mesajları dili otomatik algılanarak <b>[EN], [DE], [PT]</b> etiketiyle anında çevrilir; e-posta onaylı web kaydı ve <b>48 saat ücretsiz deneme</b> devreye alındı.</p>
+        <span class="step-num">v2.9.11 · GÜNCEL</span>
+        <h3>İkonlu Akıcı Rol Düzenleyici &amp; Rol Kayıtları Yönetimi</h3>
+        <p>Rol düzenleme penceresi <b>gerçek TS3 rol ikonlu</b> ve akıcı <code>ModernTable</code> arayüzüne taşındı. <b>Rol Kayıtları</b> tablosunda <b>KİME</b> ve <b>YAPAN</b> isimlerine sol veya sağ tıklayarak çevrimdışı olsa bile o kişinin yetkileri anında düzenlenebilir.</p>
       </div>
       <div class="step-card">
-        <span class="step-num">v2.9.6 – v2.9.7</span>
-        <h3>Ban Kalkanı (/24 + VPN) &amp; Kalıcı Ban/Kick Arşivi</h3>
-        <p><b>Banlar &amp; Güvenlik Kalkanı</b> ile canlı <code>/24</code> ban kaçağı ve VPN/Proxy tespiti, otomatik uyarı/kick/ban ve tek tıkla <b>Tam Ban</b> eklendi. Tüm ban ve kick kayıtları asla silinmeyen kalıcı arşive alınır; panel kapalıyken yapılan işlemler sunucu logundan otomatik kurtarılır.</p>
+        <span class="step-num">v2.9.9 – v2.9.10</span>
+        <h3>Veritabanından Yetki Alma, Ban Nick Gösterimi &amp; Toplu Çek/Geri Gönder</h3>
+        <p><b>Kayıtlı Kişiler</b> sağ tık menüsüne <b>Rol/Yetki Düzenle</b> ve <b>Tüm yetkilerini al</b> eklendi; <b>Banlar</b> listesinde UID banlarının yanında nickler otomatik çözülür. <b>Hoparlörü açık olanları çek</b>, odadan çek ve <b>eski odalarına toplu geri gönder</b> özellikleri eklendi.</p>
       </div>
       <div class="step-card">
-        <span class="step-num">v2.9.4 – v2.9.5</span>
-        <h3>Hız Optimizasyonu, Aynı IP İnceleyici &amp; Sohbet Akışı</h3>
-        <p>GDI Font sızıntıları giderildi, gizli bölüm çizimleri kapatıldı ve 5–10× hızlı tablo yenileme ile kasma çözüldü. Client Veritabanı'na kalıcı eski isim arşivi ile <b>Aynı IP'deki Diğer Hesaplar</b> sütunu/alt paneli eklendi; sohbet akışı aşağı doğru güncellendi.</p>
+        <span class="step-num">v2.9.6 – v2.9.8</span>
+        <h3>Odadan Odaya Çekme, Otomatik Çeviri &amp; Ban Kalkanı</h3>
+        <p>Odadan odaya toplu taşıma, gelen sohbet mesajlarını otomatik algılayıp çevirme, canlı <code>/24</code> ban kaçağı ve VPN/Proxy tespiti ile asla silinmeyen kalıcı ban/kick arşivi eklendi.</p>
       </div>
     </div>
   </div>
@@ -1109,7 +1109,32 @@
     <div class="modal-body">
       <div class="cl-group">
         <div class="cl-item">
-          <div class="cl-head"><span class="cl-ver">v2.9.8</span><span class="cl-date">29 Kasım 2026 · Güncel</span></div>
+          <div class="cl-head"><span class="cl-ver">v2.9.11</span><span class="cl-date">18 Aralık 2026 · Güncel</span></div>
+          <b>Akıcı &amp; İkonlu Rol Düzenleyici, Rol Kayıtları'ndan Yetki Yönetimi</b>
+          <ul>
+            <li><b>Yeni Akıcı &amp; İkonlu Rol / Yetki Penceresi:</b> Çift tamponlu akıcı <code>ModernTable</code> arayüzü, gerçek <b>TS3 sunucu rol ikonları</b>, yuvarlak onay kutuları, <code>#ID</code> sütunu, anlık arama ve tek tıkla <b>Tüm yetkileri kaldır</b>.</li>
+            <li><b>Rol Kayıtları'ndan Doğrudan Yetki Düzenleme:</b> <b>KİME</b> ve <b>YAPAN</b> isimlerine sol veya isme özel sağ tıklayarak o kişinin yetkilerini anında düzenleme ya da sıfırlama.</li>
+          </ul>
+        </div>
+        <div class="cl-item">
+          <div class="cl-head"><span class="cl-ver">v2.9.10</span><span class="cl-date">13 Aralık 2026</span></div>
+          <b>Veritabanından Yetki Yönetimi, Banlarda Nick Gösterimi &amp; Hepsini Seç</b>
+          <ul>
+            <li><b>Kayıtlı Kişiler (Veritabanı) Sağ Tık Yetki Yönetimi:</b> Çevrimdışı kullanıcıların bile rollerini canlı okuma, düzenleme ve banlamadan önce <b>Tüm yetkilerini al</b> ile tek tıkla sıfırlama.</li>
+            <li><b>Banlar Listesinde Otomatik Nick Çözümleme:</b> UID/IP banlarında <b>Nick · UID</b> / <b>Nick · IP</b> birlikte gösterilir ve nickle aranabilir.</li>
+            <li><b>Hepsini Seç Başlık Kutucuğu:</b> Onay kutulu tablolarda üstteki <code>☐ AD</code> kutucuğuyla tek tıkla tüm satırları seçme/kaldırma düzeltildi.</li>
+          </ul>
+        </div>
+        <div class="cl-item">
+          <div class="cl-head"><span class="cl-ver">v2.9.9</span><span class="cl-date">2 Aralık 2026</span></div>
+          <b>Odadan Çekme, Hoparlörü Açık Olanları Çekme &amp; Toplu Geri Gönderme</b>
+          <ul>
+            <li><b>Odadan Bulunduğum Odaya &amp; Hoparlörü Açık Olanları Çek:</b> Bir odadaki herkesi veya hoparlörü/kulaklığı açık tüm üyeleri tek tıkla bulunduğun odaya toplu çekme.</li>
+            <li><b>Toplu Geri Gönder:</b> Çekilen herkesi iş bitiminde geldikleri eski odalarına tek tıkla toplu geri gönderme.</li>
+          </ul>
+        </div>
+        <div class="cl-item">
+          <div class="cl-head"><span class="cl-ver">v2.9.8</span><span class="cl-date">29 Kasım 2026</span></div>
           <b>Odadan Odaya Toplu Çekme, Otomatik Sohbet Çevirisi &amp; Web Üyeliği</b>
           <ul>
             <li><b>Odadan Odaya Toplu Çekme:</b> Kanallar ve Kullanıcılar bölümlerinden (üst araç çubuğu, kanal ağacı sağ tık ve odadaki kişiler listesi) bir odadaki herkesi — isteğe bağlı alt kanallar ve kendin dahil — tek komutla başka bir odaya taşıma.</li>

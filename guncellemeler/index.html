@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EasyPanel Güncelleme Notları ve Sürüm Geçmişi (v2.8.7 – v2.9.8)</title>
-<meta name="description" content="EasyPanel TeamSpeak 3 yönetim panelinin tüm sürüm geçmişi: odadan odaya toplu çekme, otomatik sohbet çevirisi, Ban Kalkanı (/24 + VPN) ve performans iyileştirmeleri.">
-<meta name="keywords" content="easypanel güncelleme notları, easypanel sürümler, easypanel v2.9.8, ts3 panel yenilikler">
+<title>EasyPanel Güncelleme Notları ve Sürüm Geçmişi (v2.8.7 – v2.9.11)</title>
+<meta name="description" content="EasyPanel TeamSpeak 3 yönetim panelinin tüm sürüm geçmişi: ikonlu akıcı rol düzenleyici, Rol Kayıtları ve Veritabanı'ndan yetki yönetimi, banlarda otomatik nick gösterimi ve toplu oda çekme/geri gönderme.">
+<meta name="keywords" content="easypanel güncelleme notları, easypanel sürümler, easypanel v2.9.11, ts3 panel yenilikler">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="canonical" href="https://easypanel.tr/guncellemeler/">
@@ -17,11 +17,11 @@
 <meta property="og:site_name" content="EasyPanel">
 <meta property="og:locale" content="tr_TR">
 <meta property="og:url" content="https://easypanel.tr/guncellemeler/">
-<meta property="og:title" content="EasyPanel Güncelleme Notları ve Sürüm Geçmişi (v2.8.7 – v2.9.8)">
+<meta property="og:title" content="EasyPanel Güncelleme Notları ve Sürüm Geçmişi (v2.8.7 – v2.9.11)">
 <meta property="og:description" content="EasyPanel TeamSpeak 3 yönetim panelinin tüm sürüm geçmişi: odadan odaya toplu çekme, otomatik sohbet çevirisi, Ban Kalkanı (/24 + VPN) ve performans iyileştirmeleri.">
 <meta property="og:image" content="https://easypanel.tr/assets/genel-bakis.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="EasyPanel Güncelleme Notları ve Sürüm Geçmişi (v2.8.7 – v2.9.8)">
+<meta name="twitter:title" content="EasyPanel Güncelleme Notları ve Sürüm Geçmişi (v2.8.7 – v2.9.11)">
 <meta name="twitter:description" content="EasyPanel TeamSpeak 3 yönetim panelinin tüm sürüm geçmişi: odadan odaya toplu çekme, otomatik sohbet çevirisi, Ban Kalkanı (/24 + VPN) ve performans iyileştirmeleri.">
 <meta name="twitter:image" content="https://easypanel.tr/assets/genel-bakis.png">
 <link rel="icon" type="image/png" href="../assets/logo.png">
@@ -58,7 +58,7 @@
       "url": "https://easypanel.tr/guncellemeler/",
       "image": "https://easypanel.tr/assets/genel-bakis.png",
       "inLanguage": "tr-TR",
-      "dateModified": "2026-12-01",
+      "dateModified": "2026-12-18",
       "author": {
         "@type": "Person",
         "name": "thedoctor"
@@ -101,9 +101,9 @@
 <main>
 <section class="hero" style="padding:52px 0 38px">
   <div class="wrap">
-    <div class="hero-meta"><a href="../">EasyPanel</a> <span>/</span> Güncelleme Notları <span>·</span> v2.9.8</div>
+    <div class="hero-meta"><a href="../">EasyPanel</a> <span>/</span> Güncelleme Notları <span>·</span> v2.9.11</div>
     <h1 style="max-width:860px">EasyPanel Güncelleme Notları ve Sürüm Geçmişi</h1>
-    <p class="hero-lead" style="max-width:760px">v2.8.7'den v2.9.8'e kadar EasyPanel'e eklenen tüm özellikler, performans iyileştirmeleri ve güvenlik güncellemeleri.</p>
+    <p class="hero-lead" style="max-width:760px">v2.8.7'den v2.9.11'e kadar EasyPanel'e eklenen tüm özellikler, performans iyileştirmeleri ve güvenlik güncellemeleri.</p>
     <div class="hero-cta">
       <a class="btn primary lg" href="../hesap/#kayit">48 Saat Ücretsiz Dene</a>
       <a class="btn lg" href="../#ekranlar">Ekran görüntülerini gör</a>
@@ -117,7 +117,33 @@
     <div class="guide-card" style="padding:26px 28px">
       <div class="cl-group">
         <div class="cl-item">
-          <div class="cl-head"><span class="cl-ver">v2.9.8</span><span class="cl-date">29 Kasım 2026 · Güncel</span></div>
+          <div class="cl-head"><span class="cl-ver">v2.9.11</span><span class="cl-date">18 Aralık 2026 · Güncel</span></div>
+          <b>Akıcı &amp; İkonlu Rol Düzenleyici, Rol Kayıtları'ndan Yetki Yönetimi</b>
+          <ul>
+            <li><b>Yeni Akıcı &amp; İkonlu Rol / Yetki Penceresi:</b> Çift tamponlu akıcı <code>ModernTable</code> arayüzü, gerçek <b>TS3 sunucu rol ikonları</b>, yuvarlak onay kutuları, <code>#ID</code> sütunu, anlık arama ve tek tıkla <b>Tüm yetkileri kaldır</b> butonu.</li>
+            <li><b>Rol Kayıtları'ndan Doğrudan Yetki Düzenleme:</b> <b>KİME</b> (rolü alan) ve <b>YAPAN</b> (rolü veren) isimlerine sol tıklayarak veya doğrudan ilgili kişi ismine sağ tıklayarak o kişinin yetkilerini anında düzenleme ya da tüm yetkilerini alma.</li>
+          </ul>
+        </div>
+        <div class="cl-item">
+          <div class="cl-head"><span class="cl-ver">v2.9.10</span><span class="cl-date">13 Aralık 2026</span></div>
+          <b>Veritabanından Yetki Yönetimi, Banlarda Nick Gösterimi &amp; Hepsini Seç Düzeltmesi</b>
+          <ul>
+            <li><b>Kayıtlı Kişiler (Veritabanı) Sağ Tık Yetki Yönetimi:</b> Çevrimdışı kullanıcıların bile sunucu rollerini canlı okuma, düzenleme ve banlamadan önce <b>Tüm yetkilerini al</b> ile tek tıkla sıfırlama.</li>
+            <li><b>Banlar Listesinde Otomatik Nick Çözümleme:</b> UID veya IP ile atılan çevrimdışı banlarda yalnızca ham UID yerine <b>Nick · UID</b> / <b>Nick · IP</b> bilgisinin otomatik çözülüp gösterilmesi ve nickle arama desteği.</li>
+            <li><b>Hepsini Seç Başlık Kutucuğu:</b> <b>Roller</b> ve tüm onay kutulu tablolarda üstteki <code>☐ AD</code> başlık kutucuğuyla listelenen tüm satırları tek tıkla seçme/kaldırma düzeltildi.</li>
+          </ul>
+        </div>
+        <div class="cl-item">
+          <div class="cl-head"><span class="cl-ver">v2.9.9</span><span class="cl-date">2 Aralık 2026</span></div>
+          <b>Odadan Çekme, Hoparlörü Açık Olanları Çekme &amp; Toplu Geri Gönderme</b>
+          <ul>
+            <li><b>Odadaki Herkesi Bulunduğum Odaya Çek:</b> Herhangi bir odadaki tüm üyeleri tek tıkla kendi bulunduğun odaya toplu çekme.</li>
+            <li><b>Hoparlörü Açık Olanları Çek:</b> Sesi duyan (hoparlörü / kulaklığı açık) tüm çevrimiçi kullanıcıları bulunduğun odaya toplu çekme.</li>
+            <li><b>Toplu Geri Gönder:</b> Çekilen herkesi iş bittiğinde nereden çekildilerse o eski odalarına tek tıkla toplu geri gönderme.</li>
+          </ul>
+        </div>
+        <div class="cl-item">
+          <div class="cl-head"><span class="cl-ver">v2.9.8</span><span class="cl-date">29 Kasım 2026</span></div>
           <b>Odadan Odaya Toplu Çekme, Otomatik Sohbet Çevirisi &amp; Web Üyeliği</b>
           <ul>
             <li><b>Odadan Odaya Toplu Çekme:</b> Kanallar ve Kullanıcılar bölümlerinden (üst araç çubuğu, kanal ağacı sağ tık ve odadaki kişiler listesi) bir odadaki herkesi — isteğe bağlı alt kanallar ve kendin dahil — tek komutla başka bir odaya taşıma.</li>

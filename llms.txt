@@ -6,7 +6,7 @@
 - **Ürün Adı:** EasyPanel (EasyPanel TS3 Panel)
 - **Geliştirici:** thedoctor
 - **Web Sitesi:** https://easypanel.tr/
-- **Güncel Sürüm:** v2.9.8 (Windows 10/11) + Mobil App v1.0 (Android APK & iOS Sideloadly `.ipa`; yakında Google Play & App Store)
+- **Güncel Sürüm:** v2.9.11 (Windows 10/11) + Mobil App v1.0 (Android APK & iOS Sideloadly `.ipa`; yakında Google Play & App Store)
 - **Dil:** Tam Türkçe arayüz ve 265+ Türkçe izin açıklaması (TR/EN destekli)
 - **Bağlantı Yöntemleri:** ClientQuery (açık TS3 istemcisi API Key), ServerQuery (TCP 10011) ve yerleşik şifreli SSH tüneli
 - **Deneme:** Yeni üyelere 48 saat ücretsiz deneme (`https://easypanel.tr/hesap/#kayit`)
@@ -24,7 +24,7 @@
 - [Otomatik Sohbet Çevirisi](https://easypanel.tr/ts3-sohbet-ceviri/): Otomatik dil algılamalı 8 dil sohbet çevirisi, BBCode ve toplu dürtme
 - [TS3 Panel Karşılaştırması (YaTQA Alternatifi)](https://easypanel.tr/yatqa-alternatifi/): EasyPanel'in klasik TS3 admin panellerine karşı üstünlük tablosu
 - [Kullanım Kılavuzu](https://easypanel.tr/kilavuz/): HTML ve 13 sayfalık resimli PDF kullanım kılavuzu
-- [Güncelleme Notları](https://easypanel.tr/guncellemeler/): v2.8.7 – v2.9.8 tam sürüm geçmişi
+- [Güncelleme Notları](https://easypanel.tr/guncellemeler/): v2.8.7 – v2.9.11 tam sürüm geçmişi
 
 ## Tam Bilgi Bankası
 - [Detaylı LLM Dokümantasyonu (llms-full.txt)](https://easypanel.tr/llms-full.txt)
