@@ -364,6 +364,7 @@
       <button class="nav-item on" data-v="overview"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg><span>Genel Bakış</span></button>
       <button class="nav-item" data-v="users"><svg class="ic" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Kullanıcılar</span><span class="cnt" id="navUserCnt">0</span></button>
       <button class="nav-item" data-v="fleet"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/><path d="M19 4v4m-2-2h4"/></svg><span>Filo Üyeleri</span><span class="cnt" id="fleetCnt">0</span></button>
+      <button class="nav-item" data-v="feedback"><svg class="ic" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><span>Şikayet &amp; Öneri</span><span class="cnt" id="fbCnt">0</span></button>
       <button class="nav-item" data-v="support"><svg class="ic" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Destek</span><span class="cnt" id="tkCnt">0</span></button>
       <button class="nav-item" data-v="reports"><svg class="ic" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span>Hata Raporları</span><span class="cnt" id="repCnt">0</span></button>
       <button class="nav-item" data-v="logs"><svg class="ic" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>Güvenlik &amp; Loglar</span><span class="cnt" id="logCnt">0</span></button>
@@ -485,6 +486,31 @@
             <button class="ghost sm" id="fleetRefresh">Yenile</button>
           </div>
           <div class="tbl"><table style="min-width:1020px"><thead><tr><th>Kayıt</th><th>Oyuncu nicki</th><th>Oyuncu ID</th><th>Gemi Seviyesi</th><th>Telefon</th><th>Filo Durumu</th><th>WhatsApp Grubu</th><th style="text-align:right">İşlem</th></tr></thead><tbody id="fleetRows"></tbody></table><div class="empty hidden" id="fleetEmpty">Kayıt bulunamadı.</div><div class="dim" id="fleetMsg" style="padding:12px"></div></div>
+        </div>
+      </section>
+
+      <!-- FİLO ŞİKAYET & ÖNERİ -->
+      <section id="vFeedback" class="hidden">
+        <div class="panel">
+          <div class="tools-bar">
+            <div><b>[1-C] Filo Şikayet &amp; Öneri Kutusu</b><div class="dim">Üyelerin nickli veya anonim olarak gönderdiği tüm şikayet ve öneriler.</div></div>
+            <span class="sp"></span>
+            <div class="seg" id="fbCatTabs">
+              <button type="button" data-cat="all" class="on">Hepsi <span class="cnt" id="fbAllCnt">0</span></button>
+              <button type="button" data-cat="sikayet">Şikayet <span class="cnt" id="fbSikCnt">0</span></button>
+              <button type="button" data-cat="oneri">Öneri <span class="cnt" id="fbOneCnt">0</span></button>
+            </div>
+            <select class="sel-inline" id="fbStatusFilter" aria-label="Durum filtresi">
+              <option value="all">Durum: Hepsi</option>
+              <option value="yeni">Yeni</option>
+              <option value="incelendi">İncelendi</option>
+              <option value="cozuldu">Çözüldü</option>
+            </select>
+            <span class="dim" id="fbCount">0 kayıt</span>
+            <div class="search-wrap"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="search" id="fbSearch" placeholder="Nick, konu veya mesaj ara"></div>
+            <button class="ghost sm" id="fbRefresh">Yenile</button>
+          </div>
+          <div class="tbl"><table style="min-width:1040px"><thead><tr><th>Tarih</th><th>Tür</th><th>Gönderen</th><th>Konu &amp; Mesaj</th><th>Yönetici Notu</th><th>Durum</th><th style="text-align:right">İşlem</th></tr></thead><tbody id="fbRows"></tbody></table><div class="empty hidden" id="fbEmpty">Henüz şikayet veya öneri yok.</div><div class="dim" id="fbMsg" style="padding:12px"></div></div>
         </div>
       </section>
 
@@ -721,7 +747,7 @@ if (!IS_LOCAL) {
 
 let session = null, people = [], tks = [], reports = [], releases = [], userLogs = [];
 let filter = "all", sortBy = "newest", verFilter = "", knownIds = null, knownTk = null;
-let view = "overview", tkFilter = "open", tkOpen = null, repFilter = "new", repVer = "", logFilter = "all", fleetMembers = [];
+let view = "overview", tkFilter = "open", tkOpen = null, repFilter = "new", repVer = "", logFilter = "all", fleetMembers = [], fbList = [], fbCatFilter = "all", fbStFilter = "all";
 let selectedIds = new Set(), drawerUserId = null;
 let lastSeen = store.get("last_seen") || new Date(0).toISOString();
 let refreshSec = parseInt(store.get("ep_admin_refresh") || "30", 10);
@@ -730,7 +756,7 @@ const DAY = 864e5;
 const IDLE_MS = 20 * 60 * 1000;
 let idleTimer = null, loginFails = 0, loginLockUntil = 0;
 
-const VIEW_TITLES = { overview:"Genel Bakış", users:"Kullanıcılar", fleet:"Filo Üyeleri", support:"Destek Talepleri", reports:"Hata Raporları", logs:"Güvenlik & Loglar", releases:"Yayınlanan Sürümler", tools:"Araçlar ve Yedek" };
+const VIEW_TITLES = { overview:"Genel Bakış", users:"Kullanıcılar", fleet:"Filo Üyeleri", feedback:"Filo Şikayet & Öneri", support:"Destek Talepleri", reports:"Hata Raporları", logs:"Güvenlik & Loglar", releases:"Yayınlanan Sürümler", tools:"Araçlar ve Yedek" };
 const ST_MAP = { none:["none","Abonelik yok"], active:["ok","Aktif"], soon:["warn","Bitmek üzere"], ended:["bad","Bitti"], later:["info","Başlamadı"] };
 const TK_MAP = { open:["warn","Yanıt bekliyor"], answered:["ok","Yanıtlandı"], closed:["none","Kapandı"] };
 const LOG_MAP = {
@@ -920,7 +946,7 @@ function enter(){
   loadAll(false);
 }
 async function loadAll(manual){
-  await Promise.all([loadPeople(manual), loadTickets(), loadReports(), loadLogs(), loadReleases(), view==="fleet"?loadFleet():Promise.resolve()]);
+  await Promise.all([loadPeople(manual), loadTickets(), loadReports(), loadLogs(), loadReleases(), view==="fleet"?loadFleet():Promise.resolve(), loadFeedback()]);
   const t = new Date().toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
   $("syncText").textContent = "Güncellendi " + t;
   renderOverview();
@@ -944,11 +970,12 @@ function setView(v){
   view = v; setMobileMenu(false);
   $("pageTitle").textContent = VIEW_TITLES[v] || "Yönetim";
   document.querySelectorAll("#views button").forEach(b=>b.classList.toggle("on", b.dataset.v===v));
-  for (const id of ["Overview","Users","Fleet","Support","Reports","Logs","Releases","Tools"])
+  for (const id of ["Overview","Users","Fleet","Feedback","Support","Reports","Logs","Releases","Tools"])
     $("v"+id).classList.toggle("hidden", id.toLowerCase() !== v);
   if (v==="overview") renderOverview();
   if (v==="users") renderUsers();
   if (v==="fleet") loadFleet();
+  if (v==="feedback") loadFeedback();
   if (v==="support") renderTickets();
   if (v==="reports") renderReports();
   if (v==="logs") renderLogs();
@@ -1147,6 +1174,114 @@ document.querySelectorAll("#fleetWaFilter button").forEach(b=>{
 $("fleetStatusFilter").onchange=e=>{ fleetStatusFilter=e.target.value; renderFleet(); };
 $("fleetSearch").oninput=renderFleet;
 $("fleetRefresh").onclick=loadFleet;
+
+// ---------------------------------------------------------------- filo şikayet & öneri
+async function loadFeedback(){
+  const msg=$("fbMsg"); if(msg) msg.textContent="Şikayet ve öneriler yükleniyor…";
+  try {
+    fbList = await api("GET","/rest/v1/fleet_feedback?select=id,category,is_anonymous,sender_nick,subject,message,status,admin_note,created_at&order=created_at.desc") || [];
+    const newCnt = fbList.filter(x=>x.status==="yeni").length;
+    const cntEl = $("fbCnt");
+    cntEl.textContent = String(newCnt || fbList.length);
+    cntEl.classList.toggle("alert", newCnt > 0);
+    if(msg) msg.textContent="";
+    renderFeedback();
+  } catch(e) {
+    fbList=[];
+    $("fbCnt").textContent="—";
+    $("fbCnt").classList.remove("alert");
+    if($("fbRows")) $("fbRows").textContent="";
+    if($("fbEmpty")) $("fbEmpty").classList.remove("hidden");
+    if(msg) msg.textContent="Şikayet/öneri tablosu okunamadı: "+e.message+" · Supabase SQL Editor'de supabase/filo_feedback.sql dosyasını çalıştır.";
+  }
+}
+function renderFeedback(){
+  const q=($("fbSearch").value||"").trim().toLocaleLowerCase("tr-TR");
+  $("fbAllCnt").textContent=String(fbList.length);
+  $("fbSikCnt").textContent=String(fbList.filter(x=>x.category==="sikayet").length);
+  $("fbOneCnt").textContent=String(fbList.filter(x=>x.category==="oneri").length);
+  const list=fbList.filter(x=>{
+    if(fbCatFilter!=="all" && x.category!==fbCatFilter) return false;
+    if(fbStFilter!=="all" && x.status!==fbStFilter) return false;
+    if(!q) return true;
+    return [x.sender_nick||"anonim",x.subject,x.message,x.admin_note||""].some(v=>String(v||"").toLocaleLowerCase("tr-TR").includes(q));
+  });
+  const body=$("fbRows"); body.textContent="";
+  $("fbCount").textContent=`${list.length} / ${fbList.length} kayıt`;
+  $("fbEmpty").classList.toggle("hidden",list.length>0);
+  $("fbEmpty").textContent=fbList.length?"Filtreye uygun şikayet veya öneri yok.":"Henüz şikayet veya öneri yok.";
+  for(const item of list){
+    const tr=el("tr");
+    const catTd=el("td");
+    catTd.append(el("span","pill "+(item.category==="sikayet"?"bad":"ok"),item.category==="sikayet"?"Şikayet":"Öneri"));
+    const whoTd=el("td");
+    whoTd.append(item.is_anonymous ? el("span","pill none","Anonim") : el("span","",item.sender_nick||"—"));
+    const msgTd=el("td");
+    msgTd.style.maxWidth="380px";
+    const subEl=el("div","",item.subject); subEl.style.fontWeight="600";
+    const txtEl=el("div","dim",item.message); txtEl.style.whiteSpace="pre-wrap"; txtEl.style.marginTop="4px";
+    msgTd.append(subEl,txtEl);
+
+    const noteTd=el("td");
+    const noteInp=document.createElement("input");
+    noteInp.type="text"; noteInp.value=item.admin_note||""; noteInp.placeholder="Not ekle…";
+    noteInp.style.minWidth="150px"; noteInp.style.fontSize="12.5px";
+    noteTd.append(noteInp);
+
+    const stTd=el("td");
+    const stSel=document.createElement("select");
+    stSel.className="sel-inline";
+    for(const [val,lbl] of [["yeni","Yeni"],["incelendi","İncelendi"],["cozuldu","Çözüldü"]]){
+      const o=document.createElement("option"); o.value=val; o.textContent=lbl;
+      if(item.status===val) o.selected=true;
+      stSel.append(o);
+    }
+    stTd.append(stSel);
+
+    const actTd=el("td"); actTd.style.textAlign="right"; actTd.style.whiteSpace="nowrap";
+    const saveBtn=el("button","sm","Kaydet");
+    saveBtn.style.marginRight="6px";
+    saveBtn.onclick=async()=>{
+      saveBtn.disabled=true;
+      try{
+        await api("PATCH","/rest/v1/fleet_feedback?id=eq."+encodeURIComponent(item.id),{status:stSel.value,admin_note:noteInp.value.trim()||null});
+        item.status=stSel.value; item.admin_note=noteInp.value.trim()||null;
+        const newCnt=fbList.filter(x=>x.status==="yeni").length;
+        $("fbCnt").textContent=String(newCnt||fbList.length);
+        $("fbCnt").classList.toggle("alert",newCnt>0);
+        toast("Kayıt güncellendi");
+      }catch(e){toast("Güncellenemedi: "+e.message);}
+      finally{saveBtn.disabled=false;}
+    };
+    const delBtn=el("button","danger sm","Sil");
+    delBtn.onclick=async()=>{
+      if(!await ask("Şikayet / öneriyi sil",`"${item.subject}" kaydı kalıcı olarak silinecek.`,null,"Sil",true)) return;
+      try{
+        await api("DELETE","/rest/v1/fleet_feedback?id=eq."+encodeURIComponent(item.id));
+        fbList=fbList.filter(x=>x.id!==item.id);
+        const newCnt=fbList.filter(x=>x.status==="yeni").length;
+        $("fbCnt").textContent=String(newCnt||fbList.length);
+        $("fbCnt").classList.toggle("alert",newCnt>0);
+        renderFeedback();
+        toast("Kayıt silindi");
+      }catch(e){toast("Silinemedi: "+e.message);}
+    };
+    actTd.append(saveBtn,delBtn);
+
+    tr.append(el("td","dim",fmt(item.created_at)),catTd,whoTd,msgTd,noteTd,stTd,actTd);
+    body.append(tr);
+  }
+}
+document.querySelectorAll("#fbCatTabs button").forEach(b=>{
+  b.onclick=()=>{
+    fbCatFilter=b.dataset.cat;
+    document.querySelectorAll("#fbCatTabs button").forEach(x=>x.classList.toggle("on",x===b));
+    renderFeedback();
+  };
+});
+$("fbStatusFilter").onchange=e=>{ fbStFilter=e.target.value; renderFeedback(); };
+$("fbSearch").oninput=renderFeedback;
+$("fbRefresh").onclick=loadFeedback;
 
 function fillVersionFilters(){
   const vers = [...new Set(people.map(p=>p.app_version).filter(Boolean))].sort((a,b)=>b.localeCompare(a,undefined,{numeric:true}));

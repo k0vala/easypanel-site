@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme.css?v=2026-seabattles-v15">
+<link rel="stylesheet" href="theme.css?v=2026-seabattles-v16">
 </head>
 <body>
 
@@ -36,6 +36,11 @@
     <div class="nav-actions">
       <button type="button" class="nav-jump active" data-jump="register">Üye Kaydı</button>
       <button type="button" class="nav-jump" data-jump="members">Filo Üyelerimiz</button>
+      <button type="button" class="nav-jump" data-jump="feedback">Şikayet &amp; Öneri</button>
+      <button type="button" class="nav-jump nav-admin-btn" data-jump="fbAdmin" title="Filo Yetkili Paneli">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span>Yönetim</span>
+      </button>
       <div class="music-box" role="group" aria-label="Viking arka plan müziği kontrolleri">
         <button type="button" class="music-toggle" id="musicToggle" aria-pressed="true" title="Müziği aç/kapat" aria-label="Müziği aç veya kapat">
           <span id="musicIcon" aria-hidden="true"></span>
@@ -134,6 +139,14 @@
         <span aria-hidden="true">🧭</span>
         <span>FİLO ÜYELERİMİZ</span>
         <span class="tab-count" id="tabMemberCount">—</span>
+      </button>
+      <button class="tab" type="button" data-view="feedback">
+        <span aria-hidden="true">📜</span>
+        <span>ŞİKAYET &amp; ÖNERİ</span>
+      </button>
+      <button class="tab tab-admin" type="button" data-view="fbAdmin">
+        <span aria-hidden="true">🛡️</span>
+        <span>YÖNETİM PANELİ</span>
       </button>
     </nav>
   </div>
@@ -308,6 +321,199 @@
       <div class="status" id="memberStatus" aria-live="polite"></div>
     </div>
   </section>
+
+  <!-- ŞİKAYET & ÖNERİ SEKMESİ -->
+  <section id="feedback" class="view hidden">
+    <div class="grid">
+      <div class="parchment-card">
+        <div class="card-header" style="margin-bottom:1.15rem">
+          <h2>Şikayet &amp; Öneri Kutusu</h2>
+          <span class="seal-pill">📜 Gizli Kaptanhane</span>
+        </div>
+
+        <form id="feedbackForm" novalidate>
+          <div class="fields">
+            <div class="field full">
+              <label id="fbCatLabel">MESAJ TÜRÜ <span style="color:#f87171">*</span></label>
+              <div class="wa-group" id="fbCatBox" role="radiogroup" aria-labelledby="fbCatLabel">
+                <label class="wa-option fb-cat-sikayet">
+                  <input type="radio" name="fbCategory" value="sikayet" required>
+                  <span>⚠️ Şikayet</span>
+                </label>
+                <label class="wa-option fb-cat-oneri">
+                  <input type="radio" name="fbCategory" value="oneri" checked required>
+                  <span>💡 Öneri</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="field full">
+              <label id="fbIdentityLabel">GÖNDERİM ŞEKLİ <span style="color:#f87171">*</span></label>
+              <div class="wa-group" id="fbAnonBox" role="radiogroup" aria-labelledby="fbIdentityLabel">
+                <label class="wa-option">
+                  <input type="radio" name="fbAnonymous" value="false" checked required>
+                  <span>⚓ Nickimle Gönder</span>
+                </label>
+                <label class="wa-option">
+                  <input type="radio" name="fbAnonymous" value="true" required>
+                  <span>🕵️ Anonim Gönder</span>
+                </label>
+              </div>
+              <div class="hint" id="fbAnonHint">İstersen nickini yazabilir ya da tamamen anonim olarak iletebilirsin.</div>
+            </div>
+
+            <div class="field full" id="fbNickWrap">
+              <label for="fbNick">OYUNDAKİ NİCKİN <span style="color:#f87171">*</span></label>
+              <input id="fbNick" type="text" maxlength="40" placeholder="Örn. DenizKur 34" autocomplete="nickname">
+            </div>
+
+            <div class="field full">
+              <label for="fbSubject">KONU BAŞLIĞI <span style="color:#f87171">*</span></label>
+              <input id="fbSubject" type="text" maxlength="120" placeholder="Kısa ve net bir başlık yaz" required>
+            </div>
+
+            <div class="field full">
+              <label for="fbMessage">ŞİKAYETİN VEYA ÖNERİN <span style="color:#f87171">*</span></label>
+              <textarea id="fbMessage" class="fb-textarea" rows="6" maxlength="2000" placeholder="Düşüncelerini, yaşadığın sorunu veya filo için önerini detaylıca yaz…" required></textarea>
+              <div class="hint fb-char-row">
+                <span>Gönderilen mesajlar yalnızca [1-C] filo yetkililerine iletilir.</span>
+                <span id="fbCharCount">0 / 2000</span>
+              </div>
+            </div>
+          </div>
+
+          <button class="btn btn-full" type="submit">
+            <span aria-hidden="true">📜</span>
+            <span>YÖNETİME İLET →</span>
+          </button>
+          <div class="status" id="fbStatus" aria-live="polite"></div>
+        </form>
+      </div>
+
+      <aside class="aside-card">
+        <div class="aside-art">
+          <img src="assets/guild-island.jpg" alt="[1-C] Filo Kaptanhanesi" loading="lazy">
+          <span class="aside-art-tag">📜 [ 1-C ] Şikayet &amp; Öneri</span>
+        </div>
+        <div class="aside-body">
+          <div class="aside-seal" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <h2>Sesin Bizim İçin Önemli</h2>
+          <p>Filomuzu daha güçlü ve adil tutmak için her görüş, öneri ve şikayet doğrudan yetkili paneline düşer.</p>
+          <ul class="aside-highlights">
+            <li>
+              <span class="aside-ic" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </span>
+              <span>Anonim gönderimde hiçbir kimlik bilgisi saklanmaz</span>
+            </li>
+            <li>
+              <span class="aside-ic" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              </span>
+              <span>Mesajlar dışarıya kapalıdır, yalnızca yetkili görür</span>
+            </li>
+            <li>
+              <span class="aside-ic" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              <span>Her bildirim incelenir ve durum takibi yapılır</span>
+            </li>
+          </ul>
+          <button type="button" class="btn secondary btn-full fb-aside-admin-btn" id="asideOpenAdmin">
+            <span aria-hidden="true">🛡️</span>
+            <span>YETKİLİ PANELİNE GİRİŞ</span>
+          </button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- SİTE İÇİ FİLO YÖNETİM PANELİ (ŞİKAYET & ÖNERİ) -->
+  <section id="fbAdmin" class="view hidden">
+    <div class="members-panel fb-admin-panel">
+      <!-- Giriş Ekranı -->
+      <div id="fbLoginBox" class="fb-login-box">
+        <div class="fb-login-crest" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+        </div>
+        <div class="members-kicker" style="justify-content:center"><span>🛡️</span><span>YETKİLİ ERİŞİMİ</span></div>
+        <h2>Filo Yönetim Paneli</h2>
+        <p class="fb-login-sub">Şikayet ve öneri kutusunu görüntülemek için yetkili kullanıcı adı ve şifrenle giriş yap.</p>
+        <form id="fbLoginForm" class="fb-login-form" novalidate>
+          <div class="field">
+            <label for="fbAdminUser">KULLANICI ADI</label>
+            <input id="fbAdminUser" type="text" autocomplete="username" placeholder="Örn. 1c-yonetim" required>
+          </div>
+          <div class="field">
+            <label for="fbAdminPass">ŞİFRE</label>
+            <div class="fb-pass-wrap">
+              <input id="fbAdminPass" type="password" autocomplete="current-password" placeholder="••••••••" required>
+              <button type="button" class="fb-pass-eye" id="fbTogglePass" aria-label="Şifreyi göster/gizle" title="Şifreyi göster/gizle">👁</button>
+            </div>
+          </div>
+          <button class="btn btn-full" type="submit" id="fbLoginBtn">
+            <span aria-hidden="true">🔐</span>
+            <span>PANELE GİRİŞ YAP →</span>
+          </button>
+          <div class="status" id="fbLoginStatus" aria-live="polite"></div>
+        </form>
+      </div>
+
+      <!-- Giriş Yapıldıktan Sonraki Panel -->
+      <div id="fbDashBox" class="hidden">
+        <div class="members-heading fb-dash-head">
+          <div>
+            <div class="members-kicker"><span>🛡️</span><span id="fbAdminWho">FİLO YÖNETİMİ</span></div>
+            <h2>Gelen Şikayet &amp; Öneriler</h2>
+            <p>Üyelerin nickli veya anonim gönderdiği tüm bildirimler.</p>
+          </div>
+          <div class="fb-dash-actions">
+            <button type="button" class="btn secondary fb-sm-btn" id="fbDashRefresh">↻ Yenile</button>
+            <button type="button" class="btn secondary fb-sm-btn fb-logout-btn" id="fbDashLogout">Çıkış Yap</button>
+          </div>
+        </div>
+
+        <div class="fb-stats-row">
+          <div class="fb-stat-card">
+            <span class="fb-stat-lbl">TOPLAM</span>
+            <strong id="fbStatTotal">0</strong>
+          </div>
+          <div class="fb-stat-card is-new">
+            <span class="fb-stat-lbl">YENİ (OKUNMAMIŞ)</span>
+            <strong id="fbStatNew">0</strong>
+          </div>
+          <div class="fb-stat-card is-sikayet">
+            <span class="fb-stat-lbl">ŞİKAYET</span>
+            <strong id="fbStatSikayet">0</strong>
+          </div>
+          <div class="fb-stat-card is-oneri">
+            <span class="fb-stat-lbl">ÖNERİ</span>
+            <strong id="fbStatOneri">0</strong>
+          </div>
+        </div>
+
+        <div class="fb-toolbar">
+          <div class="fb-filter-group" id="fbCatFilter">
+            <button type="button" class="fb-chip active" data-cat="all">Tümü</button>
+            <button type="button" class="fb-chip" data-cat="sikayet">⚠️ Şikayet</button>
+            <button type="button" class="fb-chip" data-cat="oneri">💡 Öneri</button>
+          </div>
+          <div class="fb-filter-group" id="fbStFilter">
+            <button type="button" class="fb-chip active" data-st="all">Tüm Durumlar</button>
+            <button type="button" class="fb-chip" data-st="yeni">Yeni</button>
+            <button type="button" class="fb-chip" data-st="incelendi">İncelendi</button>
+            <button type="button" class="fb-chip" data-st="cozuldu">Çözüldü</button>
+          </div>
+          <input id="fbAdminSearch" class="fb-search" type="search" placeholder="Nick, konu veya mesaj ara…" aria-label="Şikayet ve öneri ara">
+        </div>
+
+        <div class="status" id="fbDashStatus" aria-live="polite"></div>
+        <div class="fb-list" id="fbAdminList" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer class="foot">
@@ -351,6 +557,15 @@
     <p>[1-C] filo mürettebatına hoş geldin.<br><small>The Last Alliance [TLA] Alyansı</small></p>
     <strong class="ts-address">TS3 adresimiz: battlessea</strong>
     <button class="btn success-close" id="closeSuccess" type="button">TAMAM</button>
+  </div>
+</dialog>
+
+<dialog class="success-dialog" id="fbSuccessDialog" aria-labelledby="fbSuccessTitle">
+  <div class="success-content">
+    <div class="success-mark" aria-hidden="true" style="font-size:2rem;display:grid;place-items:center">📜</div>
+    <h2 id="fbSuccessTitle">Mesajın İletildi!</h2>
+    <p id="fbSuccessDesc">Şikayet / önerin güvenli şekilde [1-C] filo yönetimine ulaştı.</p>
+    <button class="btn success-close" id="closeFbSuccess" type="button">TAMAM</button>
   </div>
 </dialog>
 
@@ -847,6 +1062,7 @@ function switchView(viewId, scrollToDeck = false) {
   document.querySelectorAll(".nav-jump").forEach(x => x.classList.toggle("active", x.dataset.jump === viewId));
   document.querySelectorAll(".view").forEach(x => x.classList.toggle("hidden", x.id !== viewId));
   if (viewId === "members") loadMembers();
+  if (viewId === "fbAdmin" && fbSession) loadFbAdminList();
   if (scrollToDeck) $("#deck").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
@@ -1071,6 +1287,363 @@ $("#joinForm").onsubmit = async e => {
     btn.disabled = false;
   }
 };
+
+// ============================================================================
+// ŞİKAYET & ÖNERİ FORMU + SİTE İÇİ BAĞIMSIZ FİLO YÖNETİM PANELİ
+// ============================================================================
+const FB_TABLE = "fleet_feedback",
+      FB_SESSION_KEY = "tla_1c_fb_admin_session";
+
+let fbSession = null,
+    fbItems = [],
+    fbCatFilterVal = "all",
+    fbStFilterVal = "all";
+
+try {
+  const saved = sessionStorage.getItem(FB_SESSION_KEY);
+  if (saved) {
+    const parsed = JSON.parse(saved);
+    if (parsed && parsed.user && parsed.pass) fbSession = parsed;
+  }
+} catch {}
+
+// Anonim / Nickli geçişi
+const fbNickWrap = $("#fbNickWrap"),
+      fbNickInput = $("#fbNick"),
+      fbMsgInput = $("#fbMessage"),
+      fbCharCount = $("#fbCharCount");
+
+function syncFbIdentityUi() {
+  const isAnon = document.querySelector('input[name="fbAnonymous"]:checked')?.value === "true";
+  if (fbNickWrap) fbNickWrap.classList.toggle("hidden", isAnon);
+  if (fbNickInput) fbNickInput.required = !isAnon;
+  const hint = $("#fbAnonHint");
+  if (hint) {
+    hint.textContent = isAnon
+      ? "Anonim mod aktif — nick bilgisi gönderilmez, mesajın tamamen isimsiz kaydedilir."
+      : "İstersen nickini yazabilir ya da tamamen anonim olarak iletebilirsin.";
+  }
+}
+document.querySelectorAll('input[name="fbAnonymous"]').forEach(r => r.addEventListener("change", syncFbIdentityUi));
+syncFbIdentityUi();
+
+if (fbMsgInput && fbCharCount) {
+  fbMsgInput.addEventListener("input", () => {
+    fbCharCount.textContent = `${fbMsgInput.value.length} / 2000`;
+  });
+}
+
+if ($("#closeFbSuccess")) $("#closeFbSuccess").onclick = () => $("#fbSuccessDialog").close();
+if ($("#asideOpenAdmin")) $("#asideOpenAdmin").onclick = () => switchView("fbAdmin", true);
+
+// Şikayet & Öneri Gönderimi
+const feedbackForm = $("#feedbackForm");
+if (feedbackForm) {
+  feedbackForm.onsubmit = async e => {
+    e.preventDefault();
+    const btn = e.submitter;
+    btn.disabled = true;
+    status($("#fbStatus"), "Mesajın iletiliyor…");
+    try {
+      const catRadio = feedbackForm.querySelector('input[name="fbCategory"]:checked');
+      if (!catRadio) throw Error("Lütfen Şikayet veya Öneri türünü seç.");
+      const is_anonymous = feedbackForm.querySelector('input[name="fbAnonymous"]:checked')?.value === "true";
+      const sender_nick = is_anonymous ? null : (fbNickInput.value || "").trim();
+      if (!is_anonymous && !sender_nick) {
+        fbNickInput.focus();
+        throw Error("Nickini yaz ya da 'Anonim Gönder' seçeneğini işaretle.");
+      }
+      const subject = ($("#fbSubject").value || "").trim();
+      if (subject.length < 2) {
+        $("#fbSubject").focus();
+        throw Error("Lütfen en az 2 karakterlik bir konu başlığı yaz.");
+      }
+      const message = (fbMsgInput.value || "").trim();
+      if (message.length < 5) {
+        fbMsgInput.focus();
+        throw Error("Lütfen mesajını en az 5 karakter olacak şekilde yaz.");
+      }
+
+      await api(`/rest/v1/${FB_TABLE}`, {
+        method: "POST",
+        body: {
+          category: catRadio.value,
+          is_anonymous,
+          sender_nick,
+          subject,
+          message
+        },
+        prefer: "return=minimal"
+      });
+
+      feedbackForm.reset();
+      syncFbIdentityUi();
+      if (fbCharCount) fbCharCount.textContent = "0 / 2000";
+      status($("#fbStatus"), "");
+      const desc = $("#fbSuccessDesc");
+      if (desc) {
+        desc.textContent = is_anonymous
+          ? "Anonim mesajın güvenli şekilde [1-C] filo yönetimine ulaştı."
+          : `${sender_nick} adına mesajın güvenli şekilde [1-C] filo yönetimine ulaştı.`;
+      }
+      $("#fbSuccessDialog").showModal();
+    } catch (err) {
+      status($("#fbStatus"), "Gönderilemedi: " + (err.message || err), true);
+    } finally {
+      btn.disabled = false;
+    }
+  };
+}
+
+// Site İçi Filo Yönetim Paneli (RPC tabanlı)
+function fmtFbDate(iso) {
+  if (!iso) return "—";
+  try {
+    return new Date(iso).toLocaleString("tr-TR", {
+      day: "2-digit", month: "2-digit", year: "numeric",
+      hour: "2-digit", minute: "2-digit"
+    });
+  } catch { return iso; }
+}
+
+function syncFbAdminView() {
+  const loggedIn = Boolean(fbSession && fbSession.user && fbSession.pass);
+  $("#fbLoginBox").classList.toggle("hidden", loggedIn);
+  $("#fbDashBox").classList.toggle("hidden", !loggedIn);
+  if (loggedIn) {
+    $("#fbAdminWho").textContent = (fbSession.display_name || fbSession.user).toUpperCase();
+  }
+}
+
+async function loadFbAdminList() {
+  if (!fbSession) return;
+  status($("#fbDashStatus"), "Şikayet ve öneriler yükleniyor…");
+  try {
+    const rows = await api("/rest/v1/rpc/fb_list_feedback", {
+      method: "POST",
+      body: { p_user: fbSession.user, p_pass: fbSession.pass }
+    });
+    fbItems = Array.isArray(rows) ? rows : [];
+    status($("#fbDashStatus"), "");
+    renderFbAdminList();
+  } catch (err) {
+    const msg = String(err.message || "");
+    if (/INVALID_CREDENTIALS/i.test(msg)) {
+      fbSession = null;
+      try { sessionStorage.removeItem(FB_SESSION_KEY); } catch {}
+      syncFbAdminView();
+      status($("#fbLoginStatus"), "Oturum geçersiz veya şifre değişmiş. Tekrar giriş yap.", true);
+    } else {
+      status($("#fbDashStatus"), "Liste alınamadı: " + msg, true);
+    }
+  }
+}
+
+function renderFbAdminList() {
+  const listEl = $("#fbAdminList");
+  const q = ($("#fbAdminSearch").value || "").trim().toLocaleLowerCase("tr-TR");
+  $("#fbStatTotal").textContent = String(fbItems.length);
+  $("#fbStatNew").textContent = String(fbItems.filter(x => x.status === "yeni").length);
+  $("#fbStatSikayet").textContent = String(fbItems.filter(x => x.category === "sikayet").length);
+  $("#fbStatOneri").textContent = String(fbItems.filter(x => x.category === "oneri").length);
+
+  const filtered = fbItems.filter(item => {
+    if (fbCatFilterVal !== "all" && item.category !== fbCatFilterVal) return false;
+    if (fbStFilterVal !== "all" && item.status !== fbStFilterVal) return false;
+    if (!q) return true;
+    return [item.sender_nick || "anonim", item.subject, item.message, item.admin_note || ""]
+      .some(v => String(v || "").toLocaleLowerCase("tr-TR").includes(q));
+  });
+
+  listEl.textContent = "";
+  if (!filtered.length) {
+    const empty = document.createElement("div");
+    empty.className = "fb-empty";
+    empty.textContent = fbItems.length ? "Bu filtreye uygun kayıt bulunamadı." : "Henüz gelen şikayet veya öneri yok.";
+    listEl.append(empty);
+    return;
+  }
+
+  for (const item of filtered) {
+    const card = document.createElement("article");
+    card.className = `fb-item cat-${item.category} st-${item.status}`;
+
+    const top = document.createElement("div");
+    top.className = "fb-item-top";
+
+    const badges = document.createElement("div");
+    badges.className = "fb-item-badges";
+
+    const catBadge = document.createElement("span");
+    catBadge.className = `fb-badge cat-${item.category}`;
+    catBadge.textContent = item.category === "sikayet" ? "⚠️ ŞİKAYET" : "💡 ÖNERİ";
+
+    const senderBadge = document.createElement("span");
+    senderBadge.className = item.is_anonymous ? "fb-badge is-anon" : "fb-badge is-nick";
+    senderBadge.textContent = item.is_anonymous ? "🕵️ Anonim" : `⚓ ${item.sender_nick || "Üye"}`;
+
+    const stLabels = { yeni: "Yeni", incelendi: "İncelendi", cozuldu: "Çözüldü" };
+    const stBadge = document.createElement("span");
+    stBadge.className = `fb-badge st-${item.status}`;
+    stBadge.textContent = stLabels[item.status] || item.status;
+
+    badges.append(catBadge, senderBadge, stBadge);
+
+    const dateEl = document.createElement("time");
+    dateEl.className = "fb-item-date";
+    dateEl.textContent = fmtFbDate(item.created_at);
+
+    top.append(badges, dateEl);
+
+    const title = document.createElement("h3");
+    title.className = "fb-item-title";
+    title.textContent = item.subject;
+
+    const body = document.createElement("p");
+    body.className = "fb-item-msg";
+    body.textContent = item.message;
+
+    const foot = document.createElement("div");
+    foot.className = "fb-item-foot";
+
+    const noteInput = document.createElement("input");
+    noteInput.type = "text";
+    noteInput.className = "fb-note-input";
+    noteInput.placeholder = "Yönetici notu ekle (opsiyonel)…";
+    noteInput.maxLength = 300;
+    noteInput.value = item.admin_note || "";
+
+    const stSelect = document.createElement("select");
+    stSelect.className = "fb-st-select";
+    stSelect.setAttribute("aria-label", "Durum");
+    for (const [val, lbl] of [["yeni", "Yeni"], ["incelendi", "İncelendi"], ["cozuldu", "Çözüldü"]]) {
+      const opt = document.createElement("option");
+      opt.value = val;
+      opt.textContent = lbl;
+      if (item.status === val) opt.selected = true;
+      stSelect.append(opt);
+    }
+
+    const saveBtn = document.createElement("button");
+    saveBtn.type = "button";
+    saveBtn.className = "btn secondary fb-sm-btn";
+    saveBtn.textContent = "Kaydet";
+    saveBtn.onclick = async () => {
+      saveBtn.disabled = true;
+      try {
+        await api("/rest/v1/rpc/fb_update_feedback", {
+          method: "POST",
+          body: {
+            p_user: fbSession.user,
+            p_pass: fbSession.pass,
+            p_id: item.id,
+            p_status: stSelect.value,
+            p_note: noteInput.value
+          }
+        });
+        item.status = stSelect.value;
+        item.admin_note = noteInput.value.trim() || null;
+        renderFbAdminList();
+        status($("#fbDashStatus"), `"${item.subject}" güncellendi.`);
+      } catch (err) {
+        status($("#fbDashStatus"), "Güncellenemedi: " + (err.message || err), true);
+      } finally {
+        saveBtn.disabled = false;
+      }
+    };
+
+    const delBtn = document.createElement("button");
+    delBtn.type = "button";
+    delBtn.className = "btn secondary fb-sm-btn fb-del-btn";
+    delBtn.textContent = "Sil";
+    delBtn.onclick = async () => {
+      if (!confirm(`"${item.subject}" mesajı kalıcı olarak silinsin mi?`)) return;
+      delBtn.disabled = true;
+      try {
+        await api("/rest/v1/rpc/fb_delete_feedback", {
+          method: "POST",
+          body: { p_user: fbSession.user, p_pass: fbSession.pass, p_id: item.id }
+        });
+        fbItems = fbItems.filter(x => x.id !== item.id);
+        renderFbAdminList();
+        status($("#fbDashStatus"), "Kayıt silindi.");
+      } catch (err) {
+        status($("#fbDashStatus"), "Silinemedi: " + (err.message || err), true);
+        delBtn.disabled = false;
+      }
+    };
+
+    foot.append(noteInput, stSelect, saveBtn, delBtn);
+    card.append(top, title, body, foot);
+    listEl.append(card);
+  }
+}
+
+if ($("#fbTogglePass")) {
+  $("#fbTogglePass").onclick = () => {
+    const p = $("#fbAdminPass");
+    p.type = p.type === "password" ? "text" : "password";
+  };
+}
+
+if ($("#fbLoginForm")) {
+  $("#fbLoginForm").onsubmit = async e => {
+    e.preventDefault();
+    const btn = $("#fbLoginBtn");
+    btn.disabled = true;
+    status($("#fbLoginStatus"), "Giriş doğrulanıyor…");
+    try {
+      const user = ($("#fbAdminUser").value || "").trim();
+      const pass = $("#fbAdminPass").value || "";
+      if (!user || !pass) throw Error("Kullanıcı adı ve şifre gir.");
+      const res = await api("/rest/v1/rpc/fb_login", {
+        method: "POST",
+        body: { p_user: user, p_pass: pass }
+      });
+      fbSession = { user, pass, display_name: res?.display_name || user };
+      try { sessionStorage.setItem(FB_SESSION_KEY, JSON.stringify(fbSession)); } catch {}
+      $("#fbAdminPass").value = "";
+      status($("#fbLoginStatus"), "");
+      syncFbAdminView();
+      await loadFbAdminList();
+    } catch (err) {
+      const m = String(err.message || "");
+      status($("#fbLoginStatus"), /INVALID_CREDENTIALS/i.test(m) ? "Kullanıcı adı veya şifre hatalı." : ("Giriş yapılamadı: " + m), true);
+    } finally {
+      btn.disabled = false;
+    }
+  };
+}
+
+if ($("#fbDashRefresh")) $("#fbDashRefresh").onclick = loadFbAdminList;
+if ($("#fbDashLogout")) {
+  $("#fbDashLogout").onclick = () => {
+    fbSession = null;
+    fbItems = [];
+    try { sessionStorage.removeItem(FB_SESSION_KEY); } catch {}
+    syncFbAdminView();
+    status($("#fbLoginStatus"), "Güvenli çıkış yapıldı.");
+  };
+}
+if ($("#fbAdminSearch")) $("#fbAdminSearch").addEventListener("input", renderFbAdminList);
+document.querySelectorAll("#fbCatFilter .fb-chip").forEach(b => {
+  b.onclick = () => {
+    fbCatFilterVal = b.dataset.cat;
+    document.querySelectorAll("#fbCatFilter .fb-chip").forEach(x => x.classList.toggle("active", x === b));
+    renderFbAdminList();
+  };
+});
+document.querySelectorAll("#fbStFilter .fb-chip").forEach(b => {
+  b.onclick = () => {
+    fbStFilterVal = b.dataset.st;
+    document.querySelectorAll("#fbStFilter .fb-chip").forEach(x => x.classList.toggle("active", x === b));
+    renderFbAdminList();
+  };
+});
+
+syncFbAdminView();
+if (location.hash === "#sikayet" || location.hash === "#oneri") switchView("feedback", true);
+else if (location.hash === "#yonetim" || location.hash === "#admin") switchView("fbAdmin", true);
 </script>
 </body>
 </html>
